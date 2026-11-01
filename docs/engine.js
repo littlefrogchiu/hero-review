@@ -213,12 +213,27 @@ function prep(uid, g) {
       <button class="btn gold" id="host">📱 建立房間（顯示 QR code）</button>
       <div style="display:flex;gap:8px"><input class="field" id="code" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數房號" style="margin:0">
         <button class="btn" id="join" style="white-space:nowrap">加入</button></div>
-      <button class="btn blue" id="local">🤝 同一台平板面對面（不需網路）</button>
-      <p class="muted" style="margin:0;font-size:13px">建立房間的人決定單元和遊戲；對手掃 QR code 或輸入房號就能加入。</p></div>`;
+      <button class="btn blue" id="stage">📺 同一台螢幕並排（觀眾也看得清楚，不需網路）</button>
+      <div id="stageform"></div>
+      <button class="btn blue" id="local">🤝 同一台平板面對面（上下分割，不需網路）</button>
+      <p class="muted" style="margin:0;font-size:13px">建立房間的人決定單元和遊戲；對手掃 QR code 或輸入房號就能加入。<br>並排模式適合兩人並肩坐在同一台平板、觸控大螢幕或投影前比賽。</p></div>`;
     const name = () => { const v = $('#nm').value.trim() || '玩家'; store.set('name', v); return v; };
     $('#host').onclick = () => hostScreen(uid, g, name());
     $('#join').onclick = () => { const c = $('#code').value.replace(/\D/g, ''); if (c.length === 4) { name(); location.hash = '#/join/' + c; } else $('#code').focus(); };
     $('#local').onclick = () => startLocal(uid, g);
+    $('#stage').onclick = () => {
+      const nm = store.get('stageNames', ['左方', '右方']);
+      $('#stageform').innerHTML = `<div class="stack" style="padding:12px;border:1px solid var(--line);border-radius:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <label class="lbl2"><span><span style="color:var(--blue)">●</span> 左邊玩家</span><input class="field" id="n1" maxlength="8" value="${esc(nm[0])}"></label>
+          <label class="lbl2"><span><span style="color:var(--orange)">●</span> 右邊玩家</span><input class="field" id="n2" maxlength="8" value="${esc(nm[1])}"></label></div>
+        <button class="btn gold" id="stgo">開始並排對戰</button></div>`;
+      $('#stgo').onclick = () => {
+        const n1 = $('#n1').value.trim() || '左方', n2 = $('#n2').value.trim() || '右方';
+        store.set('stageNames', [n1, n2]);
+        startLocal(uid, g, 'stage', { h: n1, g: n2 });
+      };
+    };
     $('#duelbox').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 }
@@ -427,7 +442,7 @@ function scoreBar() {
 }
 let CTL = null, CTL2 = null;
 function showBattleQ() {
-  if (G.mode === 'local') return showSplit();
+  if (G.mode === 'local') return G.layout === 'stage' ? showStage() : showSplit();
   const q = G.qs[G.i], T = KT[q.kind];
   app.innerHTML = `${scoreBar()}<div class="qcard"><div class="qhead"><span>第 ${G.i + 1} / ${G.qs.length} 題</span><span>⏱ <span class="tleft">${T}</span> 秒</span></div>
     <div class="timer"><i></i></div><div id="pnl"></div></div>
@@ -441,7 +456,7 @@ function showBattleQ() {
 }
 function markOpp() { const s = $('#opst'); if (s) s.textContent = '✓ 已作答'; }
 function showReveal(pts) {
-  if (G.mode === 'local') return revealSplit(pts);
+  if (G.mode === 'local') return G.layout === 'stage' ? revealStage(pts) : revealSplit(pts);
   if (!CTL) return;
   if (!CTL.done) { CTL.timeout(); }
   const sb = $('.score'); if (sb) sb.outerHTML = scoreBar();
@@ -464,7 +479,7 @@ function battleResult() {
   const hostSide = G.mode !== 'guest';
   app.innerHTML = `<div class="card frame result">
     <div class="vt">${title}</div>
-    <p style="font-size:20px;margin:0">${who}</p>
+    <p style="font-size:${G.layout === 'stage' ? 'clamp(26px,4vw,44px);font-weight:700' : '20px'};margin:0">${who}</p>
     <div class="score" style="max-width:460px;margin:10px auto">
       <div class="p p1"><div class="n">${local ? '🔵 ' + esc(G.names.h) : esc(G.names[me]) + '（你）'}</div><div class="s">${s[me]}</div></div><div class="vs">VS</div>
       <div class="p p2"><div class="n">${local ? '🟠 ' + esc(G.names.g) : esc(G.names[op])}</div><div class="s">${s[op]}</div></div></div>
@@ -473,13 +488,13 @@ function battleResult() {
     <div class="btnrow">${hostSide ? '<button class="btn gold" id="again">再比一局</button>' : '<p class="muted" style="margin:0">等房主開新的一局，或回首頁。</p>'}
       <a class="btn" href="#/book">錯題本</a><a class="btn" href="#/">回首頁</a></div></div>`;
   const ag = $('#again');
-  if (ag) ag.onclick = () => { if (local) startLocal(G.uid, G.g); else if (conn && conn.open) hostStart(); else app.insertAdjacentHTML('afterbegin', '<div class="card">對手已離線。</div>'); };
+  if (ag) ag.onclick = () => { if (local) startLocal(G.uid, G.g, G.layout, G.names); else if (conn && conn.open) hostStart(); else app.insertAdjacentHTML('afterbegin', '<div class="card">對手已離線。</div>'); };
 }
 
 /* ---------- 同一台平板：上下分割 ---------- */
-function startLocal(uid, g) {
+function startLocal(uid, g, layout, names) {
   closeNet();
-  G = { mode: 'local', uid, g, names: { h: '藍方', g: '橘方' } };
+  G = { mode: 'local', layout: layout || 'split', uid, g, names: names || { h: '藍方', g: '橘方' } };
   hostStart();
 }
 function closeSplit() { const sp = $('.split'); if (sp) sp.remove(); document.body.classList.remove('splitmode'); }
@@ -502,6 +517,122 @@ function revealSplit(pts) {
     const lb = document.querySelector(`.half[data-who="${w}"] .lbl b`); if (lb) lb.textContent = G.scores[w];
     const st = document.querySelector(`.half[data-who="${w}"] .lst`); if (st) st.innerHTML = pts[w] ? `<b class="ok">+${pts[w]}</b>` : '<b class="bad">✘</b>';
   });
+}
+
+/* ---------- 同一台螢幕：並排舞台（題目置中放大、兩側各自作答） ---------- */
+let PADS = {};
+function stageStem(q) {
+  if (q.kind === 'vocab') return `<div class="sv-word">${esc(q.w.en)}</div><div class="sv-sub">${esc(q.w.pos || 'phr.')}　選出中文意思</div>`;
+  if (q.kind === 'grammar') return `<div class="sv-sent">${esc(q.q).replace(/_{3,}/g, '<span class="blank"></span>')}</div>`;
+  if (q.kind === 'verb3') return `<div class="sv-sub">這組三態是哪個字？</div><div class="sv-word">${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</div>`;
+  if (q.kind === 'verbF') return `<div class="sv-word">${esc(q.v[0])}</div><div class="sv-sub">${esc(q.v[3])}　選出 <b class="acc">${q.ask === 1 ? '過去式' : '過去分詞'}</b></div>`;
+  if (q.kind === 'poly') {
+    const re = new RegExp('\\b(' + q.w + '\\w*|' + q.w.slice(0, -1) + '\\w*)\\b', 'i');
+    return `<div class="sv-sub">句中 <b class="acc">${esc(q.w)}</b> 是什麼意思？</div><div class="sv-sent">${esc(q.s).replace(re, '<u>$1</u>')}</div>`;
+  }
+  if (q.kind === 'news') return `<div class="sv-sub">📰 ${esc(q.outlet)}${q.date ? '・' + esc(q.date) : ''}・選出正確的中文翻譯</div><div class="sv-sent">${esc(q.en)}</div>`;
+  if (q.kind === 'fix') return `<div class="sv-sub">三個畫線處有一處錯誤：先選錯處，再選正確寫法</div><div class="sv-sent">${fixParts(q.t).map(p => p.seg == null ? esc(p.t).replace(/\n/g, '<br>') : `<span class="sv-seg"><sup>${'①②③'[p.seg]}</sup>${esc(p.t)}</span>`).join('')}</div>`;
+  if (q.kind === 'order') return `<div class="sv-sub">把字卡排成這句的英文</div><div class="sv-sent zhs">${esc(q.zh)}</div>`;
+  return '';
+}
+function stageAnswer(q) {
+  if (q.kind === 'vocab') return `<b>${esc(q.w.en)}</b> = ${esc(q.w.zh)}<div class="sv-tip">${esc(q.w.ex)}</div>`;
+  if (q.kind === 'grammar') return `${esc(q.q).replace(/_{3,}/g, `<b class="acc">${esc(q.o[q.a])}</b>`).replace(/\n/g, ' ')}<div class="sv-tip">${esc(q.tip || '')}</div>`;
+  if (q.kind === 'verb3' || q.kind === 'verbF') return `<b>${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</b>　${esc(q.v[3])}`;
+  if (q.kind === 'poly') return `<b>${esc(q.w)}</b> 在這句是「<b class="acc">${esc(q.o[q.a])}</b>」`;
+  if (q.kind === 'news') return `${esc(q.hl).replace(/\[\[(.*?)\]\]/g, '<b class="acc">$1</b>')}<div class="sv-tip">${esc(q.o[q.a])}　｜　${esc(q.tip || '')}</div>`;
+  if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="acc">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="sv-tip">${esc(q.tip || '')}</div>`;
+  if (q.kind === 'order') return `<b class="acc">${esc(q.en)}</b>`;
+  return '';
+}
+// 每位玩家自己的作答區：作答後先鎖定、不顯示選了哪個，兩人都答完才一起揭曉
+function stagePad(el, q, who) {
+  const c = { done: false, res: null, t0: performance.now() };
+  const st = el.querySelector('.pst'), body = el.querySelector('.pbody');
+  const finish = res => {
+    if (c.done) return; c.done = true; res.ms = Math.round(performance.now() - c.t0); c.res = res;
+    st.innerHTML = res.to ? '⏰ 時間到' : '✓ 已作答，等對方…'; el.classList.add('locked');
+    recordAnswer(who, res);
+  };
+  const opts = (list, cls) => `<div class="pops">${list.map((o, k) => `<button data-k="${k}"><b>${L[k]}</b><span class="${cls || ''}">${esc(o)}</span></button>`).join('')}</div>`;
+  const enCls = ['grammar', 'verbF', 'fix'].includes(q.kind) ? 'en' : '';
+  if (q.kind === 'fix') {
+    const segs = fixParts(q.t).filter(p => p.seg != null);
+    st.textContent = '第 1 步：哪裡錯？';
+    body.innerHTML = `<div class="pops">${segs.map(p => `<button data-s="${p.seg}"><b>${'①②③'[p.seg]}</b><span class="en">${esc(p.t)}</span></button>`).join('')}</div>`;
+    body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
+      if (c.done) return;
+      c.s1 = +b.dataset.s === q.e;
+      st.textContent = '第 2 步：正確寫法是？';
+      body.innerHTML = opts(q.o, 'en');
+      body.querySelectorAll('[data-k]').forEach(x => x.onclick = () => { const k = +x.dataset.k; c.k = k; finish({ s1: c.s1, k, ok: c.s1 && k === q.a, half: !c.s1 && k === q.a }); });
+    });
+  } else if (q.kind === 'order') {
+    const C = chipsOf(q);
+    let tiles = shuffle(C.chips.map((t, i) => ({ t, i })));
+    if (tiles.length > 1 && tiles.every((x, k) => x.i === k)) tiles.reverse();
+    const placed = [];
+    st.textContent = '依序點字卡（點上方可退回）';
+    body.innerHTML = `<div class="slot"></div><div class="pool">${tiles.map((x, k) => `<button class="tile" data-t="${k}">${esc(x.t)}</button>`).join('')}</div>`;
+    const slot = body.querySelector('.slot'), pool = body.querySelector('.pool');
+    const draw = () => {
+      slot.innerHTML = placed.map((k, j) => `<button class="tile" data-j="${j}">${esc(tiles[k].t)}</button>`).join('') + (placed.length ? `<span class="endp">${esc(C.end)}</span>` : '');
+      pool.querySelectorAll('.tile').forEach(b => b.classList.toggle('used', placed.includes(+b.dataset.t)));
+      slot.querySelectorAll('.tile').forEach(b => b.onclick = () => { if (c.done) return; placed.splice(+b.dataset.j, 1); draw(); });
+    };
+    pool.querySelectorAll('.tile').forEach(b => b.onclick = () => {
+      if (c.done || placed.includes(+b.dataset.t)) return;
+      placed.push(+b.dataset.t); draw();
+      if (placed.length === tiles.length) setTimeout(() => finish({ ok: placed.map(k => tiles[k].t).join(' ') === C.answer }), 150);
+    });
+  } else {
+    st.textContent = '選出答案';
+    body.innerHTML = opts(q.o, enCls);
+    body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (c.done) return; c.k = +b.dataset.k; finish({ k: c.k, ok: c.k === q.a }); });
+  }
+  c.timeout = () => { if (c.done) return; finish(q.kind === 'fix' ? { s1: c.s1, k: -1, ok: false, half: false, to: true } : { k: -1, ok: false, to: true }); };
+  c.reveal = (res, pts) => {
+    res = res || { ok: false, to: true };
+    el.classList.remove('locked'); el.classList.add(res.ok ? 'won' : 'lost');
+    if (q.kind === 'order') { const s = body.querySelector('.slot'); if (s) s.classList.add(res.ok ? 'done-ok' : 'done-bad'); }
+    body.querySelectorAll('[data-k]').forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.a) b.classList.add('right'); else if (k === res.k) b.classList.add('wrong'); });
+    body.querySelectorAll('[data-s]').forEach(b => { b.disabled = true; if (+b.dataset.s === q.e) b.classList.add('right'); });
+    body.querySelectorAll('.tile').forEach(b => b.disabled = true);
+    const label = res.ok ? '✔ 答對' : res.half ? '△ 第 2 步答對' : (res.to && res.k === -1) ? '⏰ 時間到' : '✘ 答錯';
+    st.innerHTML = `<span class="pres ${res.ok ? 'ok' : res.half ? 'acc' : 'bad'}">${label}</span><span class="ppts">+${pts}</span>`;
+  };
+  return c;
+}
+function showStage() {
+  const q = G.qs[G.i], T = KT[q.kind];
+  closeSplit(); document.body.classList.add('splitmode');
+  const sv = document.createElement('div'); sv.className = 'split stagev';
+  const pl = w => `<div class="sv-p ${w}"><div class="sv-n">● ${esc(G.names[w])}</div><div class="sv-s" id="sc-${w}">${G.scores[w]}</div></div>`;
+  sv.innerHTML = `<div class="sv-top">${pl('h')}
+      <div class="sv-mid"><div class="sv-qn">第 ${G.i + 1} / ${G.qs.length} 題・${GAMES[G.g].name}</div>
+        <div class="timer"><i></i></div><div class="sv-t"><span class="tleft">${T}</span> 秒　<button class="btn sm" id="squit">結束</button></div></div>
+      ${pl('g')}</div>
+    <div class="sv-q"><div class="sv-qin">${stageStem(q)}</div><div class="sv-ans" id="svans"></div></div>
+    <div class="sv-pads">
+      <div class="pad h" data-who="h"><div class="pst"></div><div class="pbody"></div></div>
+      <div class="pad g" data-who="g"><div class="pst"></div><div class="pbody"></div></div></div>`;
+  document.body.appendChild(sv);
+  sv.querySelector('#squit').onclick = hostEnd;
+  PADS = { h: stagePad(sv.querySelector('.pad.h'), q, 'h'), g: stagePad(sv.querySelector('.pad.g'), q, 'g') };
+  if (q.kind === 'vocab') speak(q.w.en);
+  startTimer(T, () => { PADS.h.timeout(); PADS.g.timeout(); hostReveal(); });
+}
+function revealStage(pts) {
+  const q = G.qs[G.i];
+  ['h', 'g'].forEach(w => {
+    const p = PADS[w]; if (!p) return;
+    if (!p.done) p.timeout();
+    p.reveal(G.res[w], pts[w]);
+    const s = $('#sc-' + w);
+    if (s) { s.textContent = G.scores[w]; if (pts[w]) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); } }
+  });
+  const a = $('#svans'); if (a) a.innerHTML = `<div class="sv-ansin"><span class="chip acc">正解</span> ${stageAnswer(q)}</div>`;
+  beep(true);
 }
 
 /* ---------- 錯題本畫面 ---------- */

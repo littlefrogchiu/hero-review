@@ -4,6 +4,17 @@ const KT = { vocab: 10, grammar: 20, fix: 60, news: 30, order: 30, verb3: 10, ve
 const PAUSE = { vocab: 1700, verb3: 1700, verbF: 1700, poly: 2400, grammar: 3000, news: 4200, fix: 5200, order: 4200 }; // 對戰揭曉停留
 const BATTLE_N = { vocab: 12, verb: 12, poly: 10, grammar: 10, fix: 8, news: 8, order: 8 };
 const PREFIX = 'hero305-';
+
+/* ---------- 匿名使用統計（Cloudflare Worker；只在正式網站送出，不含姓名） ---------- */
+const STATS_URL = '';
+function track(ev) {
+  if (!STATS_URL || !/github\.io$/.test(location.hostname)) return;
+  let did = store.get('did', null);
+  if (!did) { did = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); store.set('did', did); }
+  const body = JSON.stringify(Object.assign({}, ev, { did }));
+  try { if (navigator.sendBeacon && navigator.sendBeacon(STATS_URL + '/e', new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+  try { fetch(STATS_URL + '/e', { method: 'POST', body, keepalive: true }); } catch (e) {}
+}
 const GAME_OF_KIND = { vocab: 'vocab', grammar: 'grammar', fix: 'fix', news: 'news', order: 'order', verb3: 'verb', verbF: 'verb', poly: 'poly' };
 
 /* ---------- 題目 id / 摘要 ---------- */
@@ -293,6 +304,7 @@ function soloResult() {
   if (G.ended) return; G.ended = true;
   const acc = G.done ? Math.round(G.right / G.done * 100) : 0, st = stars(acc), win = acc >= 60 && G.done > 0;
   store.set('coins', coins() + G.score); topbar();
+  if (G.done) track({ t: 'play', u: G.g === 'book' ? 'BOOK' : G.uid, g: G.g, m: G.g === 'book' ? 'book' : 'solo', n: G.done, r: G.right, sc: G.score });
   let newBest = false;
   const full = G.done >= Math.min(G.qs.length, 10);
   if (G.g !== 'book' && full) {
@@ -474,6 +486,8 @@ function battleResult() {
   const who = s.h === s.g ? '平手' : local ? (s.h > s.g ? '🔵 ' + esc(G.names.h) : '🟠 ' + esc(G.names.g)) + ' 獲勝' : win ? '你贏了' : esc(G.names[op]) + ' 獲勝';
   let gain = 0;
   if (!local) { gain = s[me] + (win ? 100 : 0); store.set('coins', coins() + gain); topbar(); }
+  if (G.log.length) track({ t: 'play', u: G.uid, g: G.g, m: local ? (G.layout === 'stage' ? 'stage' : 'local') : G.mode,
+    n: G.log.length * (local ? 2 : 1), r: G.log.reduce((t, lg) => t + (local ? (lg.ok.h ? 1 : 0) + (lg.ok.g ? 1 : 0) : (lg.ok[me] ? 1 : 0)), 0), sc: local ? s.h + s.g : s[me] });
   const mk = ok => ok ? '<span class="ok">✔</span>' : '<span class="bad">✘</span>';
   const rows = G.log.map(lg => `<li>${summary(G.qs[lg.i])}<div class="zz">${local ? esc(G.names.h) : '你'} ${mk(lg.ok[me])}　${local ? esc(G.names.g) : esc(G.names[op])} ${mk(lg.ok[op])}</div></li>`).join('');
   const hostSide = G.mode !== 'guest';

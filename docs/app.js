@@ -244,6 +244,7 @@ function passage(u) {
     const gain = Math.max(100, 600 - (checks - 1) * 100), acc = Math.max(0, Math.round(100 - (checks - 1) * 25));
     banner('全部排對了');
     store.set('coins', coins() + gain); topbar();
+    track({ t: 'play', u: u.id, g: 'passage', m: 'solo', n: N, r: N, sc: gain });
     const k = bestKey(u.id, 'passage'), b = store.get(k, null), st = stars(acc);
     if (!b || st > b.stars || (st === b.stars && gain > b.score)) store.set(k, { stars: st, score: gain, acc });
     $('#fb').innerHTML = `<div class="feedback ok">✔ 全部排對！檢查 ${checks} 次，獲得 <b class="acc">+${gain} XP</b>　${starStr(st)}</div>
@@ -269,4 +270,5 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {};
+try { if (!sessionStorage.getItem('hr_v')) { sessionStorage.setItem('hr_v', '1'); track({ t: 'visit' }); } } catch (e) { track({ t: 'visit' }); }
 route();

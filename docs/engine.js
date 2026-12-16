@@ -1,6 +1,6 @@
 /* 305 英語段考複習 — 練習引擎：題目面板、單人、1v1 對戰、錯題本 */
 'use strict';
-const KT = { vocab: 10, grammar: 20, fix: 25, news: 30, order: 30, verb3: 10, verbF: 10, poly: 15 };   // 每題秒數
+const KT = { vocab: 10, grammar: 20, fix: 60, news: 30, order: 30, verb3: 10, verbF: 10, poly: 15 };   // 每題秒數
 const PAUSE = { vocab: 1700, verb3: 1700, verbF: 1700, poly: 2400, grammar: 3000, news: 4200, fix: 5200, order: 4200 }; // 對戰揭曉停留
 const BATTLE_N = { vocab: 12, verb: 12, poly: 10, grammar: 10, fix: 8, news: 8, order: 8 };
 const PREFIX = 'hero305-';

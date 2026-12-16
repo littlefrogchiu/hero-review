@@ -25,7 +25,7 @@ const unitOf = id => UNITS.find(u => u.id === id);
 const GAMES = {
   vocab:   { lv: 'l1', lvT: 'Level 1・暖身', ic: '🔤', name: '單字速選', en: 'Vocabulary', time: 10, desc: '看英文選中文，三選一。字詞例句表的單字全部都會出現。' },
   grammar: { lv: 'l2', lvT: 'Level 2・進階', ic: '✏️', name: '文法選擇', en: 'Grammar', time: 20, desc: '本課文法選擇題，20 秒內選出正確答案。' },
-  fix:     { lv: 'l3', lvT: 'Level 3・挑戰', ic: '🔍', name: '文法糾錯', en: 'Error correction', time: 25, desc: '會考低答對率考題改編：先找出錯處，再選出正確答案。' },
+  fix:     { lv: 'l3', lvT: 'Level 3・挑戰', ic: '🔍', name: '文法糾錯', en: 'Error correction', time: 60, desc: '會考低答對率考題改編：先找出錯處，再選出正確答案。' },
   news:    { lv: 'l4', lvT: 'Level 4・實戰', ic: '📰', name: '新聞句解讀', en: 'Real-world English', time: 30, desc: '國際新聞的真實句子，看懂本課文法，選出正確的中文翻譯。' },
   order:   { lv: 'lx', lvT: 'Review', ic: '🧩', name: '句子重組', en: 'Sentence order', time: 30, desc: '看中文，把打散的單字排回課文句子。' },
   passage: { lv: 'lx', lvT: 'Review', ic: '📄', name: '課文排序', en: 'Paragraph order', time: 0, desc: '看整篇中文，把打散的課文句子排回正確順序，不限時。' },

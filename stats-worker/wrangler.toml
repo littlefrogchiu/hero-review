@@ -6,4 +6,4 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "hero305-stats"
-database_id = "TO_BE_FILLED"
+database_id = "752d2c0c-da70-4d3d-af17-74572a140900"

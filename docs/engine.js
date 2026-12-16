@@ -6,7 +6,7 @@ const BATTLE_N = { vocab: 12, verb: 12, poly: 10, grammar: 10, fix: 8, news: 8, 
 const PREFIX = 'hero305-';
 
 /* ---------- 匿名使用統計（Cloudflare Worker；只在正式網站送出，不含姓名） ---------- */
-const STATS_URL = '';
+const STATS_URL = 'https://hero305-stats.littlefrog-chiu.workers.dev';
 function track(ev) {
   if (!STATS_URL || !/github\.io$/.test(location.hostname)) return;
   let did = store.get('did', null);

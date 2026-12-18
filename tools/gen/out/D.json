@@ -1,0 +1,700 @@
+[
+ {
+  "id": "linking",
+  "name": "連綴動詞",
+  "aliases": [
+   "連綴動詞",
+   "連綴",
+   "感官動詞+形容詞",
+   "look",
+   "sound",
+   "smell",
+   "taste",
+   "feel",
+   "become",
+   "get + 形容詞",
+   "linking verb"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "連綴動詞（look / sound / feel / become…）"
+   },
+   {
+    "c": 2,
+    "label": "形容詞（補語）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "The cake from that shop {1:tastes} {2:delicious}.",
+    "zh": "那家店的蛋糕{1:吃起來}很{2:美味}。"
+   },
+   {
+    "en": "You {1:look} {2:sad} today. What happened?",
+    "zh": "你今天{1:看起來}很{2:難過}。發生什麼事了？"
+   },
+   {
+    "en": "Your new song {1:sounds} {2:great} to me.",
+    "zh": "我覺得你的新歌{1:聽起來}很{2:棒}。"
+   },
+   {
+    "en": "The flowers in the garden {1:smell} so {2:good}.",
+    "zh": "花園裡的花{1:聞起來}好{2:香}。"
+   },
+   {
+    "en": "I {1:feel} {2:cold}, so please close the window.",
+    "zh": "我{1:覺得}好{2:冷}，所以請把窗戶關上。"
+   },
+   {
+    "en": "It {1:gets} {2:dark} very early in winter.",
+    "zh": "冬天天色很早就{1:變}{2:暗}了。"
+   },
+   {
+    "en": "My little brother {1:became} {2:angry} when he lost the game.",
+    "zh": "我弟弟比賽輸了之後就{1:變得}很{2:生氣}。"
+   },
+   {
+    "en": "Does the soup {1:taste} {2:bad}? You didn't eat any.",
+    "zh": "這湯{1:喝起來}很{2:難喝}嗎？你一口都沒喝。"
+   },
+   {
+    "en": "The sky {1:turned} {2:gray} before the heavy rain.",
+    "zh": "大雨來之前，天空{1:變得}{2:灰濛濛的}。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "After the long test, all the students {1:looked} {2:tired}.",
+    "zh": "漫長的考試結束後，所有學生{1:看起來}都很{2:累}。"
+   },
+   {
+    "en": "The class {1:became} {2:bored} when the teacher repeated the same story.",
+    "zh": "老師重複講同一個故事時，全班都{1:變得}很{2:無聊}。"
+   },
+   {
+    "en": "Your idea {1:sounds} {2:simple}, but it is hard to do.",
+    "zh": "你的點子{1:聽起來}很{2:簡單}，但做起來很難。"
+   },
+   {
+    "en": "The kids {1:got} {2:excited} when they saw the school fair.",
+    "zh": "孩子們看到園遊會時都{1:變得}很{2:興奮}。"
+   },
+   {
+    "en": "Grandma's pumpkin pie always {1:smells} {2:lovely}.",
+    "zh": "奶奶的南瓜派總是{1:聞起來}好{2:香}。"
+   },
+   {
+    "en": "This lemon cake {1:tastes} {2:sweet} and fresh.",
+    "zh": "這個檸檬蛋糕{1:吃起來}{2:甜甜的}又很清爽。"
+   }
+  ],
+  "news": [
+   {
+    "en": "If the dough {1:feels} {2:cold}, warm it up in your hands by kneading it slightly.",
+    "zh": "如果麵團{1:摸起來}很{2:冰}，就用手稍微揉一揉讓它變暖。",
+    "outlet": "The Guardian",
+    "title": "Matcha Christmas tree cookies and vanilla puppy-shaped biscuits – recipes by Michelle Lu",
+    "date": "2026-12-15",
+    "url": "https://www.theguardian.com/food/2026/dec/16/matcha-christmas-tree-cookies-and-vanilla-puppy-shaped-biscuits-recipes-by-michelle-lu"
+   },
+   {
+    "en": "And the economics {1:looked} {2:great} because an ostrich can lay 40 eggs per year.",
+    "zh": "而且經濟效益{1:看起來}很{2:好}，因為一隻鴕鳥一年可以生 40 顆蛋。",
+    "outlet": "NPR",
+    "title": "Some American farmers are betting big on ostrich meat",
+    "date": "2026-11-27",
+    "url": "https://www.npr.org/2026/11/27/nx-s1-6054177/some-american-farmers-are-betting-big-on-ostrich-meat"
+   }
+  ]
+ },
+ {
+  "id": "perception-causative",
+  "name": "感官動詞與使役動詞",
+  "aliases": [
+   "感官動詞",
+   "使役動詞",
+   "see + O + V",
+   "hear",
+   "watch",
+   "make + O + V",
+   "let",
+   "have + O + V",
+   "讓",
+   "使",
+   "causative",
+   "perception verbs"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "感官動詞 / 使役動詞"
+   },
+   {
+    "c": 2,
+    "label": "原形動詞 / V-ing"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:saw} a cat {2:jump} over the wall.",
+    "zh": "我{1:看到}一隻貓{2:跳}過牆。"
+   },
+   {
+    "en": "We {1:heard} someone {2:singing} next door.",
+    "zh": "我們{1:聽到}隔壁有人{2:在唱歌}。"
+   },
+   {
+    "en": "Mom {1:made} me {2:clean} my room before dinner.",
+    "zh": "媽媽{1:叫}我晚餐前{2:打掃}房間。"
+   },
+   {
+    "en": "Will your parents {1:let} you {2:go} to the party?",
+    "zh": "你爸媽會{1:讓}你{2:去}派對嗎？"
+   },
+   {
+    "en": "The teacher {1:had} us {2:run} around the playground ten times.",
+    "zh": "老師{1:要}我們繞操場{2:跑}十圈。"
+   },
+   {
+    "en": "Did you {1:watch} the boys {2:play} basketball after school?",
+    "zh": "你放學後有{1:看}那些男生{2:打}籃球嗎？"
+   },
+   {
+    "en": "This funny movie always {1:makes} me {2:laugh}.",
+    "zh": "這部好笑的電影總是{1:讓}我{2:笑}出來。"
+   },
+   {
+    "en": "My dad doesn't {1:let} me {2:play} computer games at night.",
+    "zh": "我爸晚上不{1:讓}我{2:玩}電腦遊戲。"
+   },
+   {
+    "en": "I {1:felt} the house {2:shake} last night.",
+    "zh": "昨晚我{1:感覺到}房子在{2:搖}。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "The shopkeeper {1:let} us {2:try} a sample of the new cookies.",
+    "zh": "店老闆{1:讓}我們{2:試吃}新餅乾的樣品。"
+   },
+   {
+    "en": "We {1:watched} the soldiers {2:wave} to the people on the street.",
+    "zh": "我們{1:看著}士兵們向街上的人{2:揮手}。"
+   },
+   {
+    "en": "The dentist {1:had} me {2:open} my mouth wide.",
+    "zh": "牙醫{1:要}我把嘴巴{2:張}大。"
+   },
+   {
+    "en": "Early in the morning, I {1:heard} the hens {2:making} noise on the farm.",
+    "zh": "一大早我就{1:聽到}農場的母雞{2:在吵}。"
+   },
+   {
+    "en": "The teacher {1:made} the student who cheated {2:say} sorry.",
+    "zh": "老師{1:要}那個作弊的學生{2:道歉}。"
+   },
+   {
+    "en": "Nobody {1:saw} the spider {2:climbing} up the wall.",
+    "zh": "沒有人{1:看到}那隻蜘蛛{2:正在}往牆上{2:爬}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "Unlike its more famous cousin, Ig Nobel winners are picked for science that first {1:makes} you {2:laugh}, then {1:makes} you {2:think}.",
+    "zh": "和名氣更大的「表親」諾貝爾獎不同，搞笑諾貝爾獎得主是因為那些先{1:讓}你{2:發笑}、再{1:讓}你{2:思考}的科學而獲選。",
+    "outlet": "BBC",
+    "title": "BBC Inside Science - Ig Nobel Prizes: The craziest night in science",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/sounds/play/w3ct978r"
+   },
+   {
+    "en": "You could {1:see} Palmer {2:getting} better every single week, the confidence coming back, but then there was the complexity caused by Chelsea's defence.",
+    "zh": "你可以{1:看到} Palmer 每個星期都{2:越來越}好、信心也回來了，但接著卻遇上切爾西防守帶來的複雜狀況。",
+    "outlet": "BBC Sport",
+    "title": "Cole Palmer: Can Chelsea playmaker salvage his season?",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cm702pze6r5no"
+   },
+   {
+    "en": "Which goes some way to explaining why scrolling through other people's Christmas photos always {1:makes} me {2:feel} slightly left behind.",
+    "zh": "這多少解釋了為什麼滑別人的聖誕節照片總是{1:讓}我{2:覺得}自己有點被拋在後面。",
+    "outlet": "The Guardian",
+    "title": "Don’t feel glum if your friends are having more fun this Christmas – there’s a mathematical explanation",
+    "date": "2026-12-13",
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/13/friends-more-fun-this-christmas-mathematical-explanation"
+   }
+  ]
+ },
+ {
+  "id": "ditransitive",
+  "name": "授與動詞",
+  "aliases": [
+   "授與動詞",
+   "授予動詞",
+   "雙受詞",
+   "give sb sth",
+   "give sth to sb",
+   "buy sth for sb",
+   "send",
+   "to / for",
+   "ditransitive",
+   "間接受詞"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "授與動詞（give / send / buy…）"
+   },
+   {
+    "c": 2,
+    "label": "人（接受者）"
+   },
+   {
+    "c": 3,
+    "label": "to / for"
+   }
+  ],
+  "basic": [
+   {
+    "en": "My aunt {1:gave} {2:me} a new bike last year.",
+    "zh": "我阿姨去年{1:送}{2:我}一台新腳踏車。"
+   },
+   {
+    "en": "Can you {1:pass} {2:me} the salt, please?",
+    "zh": "可以請你把鹽{1:遞}給{2:我}嗎？"
+   },
+   {
+    "en": "Dad {1:bought} some flowers {3:for} {2:Mom} yesterday.",
+    "zh": "爸爸昨天{1:買}了一些花{3:給}{2:媽媽}。"
+   },
+   {
+    "en": "I {1:sent} a card {3:to} {2:my grandma} last week.",
+    "zh": "我上星期{1:寄}了一張卡片{3:給}{2:奶奶}。"
+   },
+   {
+    "en": "Mr. Lin {1:teaches} {2:us} English every Monday.",
+    "zh": "林老師每週一{1:教}{2:我們}英文。"
+   },
+   {
+    "en": "Will you {1:lend} your pen {3:to} {2:me}?",
+    "zh": "你可以把筆{1:借}{3:給}{2:我}嗎？"
+   },
+   {
+    "en": "She {1:made} {2:her son} a big breakfast this morning.",
+    "zh": "她今天早上{1:做}了一頓豐盛的早餐給{2:她兒子}。"
+   },
+   {
+    "en": "Please {1:show} your ticket {3:to} {2:the man} at the door.",
+    "zh": "請把你的票{1:給}門口那位{2:先生}{1:看}。"
+   },
+   {
+    "en": "Grandpa {1:told} {2:us} a funny story about his dog.",
+    "zh": "爺爺{1:講}了一個關於他的狗的好笑故事給{2:我們}聽。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "The salesman {1:offered} {2:us} a big discount on the bikes.",
+    "zh": "業務員{1:給}了{2:我們}腳踏車的大折扣。"
+   },
+   {
+    "en": "Mom {1:baked} a pumpkin pie {3:for} {2:our relatives}.",
+    "zh": "媽媽{1:烤}了一個南瓜派{3:給}{2:我們的親戚}。"
+   },
+   {
+    "en": "The company {1:sends} free samples {3:to} {2:its members}.",
+    "zh": "這家公司{1:寄}免費樣品{3:給}{2:它的會員}。"
+   },
+   {
+    "en": "My uncle {1:bought} {2:me} a box of lollipops when he visited.",
+    "zh": "叔叔來訪時{1:買}了一盒棒棒糖給{2:我}。"
+   },
+   {
+    "en": "The delivery man {1:handed} the box {3:to} {2:my dad}.",
+    "zh": "送貨員把箱子{1:交}{3:給}{2:我爸爸}。"
+   },
+   {
+    "en": "Could you {1:give} {2:me} some tips for the interview?",
+    "zh": "你可以{1:給}{2:我}一些面試的建議嗎？"
+   }
+  ],
+  "news": [
+   {
+    "en": "If you, too, have a pie-loving loved one, why not {1:give} {2:them} the monthly joy of pastry?",
+    "zh": "如果你也有一位愛吃派的家人，何不{1:送}{2:他們}每個月一次的酥皮點心樂趣呢？",
+    "outlet": "The Guardian",
+    "title": "Break with tradition this Christmas",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/food/2026/dec/17/feast-christmas-vegetable-festive-family-food"
+   },
+   {
+    "en": "Her mother, Roberta, usually {1:bought} {2:her} £21 foundation from the brand's shop.",
+    "zh": "她的母親 Roberta 通常會在該品牌的店裡{1:買} 21 英鎊的粉底液給{2:她}。",
+    "outlet": "BBC",
+    "title": "A £17 foundation bought online left a burning rash. Here's how to spot fake make-up",
+    "date": "2026-12-10",
+    "url": "https://www.bbc.co.uk/news/articles/cqrmgvd2dg8mo"
+   },
+   {
+    "en": "She immediately {1:sent} a message {3:to} {2:her partner}, James Sandy, who was at work.",
+    "zh": "她立刻{1:傳}了訊息{3:給}正在上班的{2:伴侶} James Sandy。",
+    "outlet": "CBS News",
+    "title": "Toddler born deaf can hear after gene therapy trial breakthrough her parents call \"mind-blowing\"",
+    "date": "2024-05-10",
+    "url": "https://www.cbsnews.com/news/gene-therapy-trial-deafness-uk-girl-born-deaf-can-hear/"
+   },
+   {
+    "en": "\"It {1:gives} {2:me} so much joy to bake for people,\" she said.",
+    "zh": "她說：「為大家烘焙{1:帶給}{2:我}好多快樂。」",
+    "outlet": "NPR",
+    "title": "At this Little Free Bakery in Austin, neighbors come for the pastries and stay for community connection",
+    "date": "2026-11-25",
+    "url": "https://www.npr.org/2026/11/25/nx-s1-6005522/little-free-bakery-austin-community-connection"
+   }
+  ]
+ },
+ {
+  "id": "spend-take-cost",
+  "name": "花費的說法（spend / take / cost）",
+  "aliases": [
+   "花費",
+   "花時間",
+   "花錢",
+   "spend",
+   "take",
+   "cost",
+   "It takes",
+   "spend V-ing",
+   "spend on",
+   "花了多少錢",
+   "花多久"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "spend / take / cost"
+   },
+   {
+    "c": 2,
+    "label": "V-ing / on / to V"
+   },
+   {
+    "c": 3,
+    "label": "時間或金錢"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:spend} {3:two hours} {2:doing} my homework every night.",
+    "zh": "我每天晚上{1:花}{3:兩個小時}{2:寫}功課。"
+   },
+   {
+    "en": "She {1:spent} {3:500 dollars} {2:on} a new dress.",
+    "zh": "她{1:花}了{3:五百元}{2:買}一件新洋裝。"
+   },
+   {
+    "en": "It {1:takes} me {3:twenty minutes} {2:to walk} to school.",
+    "zh": "我{2:走路}到學校{1:要花}{3:二十分鐘}。"
+   },
+   {
+    "en": "The new shoes {1:cost} me {3:800 dollars}.",
+    "zh": "這雙新鞋{1:花了}我{3:八百元}。"
+   },
+   {
+    "en": "How long did it {1:take} you {2:to finish} the book?",
+    "zh": "你{1:花}了多久{2:看完}這本書？"
+   },
+   {
+    "en": "We {1:spent} {3:all weekend} {2:playing} games at home.",
+    "zh": "我們{1:花}了{3:整個週末}在家{2:玩}遊戲。"
+   },
+   {
+    "en": "Don't {1:spend} {3:too much money} {2:on} snacks.",
+    "zh": "不要{1:花}{3:太多錢}{2:在}零食上。"
+   },
+   {
+    "en": "This old bike only {1:cost} {3:100 dollars}.",
+    "zh": "這台舊腳踏車只{1:花了}{3:一百元}。"
+   },
+   {
+    "en": "It {1:took} them {3:three days} {2:to clean} the house.",
+    "zh": "他們{1:花}了{3:三天}{2:打掃}房子。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My sister {1:spends} {3:an hour} {2:painting} every evening.",
+    "zh": "我姊姊每天傍晚都{1:花}{3:一個小時}{2:畫畫}。"
+   },
+   {
+    "en": "The engineers {1:spent} {3:a year} {2:creating} this new product.",
+    "zh": "工程師們{1:花}了{3:一年}{2:創造}出這項新產品。"
+   },
+   {
+    "en": "With the discount, the hairdryer only {1:cost} {3:500 dollars}.",
+    "zh": "打折之後，這台吹風機只{1:花了}{3:五百元}。"
+   },
+   {
+    "en": "It {1:took} the delivery man {3:ten minutes} {2:to find} our location.",
+    "zh": "送貨員{1:花}了{3:十分鐘}才{2:找到}我們的位置。"
+   },
+   {
+    "en": "It {1:takes} {3:many years} {2:to learn} a foreign language well.",
+    "zh": "要{2:學好}一門外語{1:需要花}{3:很多年}。"
+   },
+   {
+    "en": "How much money did you {1:spend} {2:on} popcorn and candy?",
+    "zh": "你{1:花}了多少錢{2:買}爆米花和糖果？"
+   }
+  ],
+  "news": [
+   {
+    "en": "The Hera mission will {1:spend} {3:the next six months} {2:studying} Dimorphos and Didymos, sending back more images taken from closer up in higher resolution.",
+    "zh": "赫拉任務將{1:花}{3:接下來的六個月}{2:研究}雙衛星小行星 Dimorphos 和 Didymos，並從更近的距離傳回更高解析度的影像。",
+    "outlet": "BBC",
+    "title": "Hera mission images from asteroid crash show stadium-sized crater",
+    "date": "2026-11-25",
+    "url": "https://www.bbc.co.uk/news/articles/cw8dv112r5gmo"
+   },
+   {
+    "en": "Diagnosed with autism at 33, Freeman had {1:spent} {3:much of her life} {2:struggling} to understand her own feelings.",
+    "zh": "Freeman 33 歲時被診斷出自閉症，在那之前她{1:花}了{3:大半輩子}{2:努力}去理解自己的感受。",
+    "outlet": "NPR",
+    "title": "'Morning Edition' hosts revisit their favorite interviews of 2026",
+    "date": "2026-12-16",
+    "url": "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026"
+   }
+  ]
+ },
+ {
+  "id": "used-to",
+  "name": "used to（過去的習慣）",
+  "aliases": [
+   "used to",
+   "use to",
+   "過去習慣",
+   "以前常常",
+   "過去的習慣",
+   "didn't use to",
+   "以前",
+   "used to + V"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "used to"
+   },
+   {
+    "c": 2,
+    "label": "原形動詞"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:used to} {2:be} afraid of big dogs.",
+    "zh": "我{1:以前}很{2:怕}大狗。"
+   },
+   {
+    "en": "My dad {1:used to} {2:play} baseball when he was young.",
+    "zh": "我爸爸年輕時{1:以前常}{2:打}棒球。"
+   },
+   {
+    "en": "There {1:used to} {2:be} a big tree in front of our school.",
+    "zh": "我們學校前面{1:以前}{2:有}一棵大樹。"
+   },
+   {
+    "en": "She didn't {1:use to} {2:like} vegetables, but now she does.",
+    "zh": "她{1:以前}不{2:喜歡}吃青菜，但現在喜歡了。"
+   },
+   {
+    "en": "Did you {1:use to} {2:walk} to school every day?",
+    "zh": "你{1:以前}每天都{2:走路}上學嗎？"
+   },
+   {
+    "en": "We {1:used to} {2:live} in a small town near the sea.",
+    "zh": "我們{1:以前}{2:住}在海邊的一個小鎮。"
+   },
+   {
+    "en": "Grandma {1:used to} {2:tell} me stories before bed.",
+    "zh": "奶奶{1:以前常在}睡前{2:講}故事給我聽。"
+   },
+   {
+    "en": "Tom {1:used to} {2:get up} late, but now he gets up early.",
+    "zh": "Tom {1:以前}都很晚{2:起床}，但現在很早起。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My grandpa {1:used to} {2:be} a soldier when he was young.",
+    "zh": "我爺爺年輕時{1:曾經}{2:是}一名軍人。"
+   },
+   {
+    "en": "This old store {1:used to} {2:sell} cheap candy and lollipops.",
+    "zh": "這家老店{1:以前}{2:賣}便宜的糖果和棒棒糖。"
+   },
+   {
+    "en": "In my childhood, I {1:used to} {2:keep} a pet bunny.",
+    "zh": "我小時候{1:曾經}{2:養}過一隻寵物兔。"
+   },
+   {
+    "en": "My aunt {1:used to} {2:work} as a lawyer in a big company.",
+    "zh": "我阿姨{1:以前}在一家大公司{2:當}律師。"
+   },
+   {
+    "en": "People {1:used to} {2:write} letters to their foreign friends.",
+    "zh": "人們{1:以前}會{2:寫}信給外國朋友。"
+   },
+   {
+    "en": "When I was a kid, I {1:used to} {2:have} a sweet tooth.",
+    "zh": "我小時候{1:以前}很{2:愛}吃甜食。"
+   }
+  ],
+  "news": [
+   {
+    "en": "\"I {1:used to} {2:hate} the alarm clock, and now I love it because it means I've potentially got another day ahead,\" he said.",
+    "zh": "他說：「我{1:以前}很{2:討厭}鬧鐘，現在卻很愛它，因為那代表我可能又多了一天。」",
+    "outlet": "BBC",
+    "title": "Comedian Elis James says Rhod Gilbert paid off his overdraft",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/c8e3969k2r59o"
+   },
+   {
+    "en": "Mike {1:used to} {2:ride} with a \"gang\" in Ithaca and now rides with one in Burlington, Vermont.",
+    "zh": "Mike {1:以前}在綺色佳和一群「車友幫」一起{2:騎車}，現在則在佛蒙特州的伯靈頓和另一群人一起騎。",
+    "outlet": "The Guardian",
+    "title": "Can you solve it? This biker puzzle is a ride!",
+    "date": "2026-12-07",
+    "url": "https://www.theguardian.com/science/2026/dec/07/can-you-solve-it-this-biker-puzzle-is-a-ride"
+   }
+  ]
+ },
+ {
+  "id": "passive",
+  "name": "被動語態",
+  "aliases": [
+   "被動",
+   "被動語態",
+   "被動式",
+   "be + p.p.",
+   "passive voice",
+   "passive",
+   "by",
+   "被",
+   "is made",
+   "was built"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "be 動詞（含助動詞 / 完成式）"
+   },
+   {
+    "c": 2,
+    "label": "過去分詞 p.p."
+   },
+   {
+    "c": 3,
+    "label": "by（動作者）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "This classroom {1:is} {2:cleaned} every day.",
+    "zh": "這間教室每天都{1:有人}{2:打掃}。"
+   },
+   {
+    "en": "The window {1:was} {2:broken} {3:by} the boys yesterday.",
+    "zh": "窗戶昨天{1:被}那些男生{2:打破}了。"
+   },
+   {
+    "en": "English {1:is} {2:spoken} in many countries.",
+    "zh": "很多國家都{2:說}英語。"
+   },
+   {
+    "en": "The birthday cake {1:was} {2:made} {3:by} my sister.",
+    "zh": "這個生日蛋糕是{3:由}我姊姊{2:做}的。"
+   },
+   {
+    "en": "{1:Were} these photos {2:taken} in Japan?",
+    "zh": "這些照片是在日本{2:拍}的嗎？"
+   },
+   {
+    "en": "The library {1:will be} {2:closed} next Monday.",
+    "zh": "圖書館下週一{2:不開放}。"
+   },
+   {
+    "en": "Your homework {1:must be} {2:finished} before dinner.",
+    "zh": "你的功課{1:必須}在晚餐前{2:完成}。"
+   },
+   {
+    "en": "The lost dog {1:has been} {2:found} {3:by} a kind girl.",
+    "zh": "那隻走失的狗已經{1:被}一個好心的女孩{2:找到}了。"
+   },
+   {
+    "en": "The game {1:wasn't} {2:played} because of the rain.",
+    "zh": "因為下雨，比賽{2:沒有舉行}。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "The pumpkin pie {1:was} {2:baked} {3:by} my grandma.",
+    "zh": "這個南瓜派是{3:由}我奶奶{2:烤}的。"
+   },
+   {
+    "en": "This product {1:is} {2:made} in Taiwan and {2:sold} everywhere.",
+    "zh": "這項產品是在台灣{2:製造}的，而且到處都有{2:賣}。"
+   },
+   {
+    "en": "The school fair {1:will be} {2:held} next Friday.",
+    "zh": "園遊會將在下週五{2:舉行}。"
+   },
+   {
+    "en": "Christmas Eve {1:is} {2:celebrated} in many countries.",
+    "zh": "很多國家都會{2:慶祝}平安夜。"
+   },
+   {
+    "en": "The new bridge {1:was} {2:built} {3:by} a team of engineers.",
+    "zh": "這座新橋是{3:由}一群工程師{2:建造}的。"
+   },
+   {
+    "en": "The singer {1:was} {2:interviewed} on TV last night.",
+    "zh": "那位歌手昨晚在電視上{1:接受}{2:訪問}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "The nearly two-pound meteorite {1:was} {2:found} in Mali.",
+    "zh": "這顆將近兩磅重的隕石是在馬利{2:被發現}的。",
+    "outlet": "CBS News",
+    "title": "Rose-colored meteorite found in the Sahara Desert turns out to be 4.1 billion-year-old piece of Mars",
+    "date": "2026-10-30",
+    "url": "https://www.cbsnews.com/news/mars-meteorite-found-sahara-desert/"
+   },
+   {
+    "en": "The final {1:will be} {2:played} at Wembley on Sunday, 21 March.",
+    "zh": "決賽將於 3 月 21 日星期日在溫布利球場{2:舉行}。",
+    "outlet": "BBC Sport",
+    "title": "Carabao Cup draw: Man City to face Everton, Liverpool play Crystal Palace",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cklyeeld5eg3o"
+   },
+   {
+    "en": "Apophis {1:was} {2:discovered} in 2004 and it {1:was} initially {2:thought} it might hit the Earth as early as 13 April 2029.",
+    "zh": "阿波菲斯小行星於 2004 年{1:被}{2:發現}，當初{1:被}{2:認為}最快可能在 2029 年 4 月 13 日撞上地球。",
+    "outlet": "BBC",
+    "title": "Hera mission images from asteroid crash show stadium-sized crater",
+    "date": "2026-11-25",
+    "url": "https://www.bbc.co.uk/news/articles/cw8dv112r5gmo"
+   },
+   {
+    "en": "So far this year, Joro spiders {1:have been} {2:spotted} in Georgia, the Carolinas, Tennessee and Alabama, according to public trackers.",
+    "zh": "根據公開的追蹤資料，今年到目前為止，喬羅蛛已在喬治亞州、南北卡羅來納州、田納西州和阿拉巴馬州{1:被}{2:發現}。",
+    "outlet": "CBS News",
+    "title": "Huge, invasive Joro spiders are spreading in several states again. Here's what to do if you spot one.",
+    "date": "2026-08-20",
+    "url": "https://www.cbsnews.com/news/joro-spiders-spreading-invasive-species-what-to-do/"
+   }
+  ]
+ }
+]

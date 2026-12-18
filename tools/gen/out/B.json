@@ -1,0 +1,802 @@
+[
+ {
+  "id": "modal",
+  "name": "助動詞",
+  "aliases": [
+   "助動詞",
+   "情態助動詞",
+   "modal",
+   "modal verbs",
+   "can",
+   "could",
+   "may",
+   "must",
+   "should",
+   "have to",
+   "don't have to",
+   "不必"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "助動詞（can / may / must / should / have to）"
+   },
+   {
+    "c": 2,
+    "label": "原形動詞"
+   }
+  ],
+  "basic": [
+   {
+    "en": "My little sister {1:can} {2:ride} a bike now.",
+    "zh": "我妹妹現在{1:會}{2:騎}腳踏車了。"
+   },
+   {
+    "en": "You {1:should} {2:go} to bed early tonight.",
+    "zh": "你今晚{1:應該}早點{2:睡覺}。"
+   },
+   {
+    "en": "Students {1:must} {2:wear} their school uniforms on Monday.",
+    "zh": "學生星期一{1:必須}{2:穿}制服。"
+   },
+   {
+    "en": "{1:May} I {2:use} your pencil for a minute?",
+    "zh": "我{1:可以}{2:用}一下你的鉛筆嗎？"
+   },
+   {
+    "en": "We {1:don't have to} {2:get} up early on Sunday.",
+    "zh": "我們星期天{1:不必}早{2:起}。"
+   },
+   {
+    "en": "{1:Can} you {2:help} me with my math homework?",
+    "zh": "你{1:可以}{2:幫}我寫數學作業嗎？"
+   },
+   {
+    "en": "Tom {1:has to} {2:take} care of his dog every day.",
+    "zh": "Tom 每天都{1:得}{2:照顧}他的狗。"
+   },
+   {
+    "en": "It is cloudy. It {1:may} {2:rain} this afternoon.",
+    "zh": "天空多雲，今天下午{1:可能}會{2:下雨}。"
+   },
+   {
+    "en": "You {1:shouldn't} {2:play} computer games all night.",
+    "zh": "你{1:不應該}整晚{2:打}電腦遊戲。"
+   },
+   {
+    "en": "When I was five, I {1:could} {2:swim} very well.",
+    "zh": "我五歲時就{1:能}{2:游}得很好。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "You {1:must not} {2:cheat} on the test.",
+    "zh": "你考試{1:絕對不可以}{2:作弊}。"
+   },
+   {
+    "en": "We {1:should} {2:celebrate} Grandpa's birthday at a nice restaurant.",
+    "zh": "我們{1:應該}在一家不錯的餐廳{2:慶祝}爺爺的生日。"
+   },
+   {
+    "en": "With this card, you {1:can} {2:get} a big discount on shoes.",
+    "zh": "用這張卡，你買鞋子{1:可以}{2:享有}很大的折扣。"
+   },
+   {
+    "en": "An engineer {1:has to} {2:fix} many problems every day.",
+    "zh": "工程師每天{1:必須}{2:處理}很多問題。"
+   },
+   {
+    "en": "You {1:don't have to} {2:pay} for the delivery today.",
+    "zh": "今天你{1:不必}{2:付}運費。"
+   },
+   {
+    "en": "Learning a foreign language {1:may} {2:open} new doors for you.",
+    "zh": "學一種外語{1:可能}會為你{2:打開}新的大門。"
+   },
+   {
+    "en": "{1:Could} you {2:repeat} the question, please?",
+    "zh": "{1:可以}請你再{2:重複}一次問題嗎？"
+   }
+  ],
+  "news": [
+   {
+    "en": "The telescope will observe infrared light which {1:can} {2:reveal} objects hidden by clouds of space dust.",
+    "zh": "這座望遠鏡將觀測紅外線，紅外線{1:能}{2:揭露}被太空塵埃雲遮住的天體。",
+    "outlet": "BBC News",
+    "title": "First photos of space from Nasa's Nancy Grace Roman telescope",
+    "date": "2026-12-07",
+    "url": "https://www.bbc.co.uk/news/articles/cq782zn2p104o"
+   },
+   {
+    "en": "Roman will study millions of galaxies to map where this hidden matter {1:may} {2:be}.",
+    "zh": "羅曼望遠鏡將研究數百萬個星系，畫出這種隱藏物質{1:可能}{2:在}哪裡。",
+    "outlet": "BBC News",
+    "title": "First photos of space from Nasa's Nancy Grace Roman telescope",
+    "date": "2026-12-07",
+    "url": "https://www.bbc.co.uk/news/articles/cq782zn2p104o"
+   },
+   {
+    "en": "The dough {1:should} {2:feel} a little thicker than mashed potato.",
+    "zh": "麵團摸起來{1:應該}{2:要}比馬鈴薯泥稍微濃稠一點。",
+    "outlet": "The Guardian",
+    "title": "Matcha Christmas tree cookies and vanilla puppy-shaped biscuits – recipes by Michelle Lu",
+    "date": "2026-12-15",
+    "url": "https://www.theguardian.com/food/2026/dec/16/matcha-christmas-tree-cookies-and-vanilla-puppy-shaped-biscuits-recipes-by-michelle-lu"
+   },
+   {
+    "en": "The inside screen {1:must} {2:be} treated with care.",
+    "zh": "內側螢幕{1:必須}小心使用。",
+    "outlet": "The Guardian",
+    "title": "Apple iPhone Duo review: the most novel and interesting iPhone in almost a decade",
+    "date": "2026-11-23",
+    "url": "https://www.theguardian.com/technology/2026/nov/23/apple-iphone-duo-review-most-novel-interesting-iphone-in-almost-a-decade"
+   }
+  ]
+ },
+ {
+  "id": "imperative",
+  "name": "祈使句",
+  "aliases": [
+   "祈使句",
+   "祈使",
+   "命令句",
+   "imperative",
+   "Don't",
+   "Please",
+   "Let's",
+   "Let us",
+   "Be",
+   "原形動詞開頭"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "原形動詞（句首）"
+   },
+   {
+    "c": 2,
+    "label": "Don't / Please / Let's / Never"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:Open} your books to page ten.",
+    "zh": "{1:翻開}課本到第十頁。"
+   },
+   {
+    "en": "{2:Please} {1:close} the door after you.",
+    "zh": "{2:請}隨手{1:關}門。"
+   },
+   {
+    "en": "{2:Don't} {1:run} in the classroom.",
+    "zh": "{2:不要}在教室裡{1:奔跑}。"
+   },
+   {
+    "en": "{2:Let's} {1:go} to the park after school.",
+    "zh": "放學後{2:我們}{1:去}公園{2:吧}。"
+   },
+   {
+    "en": "{1:Be} quiet. The baby is sleeping.",
+    "zh": "{1:安靜}一點，寶寶正在睡覺。"
+   },
+   {
+    "en": "{2:Don't} {1:forget} to bring your umbrella tomorrow.",
+    "zh": "明天{2:別}{1:忘了}帶雨傘。"
+   },
+   {
+    "en": "{1:Wash} your hands before dinner, Amy.",
+    "zh": "Amy，吃晚餐前先{1:洗}手。"
+   },
+   {
+    "en": "{2:Let's} not {1:watch} TV tonight.",
+    "zh": "今晚{2:我們}別{1:看}電視了吧。"
+   },
+   {
+    "en": "{2:Never} {1:give} up on your dreams.",
+    "zh": "{2:永遠不要}{1:放棄}你的夢想。"
+   },
+   {
+    "en": "{2:Please} {1:turn} off the lights when you leave.",
+    "zh": "離開時{2:請}{1:關}燈。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{2:Don't} {1:laugh} at other people's mistakes.",
+    "zh": "{2:不要}{1:嘲笑}別人的錯誤。"
+   },
+   {
+    "en": "{2:Let's} {1:celebrate} our success with a big pizza!",
+    "zh": "{2:我們}叫個大披薩來{1:慶祝}成功{2:吧}！"
+   },
+   {
+    "en": "{1:Be} honest and {2:don't} {1:cheat} on the test.",
+    "zh": "{1:要}誠實，考試{2:不要}{1:作弊}。"
+   },
+   {
+    "en": "{2:Please} {1:repeat} after me and {1:say} it slowly.",
+    "zh": "{2:請}跟著我{1:唸}，慢慢{1:說}。"
+   },
+   {
+    "en": "{1:Look} up the new words in your dictionary.",
+    "zh": "用你的字典{1:查}這些新單字。"
+   },
+   {
+    "en": "{2:Don't} {1:waste} food. {1:Finish} your potatoes.",
+    "zh": "{2:別}{1:浪費}食物，把你的馬鈴薯{1:吃完}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:Keep} on going when you'd rather do something else.",
+    "zh": "就算你寧願去做別的事，也要{1:堅持}下去。",
+    "outlet": "BBC Sport",
+    "title": "Anthony Joshua: From troubled teenager to world champion",
+    "date": "2026-12-01",
+    "url": "https://www.bbc.co.uk/sport/boxing/articles/crn80g5y5z4vo"
+   },
+   {
+    "en": "{1:Look} out for unusual emails, text messages or requests for personal information",
+    "zh": "{1:留意}不尋常的電子郵件、簡訊，或索取個人資料的要求。",
+    "outlet": "BBC News",
+    "title": "A company has been hacked and my data has been stolen - what should I do?",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/cmwy599l73edo"
+   },
+   {
+    "en": "{1:Use} the difficulty, he used to say.",
+    "zh": "「{1:善用}困難。」他以前常這麼說。",
+    "outlet": "NPR",
+    "title": "Remembering Oscar-winning actor Michael Caine",
+    "date": "2026-12-04",
+    "url": "https://www.npr.org/2026/12/04/nx-s1-6063485/remembering-oscar-winning-actor-michael-caine"
+   },
+   {
+    "en": "{2:Let's} {1:get} back to my interview with opera singer Anthony Roth Costanzo.",
+    "zh": "{2:讓我們}{1:回到}我和歌劇歌手 Anthony Roth Costanzo 的訪談。",
+    "outlet": "NPR",
+    "title": "For opera's Anthony Roth Costanzo, singing countertenor is a joyful catharsis",
+    "date": "2026-11-18",
+    "url": "https://www.npr.org/2026/11/18/nx-s1-6044796/for-operas-anthony-roth-costanzo-singing-countertenor-is-a-joyful-catharsis"
+   },
+   {
+    "en": "{1:Use} store jerk sauce if you have to.",
+    "zh": "必要的話，就{1:用}店裡買的牙買加烤肉醬吧。",
+    "outlet": "NPR",
+    "title": "10 creative cookbooks of 2026 — and a book of cocktails, too",
+    "date": "2026-12-10",
+    "url": "https://www.npr.org/2026/12/10/nx-s1-6044788/best-cookbooks-2026"
+   }
+  ]
+ },
+ {
+  "id": "there-be",
+  "name": "There is / There are",
+  "aliases": [
+   "There is",
+   "There are",
+   "there be",
+   "存在句",
+   "有",
+   "there was",
+   "there were",
+   "there will be",
+   "There 句型",
+   "某處有某物"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "There"
+   },
+   {
+    "c": 2,
+    "label": "be 動詞（依後面名詞的單複數與時態）"
+   },
+   {
+    "c": 3,
+    "label": "名詞（真正的主詞）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:There} {2:is} a {3:cat} under the table.",
+    "zh": "桌子底下{2:有}一隻{3:貓}。"
+   },
+   {
+    "en": "{1:There} {2:are} thirty {3:students} in my class.",
+    "zh": "我們班上{2:有}三十個{3:學生}。"
+   },
+   {
+    "en": "{2:Is} {1:there} a {3:bookstore} near your house?",
+    "zh": "你家附近{2:有}{3:書店}嗎？"
+   },
+   {
+    "en": "{1:There} {2:isn't} any {3:milk} in the bottle.",
+    "zh": "瓶子裡{2:沒有}{3:牛奶}了。"
+   },
+   {
+    "en": "{1:There} {2:was} a big {3:party} at Ben's house last night.",
+    "zh": "昨晚 Ben 家{2:有}一場盛大的{3:派對}。"
+   },
+   {
+    "en": "{1:There} {2:were} many {3:people} at the beach yesterday.",
+    "zh": "昨天海邊{2:有}很多{3:人}。"
+   },
+   {
+    "en": "{1:There} {2:will be} a {3:basketball game} at school tomorrow.",
+    "zh": "明天學校{2:會有}一場{3:籃球比賽}。"
+   },
+   {
+    "en": "How many {3:apples} {2:are} {1:there} in the box?",
+    "zh": "箱子裡{2:有}幾顆{3:蘋果}？"
+   },
+   {
+    "en": "{1:There} {2:is} some {3:juice} in the kitchen.",
+    "zh": "廚房裡{2:有}一些{3:果汁}。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:There} {2:are} many {3:spiders} in the old farm house.",
+    "zh": "那間老農舍裡{2:有}很多{3:蜘蛛}。"
+   },
+   {
+    "en": "{1:There} {2:will be} a {3:school fair} next Friday.",
+    "zh": "下星期五{2:會有}{3:園遊會}。"
+   },
+   {
+    "en": "{1:There} {2:was} a big {3:discount} on chocolate at the store.",
+    "zh": "那家店的巧克力{2:有}很大的{3:折扣}。"
+   },
+   {
+    "en": "{2:Are} {1:there} any {3:foreign} {3:students} in your club?",
+    "zh": "你們社團裡{2:有}{3:外國學生}嗎？"
+   },
+   {
+    "en": "{1:There} {2:were} three {3:pumpkins} on the couch.",
+    "zh": "沙發上{2:有}三顆{3:南瓜}。"
+   },
+   {
+    "en": "{1:There} {2:isn't} a {3:dentist} in our small town.",
+    "zh": "我們的小鎮{2:沒有}{3:牙醫}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:There} {2:is} a separate {3:galaxy} to the top left.",
+    "zh": "左上方{2:有}另一個獨立的{3:星系}。",
+    "outlet": "The Guardian",
+    "title": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/science/ng-interactive/2026/dec/17/billions-of-pixels-zoom-in-and-explore-nasas-astounding-new-images-of-the-cosmos"
+   },
+   {
+    "en": "{1:There} {2:were} further {3:golds} for GB in both the men's and women's tandem sprints.",
+    "zh": "英國在男子和女子雙人協力車衝刺賽中又{2:拿到}更多{3:金牌}。",
+    "outlet": "BBC Sport",
+    "title": "Para-cycling World Championships: Kadeena Cox wins second gold and adds another world record in women's C4 sprint",
+    "date": "2026-11-01",
+    "url": "https://www.bbc.co.uk/sport/cycling/articles/cmrlywzzg8g7o"
+   },
+   {
+    "en": "{1:There} {2:will be} 3,046 {3:athletes} in total, comprising 1,525 female and 1,521 male competitors across 126 events.",
+    "zh": "總共{2:將有} 3,046 名{3:選手}，包括 1,525 名女子和 1,521 名男子選手，參加 126 個項目。",
+    "outlet": "BBC Sport",
+    "title": "Winter Olympics: Nordic Combined dropped from 2030 Games",
+    "date": "2026-07-07",
+    "url": "https://www.bbc.co.uk/sport/olympics/articles/cvgq8vy77qyo"
+   },
+   {
+    "en": "{1:There} {2:are} 4.3m {3:juniors} playing tennis annually with 1.9m playing every month, which Lloyd says are both all-time records.",
+    "zh": "每年{2:有} 430 萬名{3:青少年}打網球，其中 190 萬人每月都打；Lloyd 說這兩個數字都是史上最高紀錄。",
+    "outlet": "BBC Sport",
+    "title": "US Open 2026: No British players left in the singles - but are there reasons to be positive?",
+    "date": "2026-09-05",
+    "url": "https://www.bbc.co.uk/sport/tennis/articles/cy4zvjk74ppo"
+   },
+   {
+    "en": "{1:There} {2:are} cinnamon {3:buns} in brown butter frosting, too, as well as olive oil cake cut into neat slabs.",
+    "zh": "店裡也{2:有}裹著焦化奶油糖霜的肉桂{3:捲}，還有切成整齊方塊的橄欖油蛋糕。",
+    "outlet": "The Guardian",
+    "title": "Outlier, Glasgow G1 – restaurant review",
+    "date": "2026-10-25",
+    "url": "https://www.theguardian.com/food/2026/oct/25/outlier-glasgow-g1-grace-dent-restaurant-review"
+   }
+  ]
+ },
+ {
+  "id": "freq",
+  "name": "頻率副詞",
+  "aliases": [
+   "頻率副詞",
+   "頻率",
+   "frequency adverbs",
+   "always",
+   "usually",
+   "often",
+   "sometimes",
+   "seldom",
+   "never",
+   "多常",
+   "how often"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "頻率副詞"
+   },
+   {
+    "c": 2,
+    "label": "be 動詞 / 助動詞（副詞放在後面）"
+   },
+   {
+    "c": 3,
+    "label": "一般動詞（副詞放在前面）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:always} {3:brush} my teeth before bed.",
+    "zh": "我睡前{1:總是}會{3:刷}牙。"
+   },
+   {
+    "en": "My father {1:usually} {3:drives} to work.",
+    "zh": "我爸爸{1:通常}{3:開車}上班。"
+   },
+   {
+    "en": "Amy {2:is} {1:never} late for school.",
+    "zh": "Amy 上學{1:從不}遲到。"
+   },
+   {
+    "en": "We {1:often} {3:play} basketball after school.",
+    "zh": "我們放學後{1:常常}{3:打}籃球。"
+   },
+   {
+    "en": "Ken {1:sometimes} {3:eats} noodles for breakfast.",
+    "zh": "Ken {1:有時候}早餐{3:吃}麵。"
+   },
+   {
+    "en": "My grandmother {1:seldom} {3:watches} TV at night.",
+    "zh": "我奶奶晚上{1:很少}{3:看}電視。"
+   },
+   {
+    "en": "The students {2:are} {1:always} happy on Friday.",
+    "zh": "學生們星期五{1:總是}很開心。"
+   },
+   {
+    "en": "How often do you {3:go} swimming? I {1:usually} {3:go} on Sundays.",
+    "zh": "你多久{3:去}游泳一次？我{1:通常}星期天{3:去}。"
+   },
+   {
+    "en": "You {2:can} {1:always} ask me for help.",
+    "zh": "你{1:隨時}{2:可以}找我幫忙。"
+   },
+   {
+    "en": "Tina {2:doesn't} {1:often} {3:drink} cold water.",
+    "zh": "Tina {1:不常}{3:喝}冰水。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My little brother {2:is} {1:always} excited about Christmas Eve.",
+    "zh": "我弟弟對平安夜{1:總是}很興奮。"
+   },
+   {
+    "en": "Mom {1:usually} {3:bakes} cookies on weekends.",
+    "zh": "媽媽{1:通常}週末{3:烤}餅乾。"
+   },
+   {
+    "en": "Mr. Lin {1:never} {3:gets} mad at his students.",
+    "zh": "林老師{1:從不}對學生{3:發}脾氣。"
+   },
+   {
+    "en": "I {2:am} {1:often} tired after a long day at school.",
+    "zh": "在學校待了一整天後，我{1:常常}很累。"
+   },
+   {
+    "en": "I {1:seldom} {3:eat} candy because I don't want to see the dentist.",
+    "zh": "我{1:很少}{3:吃}糖果，因為我不想去看牙醫。"
+   },
+   {
+    "en": "Our family {1:sometimes} {3:orders} pizza delivery on Friday nights.",
+    "zh": "我們家星期五晚上{1:有時}會{3:叫}披薩外送。"
+   }
+  ],
+  "news": [
+   {
+    "en": "As you go deeper and further from sunlight, the water {2:is} {1:usually} colder and denser.",
+    "zh": "越往深處、離陽光越遠，海水{1:通常}就越冷、密度也越大。",
+    "outlet": "BBC News",
+    "title": "Why this super El Niño is raising new questions about our changing climate",
+    "date": "2026-12-10",
+    "url": "https://www.bbc.co.uk/news/articles/cv36g2y2pl0po"
+   },
+   {
+    "en": "Europe {2:has} {1:never} sent astronauts up independently.",
+    "zh": "歐洲{1:從來沒有}獨立把太空人送上太空過。",
+    "outlet": "The Guardian",
+    "title": "Europe takes €260m step towards becoming independent space power",
+    "date": "2026-12-15",
+    "url": "https://www.theguardian.com/science/2026/dec/15/europe-space-flight-independent-power-esa"
+   },
+   {
+    "en": "They {2:don't} {1:always} {3:make} sense or follow any logic.",
+    "zh": "它們{1:不見得總是}{3:說得通}，也不一定合乎邏輯。",
+    "outlet": "NPR",
+    "title": "NPR Music: 2026 in music",
+    "date": "2026-12-15",
+    "url": "https://www.npr.org/2026/12/15/nx-s1-6067917/npr-music-2026-in-music"
+   },
+   {
+    "en": "AI imagery {1:often} {3:makes} promises that reality can't keep.",
+    "zh": "AI 生成的圖像{1:常常}{3:做出}現實無法兌現的承諾。",
+    "outlet": "The Guardian",
+    "title": "Signs of the times: how AI tools are taking takeaway posters into the uncanny valley",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/artanddesign/ng-interactive/2026/dec/17/ai-tools-design-takeaways-fliers-posters-signs"
+   }
+  ]
+ },
+ {
+  "id": "exclaim",
+  "name": "感嘆句",
+  "aliases": [
+   "感嘆句",
+   "感嘆",
+   "exclamation",
+   "exclamatory",
+   "What a",
+   "What an",
+   "How",
+   "多麼",
+   "好…啊",
+   "what how 感嘆"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "What (a / an)・How"
+   },
+   {
+    "c": 2,
+    "label": "形容詞 / 副詞"
+   },
+   {
+    "c": 3,
+    "label": "名詞"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:What a} {2:beautiful} {3:day} it is!",
+    "zh": "{1:多麼}{2:美好}的{3:一天}啊！"
+   },
+   {
+    "en": "{1:How} {2:cute} your little dog is!",
+    "zh": "你的小狗{1:好}{2:可愛}啊！"
+   },
+   {
+    "en": "{1:What an} {2:interesting} {3:story} you told us!",
+    "zh": "你跟我們說的{3:故事}{1:真}{2:有趣}！"
+   },
+   {
+    "en": "{1:How} {2:fast} Sam runs!",
+    "zh": "Sam 跑得{1:好}{2:快}啊！"
+   },
+   {
+    "en": "{1:What} {2:delicious} {3:cookies} these are!",
+    "zh": "這些{3:餅乾}{1:真}{2:好吃}！"
+   },
+   {
+    "en": "{1:How} {2:hot} it is today!",
+    "zh": "今天{1:好}{2:熱}啊！"
+   },
+   {
+    "en": "{1:What a} {2:big} {3:house} they live in!",
+    "zh": "他們住的{3:房子}{1:好}{2:大}啊！"
+   },
+   {
+    "en": "{1:What} {2:kind} {3:people} your parents are!",
+    "zh": "你爸媽{1:真是}{2:好心}的{3:人}！"
+   },
+   {
+    "en": "{1:How} {2:well} you sing!",
+    "zh": "你唱得{1:真}{2:好}！"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:What a} {2:lovely} {3:butterfly} it is!",
+    "zh": "{1:好}{2:漂亮}的{3:蝴蝶}啊！"
+   },
+   {
+    "en": "{1:How} {2:surprised} we were at the party!",
+    "zh": "我們在派對上{1:好}{2:驚訝}啊！"
+   },
+   {
+    "en": "{1:What a} {2:helpful} {3:shopkeeper} he is!",
+    "zh": "他{1:真是}個{2:熱心助人}的{3:店老闆}啊！"
+   },
+   {
+    "en": "{1:How} {2:boring} the history class was today!",
+    "zh": "今天的歷史課{1:好}{2:無聊}啊！"
+   },
+   {
+    "en": "{1:What} {2:thick} {3:glasses} the old man wears!",
+    "zh": "那位老先生戴的{3:眼鏡}{1:好}{2:厚}啊！"
+   },
+   {
+    "en": "{1:What a} {2:great} {3:success} our school fair was!",
+    "zh": "我們的園遊會{1:真是}{2:大}{3:成功}！"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:What a} {3:turnaround} in Denmark!",
+    "zh": "丹麥這場比賽的{3:逆轉}{1:真是}精彩！",
+    "outlet": "The Guardian",
+    "title": "Chelsea seal top-four spot, City and Arsenal in playoffs, Bayern stun Barça: WCL league phase finale – as it happened",
+    "date": "2026-12-16",
+    "url": "https://www.theguardian.com/football/live/2026/dec/16/inter-v-arsenal-leuven-v-chelsea-and-more-womens-champions-league-live"
+   },
+   {
+    "en": "{1:What a} {3:catch}!",
+    "zh": "{1:好}一個{3:接殺}！",
+    "outlet": "The Guardian",
+    "title": "Nortje’s late salvo sparks England collapse after Duckett dazzles: first Test, day one – as it happened",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/sport/live/2026/dec/17/south-africa-v-england-first-cricket-test-day-one-live-score-updates"
+   },
+   {
+    "en": "The Pafos keeper kept them in it, but we deserved the second goal and {1:what a} {2:vital} {3:goal} it turned out to be!",
+    "zh": "帕福斯的門將讓他們撐住了，但第二球是我們應得的，而那顆{3:進球}結果{1:多麼}{2:關鍵}啊！",
+    "outlet": "BBC Sport",
+    "title": "Hearts keep believing to give Wouter Vrancken landmark win in Pafos",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cw1mdd3m1mj8o"
+   },
+   {
+    "en": "{1:What a} {3:finish}!",
+    "zh": "{1:多麼}精彩的{3:衝線}！",
+    "outlet": "BBC Sport",
+    "title": "Track Cycling World Championships: Ireland's Lara Gillespie wins gold",
+    "date": "2026-10-18",
+    "url": "https://www.bbc.co.uk/sport/cycling/videos/cjy56pk5wg54o"
+   }
+  ]
+ },
+ {
+  "id": "tag",
+  "name": "附加問句",
+  "aliases": [
+   "附加問句",
+   "附加",
+   "tag question",
+   "tag questions",
+   "isn't it",
+   "don't you",
+   "aren't you",
+   "shall we",
+   "will you",
+   "反問",
+   "確認問句"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "附加問句（助動詞 + 代名詞）"
+   },
+   {
+    "c": 2,
+    "label": "前句的動詞（決定用哪個助動詞、肯定或否定）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "It {2:is} a nice day, {1:isn't it}?",
+    "zh": "今天天氣很好，{1:不是嗎}？"
+   },
+   {
+    "en": "You {2:like} apples, {1:don't you}?",
+    "zh": "你喜歡蘋果，{1:對吧}？"
+   },
+   {
+    "en": "Tom {2:can't} swim, {1:can he}?",
+    "zh": "Tom 不會游泳，{1:是吧}？"
+   },
+   {
+    "en": "Your sister {2:went} to Tainan last week, {1:didn't she}?",
+    "zh": "你姊姊上星期去了台南，{1:不是嗎}？"
+   },
+   {
+    "en": "They {2:aren't} in the library, {1:are they}?",
+    "zh": "他們不在圖書館，{1:對吧}？"
+   },
+   {
+    "en": "Mary {2:has} a cat, {1:doesn't she}?",
+    "zh": "Mary 有養一隻貓，{1:不是嗎}？"
+   },
+   {
+    "en": "You {2:will} come to my party, {1:won't you}?",
+    "zh": "你會來我的派對，{1:對吧}？"
+   },
+   {
+    "en": "He {2:didn't} finish his homework, {1:did he}?",
+    "zh": "他沒寫完功課，{1:對吧}？"
+   },
+   {
+    "en": "{2:Open} the window, {1:will you}?",
+    "zh": "把窗戶{2:打開}，{1:好嗎}？"
+   },
+   {
+    "en": "Let's go to the park after school, {1:shall} {2:we}?",
+    "zh": "我們放學後去公園，{1:好嗎}？"
+   },
+   {
+    "en": "Let's {3:not} watch TV tonight, {1:shall} {2:we}?",
+    "zh": "我們今晚不要看電視，{1:好嗎}？"
+   }
+  ],
+  "b5": [
+   {
+    "en": "You {2:were} surprised at the news, {1:weren't you}?",
+    "zh": "你聽到那消息很驚訝，{1:不是嗎}？"
+   },
+   {
+    "en": "Your uncle {2:is} an engineer, {1:isn't he}?",
+    "zh": "你叔叔是工程師，{1:不是嗎}？"
+   },
+   {
+    "en": "Nobody {2:likes} a cheater, {1:do they}?",
+    "zh": "沒有人喜歡作弊的人，{1:對吧}？"
+   },
+   {
+    "en": "Ben {2:loves} candy, {1:doesn't he}?",
+    "zh": "Ben 很愛吃糖果，{1:不是嗎}？"
+   },
+   {
+    "en": "You {2:didn't} cheat on the test, {1:did you}?",
+    "zh": "你考試沒作弊，{1:對吧}？"
+   },
+   {
+    "en": "The new product {2:isn't} cheap, {1:is it}?",
+    "zh": "這個新產品不便宜，{1:對吧}？"
+   }
+  ],
+  "news": [
+   {
+    "en": "Well, you{2:'re} a man, {1:aren't you}?",
+    "zh": "嗯，你是個男人，{1:不是嗎}？",
+    "outlet": "NPR",
+    "title": "A BBC interview with 2 schoolgirls in 1971 has gone viral. Here's why",
+    "date": "2026-12-16",
+    "url": "https://www.npr.org/2026/12/16/nx-s1-6080854/a-bbc-interview-with-2-schoolgirls-in-1971-has-gone-viral-heres-why"
+   },
+   {
+    "en": "Yes, it {2:proves} a point, {1:doesn't it}?",
+    "zh": "對，這證明了一件事，{1:不是嗎}？",
+    "outlet": "NPR",
+    "title": "A BBC interview with 2 schoolgirls in 1971 has gone viral. Here's why",
+    "date": "2026-12-16",
+    "url": "https://www.npr.org/2026/12/16/nx-s1-6080854/a-bbc-interview-with-2-schoolgirls-in-1971-has-gone-viral-heres-why"
+   },
+   {
+    "en": "It{2:'s} limitless, {1:isn't it}?",
+    "zh": "它是無限的，{1:不是嗎}？",
+    "outlet": "NPR",
+    "title": "Jack O'Connell on starring in 'Ink' as the editor who transformed The Sun",
+    "date": "2026-12-05",
+    "url": "https://www.npr.org/2026/12/05/nx-s1-5930466/jack-oconnell-on-starring-in-ink-as-the-editor-who-transformed-the-sun"
+   },
+   {
+    "en": "You {2:are} joking, {1:aren't you}?",
+    "zh": "你在開玩笑，{1:對吧}？",
+    "outlet": "The Guardian",
+    "title": "The Football Daily Christmas Awards 2026",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/football/2026/dec/17/the-football-daily-christmas-awards-2026"
+   }
+  ]
+ }
+]

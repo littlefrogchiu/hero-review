@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS ev (
   m TEXT,                   -- 玩法
   n INTEGER,                -- 作答題數
   r INTEGER,                -- 答對題數
-  sc INTEGER                -- 得分
+  sc INTEGER,               -- 得分
+  k TEXT                    -- 句子產生器查詢的文法主題
 );
 CREATE INDEX IF NOT EXISTS ev_day ON ev(day);
 CREATE INDEX IF NOT EXISTS ev_t_day ON ev(t, day);

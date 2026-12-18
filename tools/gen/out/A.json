@@ -1,0 +1,737 @@
+[
+ {
+  "id": "simple-present",
+  "name": "現在簡單式",
+  "aliases": [
+   "現在簡單式",
+   "簡單現在式",
+   "現在式",
+   "present simple",
+   "simple present",
+   "第三人稱單數",
+   "三單",
+   "does",
+   "do does",
+   "be動詞",
+   "am is are"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "be 動詞 am / is / are"
+   },
+   {
+    "c": 2,
+    "label": "一般動詞（三單加 -s / -es）"
+   },
+   {
+    "c": 3,
+    "label": "助動詞 do / does（否定、疑問）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "My brother {2:plays} basketball after school every day.",
+    "zh": "我哥哥每天放學後{2:打}籃球。"
+   },
+   {
+    "en": "{3:Does} your sister like cats?",
+    "zh": "你妹妹喜歡貓{3:嗎}？"
+   },
+   {
+    "en": "We {3:don't} have classes on Sundays.",
+    "zh": "我們星期天{3:不}上課。"
+   },
+   {
+    "en": "Mr. Lin {1:is} our new English teacher.",
+    "zh": "林老師{1:是}我們的新英文老師。"
+   },
+   {
+    "en": "The store {2:opens} at nine in the morning.",
+    "zh": "那家店早上九點{2:開門}。"
+   },
+   {
+    "en": "{1:Are} your parents at home on weekends?",
+    "zh": "你爸媽週末{1:在}家嗎？"
+   },
+   {
+    "en": "My cat {3:doesn't} eat fish.",
+    "zh": "我的貓{3:不}吃魚。"
+   },
+   {
+    "en": "She usually {2:watches} TV before dinner.",
+    "zh": "她通常在晚餐前{2:看}電視。"
+   },
+   {
+    "en": "I {1:am} thirteen, and my brother {1:is} ten.",
+    "zh": "我十三歲，我弟弟十歲。"
+   },
+   {
+    "en": "Ben {2:goes} to school by bus every morning.",
+    "zh": "Ben 每天早上{2:搭}公車上學。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My uncle {1:is} an engineer, and he {2:works} in Hsinchu.",
+    "zh": "我叔叔{1:是}工程師，他在新竹{2:工作}。"
+   },
+   {
+    "en": "The dentist {2:checks} my teeth twice a year.",
+    "zh": "牙醫每年{2:檢查}我的牙齒兩次。"
+   },
+   {
+    "en": "{3:Do} you speak any foreign languages?",
+    "zh": "你會說任何外語{3:嗎}？"
+   },
+   {
+    "en": "This shop {2:offers} a discount to students every Friday.",
+    "zh": "這家店每週五{2:提供}學生折扣。"
+   },
+   {
+    "en": "My sister {3:doesn't} have a sweet tooth.",
+    "zh": "我姊姊{3:不}愛吃甜食。"
+   },
+   {
+    "en": "Honest people {3:don't} cheat on tests.",
+    "zh": "誠實的人考試{3:不}作弊。"
+   }
+  ],
+  "news": [
+   {
+    "en": "When lines {2:form} in parks they{1:'re} usually for the playground.",
+    "zh": "公園裡{2:排起}隊伍時，通常{1:是}為了玩遊樂設施。",
+    "outlet": "NPR",
+    "title": "At this Little Free Bakery in Austin, neighbors come for the pastries and stay for community connection",
+    "date": "2026-11-25",
+    "url": "https://www.npr.org/2026/11/25/nx-s1-6005522/little-free-bakery-austin-community-connection"
+   },
+   {
+    "en": "Here with neutrinos, we {3:don't} know what the future {1:is}.",
+    "zh": "至於微中子，我們{3:不}知道未來會{1:是}什麼樣子。",
+    "outlet": "NPR",
+    "title": "Scientists install sensors in Lake Superior to spot and study 'ghost particles'",
+    "date": "2026-12-08",
+    "url": "https://www.npr.org/2026/12/08/nx-s1-6052466/scientists-install-sensors-in-lake-superior-to-spot-and-study-ghost-particles"
+   }
+  ]
+ },
+ {
+  "id": "present-cont",
+  "name": "現在進行式",
+  "aliases": [
+   "現在進行式",
+   "進行式",
+   "現在進行",
+   "present continuous",
+   "present progressive",
+   "be + V-ing",
+   "V-ing",
+   "正在",
+   "now",
+   "right now"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "be 動詞 am / is / are"
+   },
+   {
+    "c": 2,
+    "label": "V-ing（現在分詞）"
+   },
+   {
+    "c": 3,
+    "label": "時間線索（now / Look! / Listen!）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{3:Look}! The baby {1:is} {2:sleeping} on the sofa.",
+    "zh": "{3:你看}！寶寶{1:正在}沙發上{2:睡覺}。"
+   },
+   {
+    "en": "I {1:am} {2:doing} my homework {3:now}.",
+    "zh": "我{3:現在}{1:正在}{2:寫}功課。"
+   },
+   {
+    "en": "{1:Are} you {2:watching} TV {3:right now}?",
+    "zh": "你{3:現在}{1:正在}{2:看}電視嗎？"
+   },
+   {
+    "en": "My parents {1:are} {2:cooking} dinner in the kitchen.",
+    "zh": "我爸媽{1:正在}廚房{2:煮}晚餐。"
+   },
+   {
+    "en": "Tom {1:isn't} {2:playing} games. He {1:is} {2:reading} a book.",
+    "zh": "Tom {1:沒在}{2:玩}遊戲，他{1:正在}{2:看}書。"
+   },
+   {
+    "en": "{3:Listen}! Someone {1:is} {2:singing} next door.",
+    "zh": "{3:你聽}！隔壁有人{1:正在}{2:唱歌}。"
+   },
+   {
+    "en": "What {1:are} the children {2:doing} in the park?",
+    "zh": "孩子們{1:正在}公園裡{2:做}什麼？"
+   },
+   {
+    "en": "It {1:is} {2:raining} hard outside {3:now}.",
+    "zh": "外面{3:現在}{1:正在}{2:下}大雨。"
+   },
+   {
+    "en": "We {1:are} {2:having} lunch with our classmates.",
+    "zh": "我們{1:正在}和同學{2:吃}午餐。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "The kids {1:are} {2:baking} cookies for the school fair.",
+    "zh": "孩子們{1:正在}為園遊會{2:烤}餅乾。"
+   },
+   {
+    "en": "{3:Look}! A butterfly {1:is} {2:flying} over the flowers.",
+    "zh": "{3:你看}！有隻蝴蝶{1:正在}花叢上{2:飛}。"
+   },
+   {
+    "en": "My dad {1:is} {2:painting} the wall pink {3:now}.",
+    "zh": "我爸爸{3:現在}{1:正在}把牆{2:漆}成粉紅色。"
+   },
+   {
+    "en": "{3:Listen}! The students {1:are} {2:repeating} the new words after the teacher.",
+    "zh": "{3:你聽}！學生們{1:正在}跟著老師{2:複誦}新單字。"
+   },
+   {
+    "en": "Grandma {1:is} {2:frying} potatoes in the kitchen.",
+    "zh": "奶奶{1:正在}廚房{2:炸}馬鈴薯。"
+   },
+   {
+    "en": "The shopkeeper {1:is} {2:talking} with my mom {3:now}.",
+    "zh": "店老闆{3:現在}{1:正在}和我媽媽{2:聊天}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "Conservationists {1:are} {2:celebrating} the release of a pair of beavers as part of a milestone wildlife project in Staffordshire.",
+    "zh": "保育人士{1:正在}{2:慶祝}斯塔福郡一項里程碑式野生動物計畫野放了一對河狸。",
+    "outlet": "BBC News",
+    "title": "Conservationists' delight at Craddocks Moss beaver release",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/cx7v22r4g0mdo"
+   },
+   {
+    "en": "Scientists {1:are} {2:hunting} for neutrinos deep in Lake Superior.",
+    "zh": "科學家{1:正在}蘇必略湖深處{2:搜尋}微中子。",
+    "outlet": "NPR",
+    "title": "Scientists install sensors in Lake Superior to spot and study 'ghost particles'",
+    "date": "2026-12-08",
+    "url": "https://www.npr.org/2026/12/08/nx-s1-6052466/scientists-install-sensors-in-lake-superior-to-spot-and-study-ghost-particles"
+   },
+   {
+    "en": "In one North Carolina county, a dog {1:is} {2:helping} out.",
+    "zh": "在北卡羅來納州的一個郡，有一隻狗{1:正在}{2:幫忙}。",
+    "outlet": "NPR",
+    "title": "A North Carolina county uses a dog to smell for water pollution",
+    "date": "2026-12-14",
+    "url": "https://www.npr.org/2026/12/14/nx-s1-6068176/a-dog-is-used-to-smell-for-water-pollution-by-a-north-carolina-county"
+   },
+   {
+    "en": "The sanderlings {1:are} still {2:following} the shoreline, already beyond the reach of my binoculars.",
+    "zh": "三趾濱鷸仍{1:在}沿著海岸線{2:移動}，已經超出我望遠鏡看得到的範圍。",
+    "outlet": "The Guardian",
+    "title": "Country diary: Back and forth go the sanderlings, like the Keystone Cops | Lev Parikian",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/environment/2026/dec/17/country-diary-back-and-forth-go-the-sanderlings-like-the-keystone-cops"
+   }
+  ]
+ },
+ {
+  "id": "simple-past",
+  "name": "過去簡單式",
+  "aliases": [
+   "過去簡單式",
+   "簡單過去式",
+   "過去式",
+   "past simple",
+   "simple past",
+   "was were",
+   "did",
+   "didn't",
+   "不規則動詞",
+   "規則動詞 -ed"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "be 動詞過去式 was / were"
+   },
+   {
+    "c": 2,
+    "label": "過去式動詞（-ed／不規則）"
+   },
+   {
+    "c": 3,
+    "label": "助動詞 did / didn't"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {2:visited} my grandmother last Sunday.",
+    "zh": "我上週日{2:去看了}奶奶。"
+   },
+   {
+    "en": "We {1:were} at the beach yesterday afternoon.",
+    "zh": "我們昨天下午{1:在}海邊。"
+   },
+   {
+    "en": "{3:Did} you see the movie last night?",
+    "zh": "你昨晚{3:有}看那部電影嗎？"
+   },
+   {
+    "en": "She {3:didn't} go to school yesterday because she {1:was} sick.",
+    "zh": "她昨天{3:沒}去上學，因為她生病了。"
+   },
+   {
+    "en": "My father {2:bought} a new bike for me last week.",
+    "zh": "我爸爸上週{2:買了}一台新腳踏車給我。"
+   },
+   {
+    "en": "It {1:was} cold and windy two days ago.",
+    "zh": "兩天前天氣又冷風又大。"
+   },
+   {
+    "en": "Tom {2:ate} three hamburgers for lunch yesterday.",
+    "zh": "Tom 昨天午餐{2:吃了}三個漢堡。"
+   },
+   {
+    "en": "Where {1:were} you at eight last night?",
+    "zh": "你昨晚八點{1:在}哪裡？"
+   },
+   {
+    "en": "The students {2:played} soccer after school.",
+    "zh": "學生們放學後{2:踢了}足球。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "We {2:celebrated} Christmas Eve at my uncle's house last year.",
+    "zh": "我們去年在叔叔家{2:慶祝}平安夜。"
+   },
+   {
+    "en": "The delivery man {2:came} to our door an hour ago.",
+    "zh": "送貨員一小時前{2:來到}我們家門口。"
+   },
+   {
+    "en": "I {2:broke} the cup by accident this morning.",
+    "zh": "我今天早上不小心{2:打破了}杯子。"
+   },
+   {
+    "en": "{3:Did} the store offer any discounts last weekend?",
+    "zh": "那家店上週末{3:有}打折嗎？"
+   },
+   {
+    "en": "My grandfather {1:was} a soldier when he {1:was} young.",
+    "zh": "我爺爺年輕時{1:是}軍人。"
+   },
+   {
+    "en": "Nobody {2:laughed} at his idea in the meeting.",
+    "zh": "會議上沒有人{2:嘲笑}他的想法。"
+   }
+  ],
+  "news": [
+   {
+    "en": "He {1:was} born in Devon but {2:moved} to the Midlands with his family because a slow internet connection {1:was} affecting his gaming.",
+    "zh": "他在德文郡出生，但因為網路太慢影響他打電玩，就和家人{2:搬到了}英格蘭中部。",
+    "outlet": "BBC News",
+    "title": "UEFA eEuropean Championship: England's eLions team win tournament",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/c65y110zw4xwo"
+   },
+   {
+    "en": "They {2:found} that while there {1:were} plenty of rocks, the snails {2:ignored} them in favor of something harder to find - bivalves.",
+    "zh": "他們{2:發現}，雖然石頭很多，蝸牛卻{2:不理}石頭，偏愛更難找的東西——雙殼貝。",
+    "outlet": "NPR",
+    "title": "Snails are selective with their shell adornments",
+    "date": "2026-12-14",
+    "url": "https://www.npr.org/2026/12/14/nx-s1-6071962/snail-are-selective-with-their-shell-adornments"
+   },
+   {
+    "en": "These {1:were} first {2:noticed} by Galileo Galilei more than 400 years ago.",
+    "zh": "這些最早是在 400 多年前被伽利略{2:注意到}的。",
+    "outlet": "The Guardian",
+    "title": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/science/ng-interactive/2026/dec/17/billions-of-pixels-zoom-in-and-explore-nasas-astounding-new-images-of-the-cosmos"
+   }
+  ]
+ },
+ {
+  "id": "past-cont",
+  "name": "過去進行式",
+  "aliases": [
+   "過去進行式",
+   "過去進行",
+   "進行式",
+   "past continuous",
+   "past progressive",
+   "was V-ing",
+   "were V-ing",
+   "when while",
+   "while",
+   "當…時"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "was / were"
+   },
+   {
+    "c": 2,
+    "label": "V-ing（現在分詞）"
+   },
+   {
+    "c": 3,
+    "label": "連接詞 when / while"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:was} {2:taking} a shower {3:when} my mom called me.",
+    "zh": "媽媽打電話給我{3:的時候}，我{1:正在}{2:洗}澡。"
+   },
+   {
+    "en": "{3:While} Mom {1:was} {2:cooking}, Dad {1:was} {2:washing} the car.",
+    "zh": "媽媽{1:在}{2:煮飯}{3:的時候}，爸爸{1:正在}{2:洗}車。"
+   },
+   {
+    "en": "What {1:were} you {2:doing} at nine last night?",
+    "zh": "你昨晚九點{1:正在}{2:做}什麼？"
+   },
+   {
+    "en": "They {1:were} {2:playing} basketball {3:when} it started to rain.",
+    "zh": "開始下雨{3:的時候}，他們{1:正在}{2:打}籃球。"
+   },
+   {
+    "en": "She {1:wasn't} {2:sleeping} {3:when} I called her.",
+    "zh": "我打給她{3:的時候}，她{1:並沒有在}{2:睡覺}。"
+   },
+   {
+    "en": "We {1:were} {2:watching} TV {3:when} the lights went out.",
+    "zh": "燈熄掉{3:的時候}，我們{1:正在}{2:看}電視。"
+   },
+   {
+    "en": "The dog {1:was} {2:running} after a cat in the park.",
+    "zh": "那隻狗{1:當時正在}公園裡{2:追}一隻貓。"
+   },
+   {
+    "en": "{3:While} I {1:was} {2:walking} home, I met my teacher.",
+    "zh": "我{1:正}{2:走}路回家{3:的時候}，遇到了我的老師。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "I {1:was} {2:eating} popcorn {3:when} the movie started.",
+    "zh": "電影開始{3:的時候}，我{1:正在}{2:吃}爆米花。"
+   },
+   {
+    "en": "The kids {1:were} {2:jumping} rope {3:while} their mom {1:was} {2:baking} a cake.",
+    "zh": "媽媽{1:在}{2:烤}蛋糕{3:的時候}，孩子們{1:正在}{2:跳}繩。"
+   },
+   {
+    "en": "{3:When} the teacher came in, Tom {1:was} {2:cheating} on the test.",
+    "zh": "老師進來{3:的時候}，Tom {1:正在}考試{2:作弊}。"
+   },
+   {
+    "en": "My sister {1:was} {2:painting} a picture of a butterfly at that time.",
+    "zh": "我姊姊那時{1:正在}{2:畫}一幅蝴蝶的畫。"
+   },
+   {
+    "en": "{3:While} we {1:were} {2:having} dinner, the delivery man knocked on the door.",
+    "zh": "我們{1:正在}{2:吃}晚餐{3:的時候}，送貨員來敲門。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{3:While} we chatted, Allio {1:was} {2:finishing} a bowl of bean chili with elk meat.",
+    "zh": "我們聊天{3:的時候}，Allio {1:正在}{2:吃完}一碗加了麋鹿肉的豆子辣肉醬。",
+    "outlet": "NPR",
+    "title": "At Albuquerque's Indian Pueblo Kitchen, Native American dishes are the main course",
+    "date": "2026-11-26",
+    "url": "https://www.npr.org/2026/11/26/nx-s1-5983712/indian-pueblo-kitchen-native-american-food-albuquerque"
+   },
+   {
+    "en": "This time the sun {1:was} {2:shining} and we got that Caribbean feeling.",
+    "zh": "這次陽光{1:正}{2:燦爛地照著}，我們有種置身加勒比海的感覺。",
+    "outlet": "The Guardian",
+    "title": "‘I found the best mountain view in Europe’: readers’ favourite wild escapes in Scotland",
+    "date": "2026-11-13",
+    "url": "https://www.theguardian.com/travel/2026/nov/13/readers-favourite-wild-escapes-scotland-skye-cairngorms"
+   },
+   {
+    "en": "It was about -4C {3:while} Tim {1:was} {2:walking} the Cape Wrath trail.",
+    "zh": "Tim {1:在}{2:走}憤怒角步道{3:的時候}，氣溫大約是攝氏零下 4 度。",
+    "outlet": "The Guardian",
+    "title": "‘I found the best mountain view in Europe’: readers’ favourite wild escapes in Scotland",
+    "date": "2026-11-13",
+    "url": "https://www.theguardian.com/travel/2026/nov/13/readers-favourite-wild-escapes-scotland-skye-cairngorms"
+   },
+   {
+    "en": "James {1:was} {2:earning} just £10 or £15 a show, and was still overdrawn from university, {3:when} the pair first met.",
+    "zh": "兩人初次見面{3:的時候}，James {1:當時}每場演出只{2:賺} 10 或 15 英鎊，而且還背著大學時期的透支。",
+    "outlet": "BBC News",
+    "title": "Comedian Elis James says Rhod Gilbert paid off his overdraft",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/c8e3969k2r59o"
+   }
+  ]
+ },
+ {
+  "id": "future",
+  "name": "未來式",
+  "aliases": [
+   "未來式",
+   "未來簡單式",
+   "未來",
+   "future",
+   "future tense",
+   "will",
+   "be going to",
+   "going to",
+   "won't",
+   "將要"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "will / won't"
+   },
+   {
+    "c": 2,
+    "label": "be going to"
+   },
+   {
+    "c": 3,
+    "label": "未來時間（tomorrow / next ...）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:will} call you {3:tomorrow} morning.",
+    "zh": "我{3:明天}早上{1:會}打電話給你。"
+   },
+   {
+    "en": "We {2:are going to} visit the museum {3:next Saturday}.",
+    "zh": "我們{3:下週六}{2:要}去參觀博物館。"
+   },
+   {
+    "en": "It {1:will} rain this afternoon. Take an umbrella.",
+    "zh": "今天下午{1:會}下雨，帶把傘吧。"
+   },
+   {
+    "en": "{2:Is} she {2:going to} take the bus to school?",
+    "zh": "她{2:打算}搭公車上學嗎？"
+   },
+   {
+    "en": "My brother {1:won't} be home for dinner {3:tonight}.",
+    "zh": "我哥哥{3:今晚}{1:不會}回家吃晚餐。"
+   },
+   {
+    "en": "{1:Will} you help me with my homework?",
+    "zh": "你{1:願意}幫我寫功課嗎？"
+   },
+   {
+    "en": "They {2:aren't going to} play soccer in the rain.",
+    "zh": "他們{2:不打算}在雨中踢足球。"
+   },
+   {
+    "en": "Dad {2:is going to} cook beef noodles for us {3:tonight}.",
+    "zh": "爸爸{3:今晚}{2:要}煮牛肉麵給我們吃。"
+   },
+   {
+    "en": "I think our team {1:will} win the game.",
+    "zh": "我認為我們隊{1:會}贏得比賽。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My cousin {2:is going to} be an engineer in the future.",
+    "zh": "我表哥將來{2:要}當工程師。"
+   },
+   {
+    "en": "The store {1:will} offer a big discount {3:next week}.",
+    "zh": "那家店{3:下週}{1:將}推出大折扣。"
+   },
+   {
+    "en": "We {2:are going to} celebrate Grandma's birthday {3:this weekend}.",
+    "zh": "我們{3:這個週末}{2:要}慶祝奶奶的生日。"
+   },
+   {
+    "en": "Don't worry. The delivery {1:will} arrive {3:tomorrow}.",
+    "zh": "別擔心，貨{3:明天}{1:就會}送到。"
+   },
+   {
+    "en": "I hope it {1:won't} rain {3:tomorrow}.",
+    "zh": "我希望{3:明天}{1:不會}下雨。"
+   },
+   {
+    "en": "{1:Will} you join the school fair {3:next month}?",
+    "zh": "你{3:下個月}{1:會}參加園遊會嗎？"
+   }
+  ],
+  "news": [
+   {
+    "en": "The Ursid meteor shower is active between 17-26 December and {1:will} peak on the night of {3:22 December}.",
+    "zh": "小熊座流星雨在 12 月 17 日至 26 日間出現，並{1:將}在 {3:12 月 22 日}晚上達到高峰。",
+    "outlet": "BBC News",
+    "title": "Ursid meteor shower 2026: How and when to see it",
+    "date": "2026-12-15",
+    "url": "https://www.bbc.co.uk/weather/articles/cq99ed887zpro"
+   },
+   {
+    "en": "{3:Soon}, the 1-year-old pup {1:will} join the team on regular stream surveys.",
+    "zh": "這隻一歲的小狗{3:很快}{1:就會}加入團隊，參與定期的溪流調查。",
+    "outlet": "NPR",
+    "title": "A North Carolina county uses a dog to smell for water pollution",
+    "date": "2026-12-14",
+    "url": "https://www.npr.org/2026/12/14/nx-s1-6068176/a-dog-is-used-to-smell-for-water-pollution-by-a-north-carolina-county"
+   },
+   {
+    "en": "You {1:will not} need any equipment to see the Geminids — you can see them with just your eyes.",
+    "zh": "你{1:不會}需要任何器材就能看到雙子座流星雨——只用肉眼就看得到。",
+    "outlet": "NPR",
+    "title": "One of the biggest meteor showers of the year peaks Sunday. Here's how to see it",
+    "date": "2026-12-12",
+    "url": "https://www.npr.org/2026/12/12/nx-s1-6076837/geminids-meteor-shower-peaks"
+   },
+   {
+    "en": "Starting {3:Wednesday}, teens {1:will} get a scroll break reminder after every 15 minutes of continuous use of Instagram or Facebook.",
+    "zh": "從{3:星期三}起，青少年每連續使用 Instagram 或 Facebook 15 分鐘，{1:就會}收到休息提醒。",
+    "outlet": "BBC News",
+    "title": "Meta launches changes for teens in US following $18bn settlement",
+    "date": "2026-12-16",
+    "url": "https://www.bbc.co.uk/news/articles/cjzx9lrrnwl1o"
+   }
+  ]
+ },
+ {
+  "id": "pp",
+  "name": "現在完成式",
+  "aliases": [
+   "現在完成式",
+   "完成式",
+   "現在完成",
+   "have p.p.",
+   "has p.p.",
+   "present perfect",
+   "已經",
+   "for since",
+   "have been to",
+   "have gone to",
+   "ever never",
+   "already yet"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "have / has"
+   },
+   {
+    "c": 2,
+    "label": "過去分詞 p.p."
+   },
+   {
+    "c": 3,
+    "label": "時間線索（ever / already / yet / for / since）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:have} {3:already} {2:cleaned} my room.",
+    "zh": "我{3:已經}{2:打掃好}房間了。"
+   },
+   {
+    "en": "{1:Have} you {3:ever} {2:seen} a real lion?",
+    "zh": "你{3:曾經}{2:看過}真的獅子嗎？"
+   },
+   {
+    "en": "My dad {1:has} {2:worked} at this bank {3:for} twenty years.",
+    "zh": "我爸爸在這家銀行{2:工作}二十年了。"
+   },
+   {
+    "en": "We {1:haven't} {2:had} dinner {3:yet}.",
+    "zh": "我們{3:還沒}{2:吃}晚餐。"
+   },
+   {
+    "en": "Amy {1:has} {3:just} {2:finished} her math test.",
+    "zh": "Amy {3:剛剛}{2:寫完}數學考試。"
+   },
+   {
+    "en": "They {1:have} {2:been} to Japan three times.",
+    "zh": "他們{2:去過}日本三次。"
+   },
+   {
+    "en": "Kevin {1:has} {2:gone} to the library. He isn't here.",
+    "zh": "Kevin {2:去}圖書館了，他不在這裡。"
+   },
+   {
+    "en": "I {1:have} {3:never} {2:ridden} a horse before.",
+    "zh": "我以前{3:從來沒}{2:騎過}馬。"
+   },
+   {
+    "en": "How long {1:have} you {2:known} each other?",
+    "zh": "你們{2:認識}多久了？"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My parents {1:have} {2:been} married {3:for} fifteen years.",
+    "zh": "我爸媽結婚十五年了。"
+   },
+   {
+    "en": "Our company {1:has} {2:sold} this product {3:since} 2019.",
+    "zh": "我們公司{3:從} 2019 年{3:起}就{2:在賣}這項產品。"
+   },
+   {
+    "en": "{1:Have} you {3:ever} {2:visited} a foreign country?",
+    "zh": "你{3:曾經}{2:去過}外國嗎？"
+   },
+   {
+    "en": "The dentist {1:hasn't} {2:called} me back {3:yet}.",
+    "zh": "牙醫{3:還沒}{2:回}我電話。"
+   },
+   {
+    "en": "I {1:have} {2:wanted} to be an engineer {3:since} my childhood.",
+    "zh": "我{3:從}小{3:就}{2:想}當工程師。"
+   },
+   {
+    "en": "The river {1:has} {3:never} {2:frozen} in this town.",
+    "zh": "這個小鎮的河{3:從來沒有}{2:結冰過}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{3:So far}, scientists {1:have} {2:confirmed} more than 6,000 exoplanets.",
+    "zh": "{3:到目前為止}，科學家{1:已經}{2:確認}了超過 6,000 顆系外行星。",
+    "outlet": "NPR",
+    "title": "First images from NASA's Roman Space Telescope capture the universe like never before",
+    "date": "2026-12-07",
+    "url": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos"
+   },
+   {
+    "en": "Reaching that level {1:has} {2:taken} hours upon hours of practice.",
+    "zh": "要達到那個水準，{1:已經}{2:花了}無數小時的練習。",
+    "outlet": "BBC News",
+    "title": "UEFA eEuropean Championship: England's eLions team win tournament",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/c65y110zw4xwo"
+   },
+   {
+    "en": "Five countries {1:have} {2:become} the first to receive money to mitigate loss and damage related to climate change.",
+    "zh": "五個國家{2:成為}第一批獲得資金、用來減輕氣候變遷相關損失與損害的國家。",
+    "outlet": "BBC News",
+    "title": "Five countries first to receive cash from UN loss and damage climate fund",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/c699eeg377vgo"
+   }
+  ]
+ }
+]

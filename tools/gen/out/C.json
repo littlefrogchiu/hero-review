@@ -1,0 +1,726 @@
+[
+ {
+  "id": "comparative",
+  "name": "比較級",
+  "aliases": [
+   "比較級",
+   "比較",
+   "比較句",
+   "-er than",
+   "more than",
+   "than",
+   "comparative",
+   "比較級 than",
+   "較",
+   "更"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "比較級 -er / more"
+   },
+   {
+    "c": 2,
+    "label": "than（比）"
+   },
+   {
+    "c": 3,
+    "label": "加強語 much / even / a lot"
+   }
+  ],
+  "basic": [
+   {
+    "en": "My brother is {1:taller} {2:than} my father now.",
+    "zh": "我弟弟現在長得{2:比}我爸爸{1:高}了。"
+   },
+   {
+    "en": "This test is {1:more difficult} {2:than} the last one.",
+    "zh": "這次考試{2:比}上一次{1:難}。"
+   },
+   {
+    "en": "I think dogs are {3:much} {1:friendlier} {2:than} cats.",
+    "zh": "我覺得狗{2:比}貓{3:友善得多}。"
+   },
+   {
+    "en": "Is your new phone {1:cheaper} {2:than} mine?",
+    "zh": "你的新手機{2:比}我的{1:便宜}嗎？"
+   },
+   {
+    "en": "Amy runs {1:faster} {2:than} all the boys in her class.",
+    "zh": "Amy 跑得{2:比}她班上所有男生都{1:快}。"
+   },
+   {
+    "en": "Today is {3:even} {1:hotter} {2:than} yesterday.",
+    "zh": "今天{2:比}昨天{3:還要}{1:熱}。"
+   },
+   {
+    "en": "This game isn't {1:more interesting} {2:than} that one.",
+    "zh": "這個遊戲並沒有{2:比}那個{1:有趣}。"
+   },
+   {
+    "en": "I feel {1:better} today {2:than} last week.",
+    "zh": "我今天覺得{2:比}上星期{1:好}。"
+   },
+   {
+    "en": "Our school is {3:far} {1:bigger} {2:than} theirs.",
+    "zh": "我們學校{2:比}他們的{1:大}{3:得多}。"
+   },
+   {
+    "en": "My sister gets up {1:earlier} {2:than} I do.",
+    "zh": "我姊姊{2:比}我{1:早}起床。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "This dictionary is {3:much} {1:thicker} {2:than} my notebook.",
+    "zh": "這本字典{2:比}我的筆記本{1:厚}{3:得多}。"
+   },
+   {
+    "en": "With the discount, the shoes are {1:cheaper} {2:than} last week.",
+    "zh": "有了折扣，這雙鞋{2:比}上週{1:便宜}。"
+   },
+   {
+    "en": "Learning a foreign language is {1:more interesting} {2:than} I expected.",
+    "zh": "學外語{2:比}我預期的{1:更有趣}。"
+   },
+   {
+    "en": "The engineer's new product is {1:lighter} {2:than} the old one.",
+    "zh": "這位工程師的新產品{2:比}舊的{1:輕}。"
+   },
+   {
+    "en": "This pumpkin is {3:even} {1:heavier} {2:than} my little brother!",
+    "zh": "這顆南瓜{2:比}我弟弟{3:還}{1:重}！"
+   },
+   {
+    "en": "Food delivery is {1:more expensive} {2:than} cooking at home.",
+    "zh": "叫外送{2:比}在家煮飯{1:貴}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "For England, 2026 is expected to be around 0.4C {1:warmer} {2:than} the previous warmest year.",
+    "zh": "就英格蘭而言，2026 年預計會{2:比}先前最暖的一年再{1:暖}約攝氏 0.4 度。",
+    "outlet": "BBC News",
+    "title": "Why it matters that 2026 will become UK's warmest year on record",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/weather/articles/cmrlgy65j52zo"
+   },
+   {
+    "en": "Its field of view is at least 100 times {1:larger} {2:than} that of the Hubble Space Telescope.",
+    "zh": "它的視野至少{2:比}哈伯太空望遠鏡{1:大} 100 倍。",
+    "outlet": "NPR",
+    "title": "First images from NASA's Roman Space Telescope capture the universe like never before",
+    "date": "2026-12-07",
+    "url": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos"
+   },
+   {
+    "en": "But they have one irritating habit: they have {1:more} friends {2:than} me.",
+    "zh": "但他們有個惱人的習慣：他們的朋友{2:比}我{1:多}。",
+    "outlet": "The Guardian",
+    "title": "Don’t feel glum if your friends are having more fun this Christmas – there’s a mathematical explanation",
+    "date": "2026-12-13",
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/13/friends-more-fun-this-christmas-mathematical-explanation"
+   }
+  ]
+ },
+ {
+  "id": "superlative",
+  "name": "最高級",
+  "aliases": [
+   "最高級",
+   "最高",
+   "最",
+   "the most",
+   "-est",
+   "the best",
+   "superlative",
+   "one of the",
+   "最…的"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "最高級 the -est / the most"
+   },
+   {
+    "c": 2,
+    "label": "範圍 in / of"
+   },
+   {
+    "c": 3,
+    "label": "one of（…之一）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "Tom is {1:the tallest} boy {2:in} our class.",
+    "zh": "Tom 是我們班上{1:最高}的男生。"
+   },
+   {
+    "en": "Summer is {1:the hottest} season {2:of} the year.",
+    "zh": "夏天是一年{2:之中}{1:最熱}的季節。"
+   },
+   {
+    "en": "This is {1:the most interesting} book I have ever read.",
+    "zh": "這是我讀過{1:最有趣}的書。"
+   },
+   {
+    "en": "Who is {1:the best} singer {2:in} your family?",
+    "zh": "誰是你家{1:最會}唱歌的人？"
+   },
+   {
+    "en": "Math is {1:the hardest} {2:of all} my classes.",
+    "zh": "數學是我{2:所有}課{2:裡}{1:最難}的。"
+   },
+   {
+    "en": "Taipei 101 is not {1:the tallest} building {2:in} the world now.",
+    "zh": "台北 101 現在已經不是世界上{1:最高}的大樓了。"
+   },
+   {
+    "en": "My mom gets up {1:the earliest} {2:in} my family.",
+    "zh": "我媽媽是我們家{1:最早}起床的。"
+   },
+   {
+    "en": "It was {1:the worst} day {2:of} my life!",
+    "zh": "那是我這輩子{1:最糟}的一天！"
+   },
+   {
+    "en": "This is {3:one of} {1:the most popular} games {2:in} Taiwan.",
+    "zh": "這是台灣{1:最受歡迎}的遊戲{3:之一}。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "Christmas Eve is {1:the happiest} night {2:of} the year for kids.",
+    "zh": "對孩子來說，平安夜是一年{2:中}{1:最快樂}的夜晚。"
+   },
+   {
+    "en": "He is {1:the most hard-working} student {2:in} our club.",
+    "zh": "他是我們社團裡{1:最勤奮}的學生。"
+   },
+   {
+    "en": "That was {1:the most surprising} news {2:of} the day.",
+    "zh": "那是當天{1:最令人驚訝}的消息。"
+   },
+   {
+    "en": "This is {1:the biggest} discount {2:of} the year.",
+    "zh": "這是今年{1:最大}的折扣。"
+   },
+   {
+    "en": "She is {3:one of} {1:the best} engineers {2:in} the company.",
+    "zh": "她是公司裡{1:最優秀}的工程師{3:之一}。"
+   },
+   {
+    "en": "Popcorn was {1:the cheapest} snack at the school fair.",
+    "zh": "爆米花是園遊會上{1:最便宜}的點心。"
+   }
+  ],
+  "news": [
+   {
+    "en": "The Met Office has said 2026 will be {1:the warmest} year on record for the UK.",
+    "zh": "英國氣象局表示，2026 年將是英國有紀錄以來{1:最暖}的一年。",
+    "outlet": "BBC News",
+    "title": "2026 expected to be UK's warmest year on record, Met Office says",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo"
+   },
+   {
+    "en": "That makes neutrinos incredibly hard to study, which is kind of ironic because they're also {1:the most abundant} particles {2:in} the universe.",
+    "zh": "這讓微中子極難研究，有點諷刺的是，它們也是宇宙{2:中}數量{1:最多}的粒子。",
+    "outlet": "NPR",
+    "title": "Scientists install sensors in Lake Superior to spot and study 'ghost particles'",
+    "date": "2026-12-08",
+    "url": "https://www.npr.org/2026/12/08/nx-s1-6052466/scientists-install-sensors-in-lake-superior-to-spot-and-study-ghost-particles"
+   },
+   {
+    "en": "The best-connected users turned out to be {1:the happiest}.",
+    "zh": "人脈最廣的使用者，結果也是{1:最快樂}的。",
+    "outlet": "The Guardian",
+    "title": "Don’t feel glum if your friends are having more fun this Christmas – there’s a mathematical explanation",
+    "date": "2026-12-13",
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/13/friends-more-fun-this-christmas-mathematical-explanation"
+   }
+  ]
+ },
+ {
+  "id": "as-as",
+  "name": "原級比較 as … as",
+  "aliases": [
+   "原級比較",
+   "原級",
+   "as as",
+   "as … as",
+   "as...as",
+   "not as as",
+   "not so as",
+   "一樣",
+   "和…一樣",
+   "同等比較"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "as … as（和…一樣）"
+   },
+   {
+    "c": 2,
+    "label": "原級形容詞／副詞"
+   },
+   {
+    "c": 3,
+    "label": "not（否定：不如）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "My little brother is {1:as} {2:tall} {1:as} my mom now.",
+    "zh": "我弟弟現在和我媽媽{1:一樣}{2:高}了。"
+   },
+   {
+    "en": "This bag is {3:not} {1:as} {2:heavy} {1:as} that one.",
+    "zh": "這個包包{3:沒有}那個{2:重}。"
+   },
+   {
+    "en": "Can you run {1:as} {2:fast} {1:as} your dog?",
+    "zh": "你跑得和你的狗{1:一樣}{2:快}嗎？"
+   },
+   {
+    "en": "Today is {1:as} {2:cold} {1:as} yesterday.",
+    "zh": "今天和昨天{1:一樣}{2:冷}。"
+   },
+   {
+    "en": "Her English is {1:as} {2:good} {1:as} her teacher's.",
+    "zh": "她的英文和她老師的{1:一樣}{2:好}。"
+   },
+   {
+    "en": "I {3:can't} sing {1:as} {2:well} {1:as} my sister.",
+    "zh": "我唱歌{3:不如}我姊姊{2:好聽}。"
+   },
+   {
+    "en": "Please come back {1:as} {2:soon} {1:as} possible.",
+    "zh": "請{1:盡}{2:快}回來。"
+   },
+   {
+    "en": "The new movie {3:isn't} {1:as} {2:exciting} {1:as} the book.",
+    "zh": "新電影{3:不如}原著{2:精彩}。"
+   },
+   {
+    "en": "Ben eats {1:as} {2:much} {1:as} his father does.",
+    "zh": "Ben 吃得和他爸爸{1:一樣}{2:多}。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "This dictionary is {1:as} {2:thick} {1:as} my math book.",
+    "zh": "這本字典和我的數學課本{1:一樣}{2:厚}。"
+   },
+   {
+    "en": "The lemon cake is {3:not} {1:as} {2:sweet} {1:as} the chocolate cake.",
+    "zh": "檸檬蛋糕{3:沒有}巧克力蛋糕{2:甜}。"
+   },
+   {
+    "en": "My cousin is {1:as} {2:hard-working} {1:as} a bee.",
+    "zh": "我表哥像蜜蜂{1:一樣}{2:勤勞}。"
+   },
+   {
+    "en": "Food delivery {3:isn't} always {1:as} {2:fast} {1:as} people expect.",
+    "zh": "外送{3:不}一定像大家期待的那{1:麼}{2:快}。"
+   },
+   {
+    "en": "Learning a foreign language is {3:not} {1:as} {2:simple} {1:as} it looks.",
+    "zh": "學外語{3:不}像看起來那{1:麼}{2:簡單}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "\"I know how to play it in the mind,\" he says, \"but my body is {3:not} reacting {1:as} {2:fast} {1:as} it used to.\"",
+    "zh": "「我腦子裡知道該怎麼踢，」他說，「但我的身體反應{3:不再}像以前那{1:麼}{2:快}了。」",
+    "outlet": "NPR",
+    "title": "'Walking soccer' keeps athletes on the field into old age",
+    "date": "2026-12-17",
+    "url": "https://www.npr.org/2026/12/17/nx-s1-6078883/walking-soccer-senior-athletes-old-age-movement-aging"
+   },
+   {
+    "en": "The Duo is heavier, thicker and {3:not} {1:as} {2:robust} {1:as} a regular iPhone.",
+    "zh": "Duo 比一般 iPhone 更重、更厚，也{3:沒有}一般 iPhone {2:堅固}。",
+    "outlet": "The Guardian",
+    "title": "Apple iPhone Duo review: the most novel and interesting iPhone in almost a decade",
+    "date": "2026-11-23",
+    "url": "https://www.theguardian.com/technology/2026/nov/23/apple-iphone-duo-review-most-novel-interesting-iphone-in-almost-a-decade"
+   }
+  ]
+ },
+ {
+  "id": "too-enough-so",
+  "name": "too … to / enough to / so … that",
+  "aliases": [
+   "too to",
+   "too … to",
+   "enough",
+   "enough to",
+   "so that",
+   "so … that",
+   "太…而不能",
+   "足夠",
+   "如此…以致於",
+   "太",
+   "so...that",
+   "too...to"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "too / so（太…／如此…）"
+   },
+   {
+    "c": 2,
+    "label": "enough（足夠）"
+   },
+   {
+    "c": 3,
+    "label": "to V / that 子句"
+   }
+  ],
+  "basic": [
+   {
+    "en": "The box is {1:too} heavy {3:to carry}.",
+    "zh": "這箱子{1:太}重了，搬{3:不動}。"
+   },
+   {
+    "en": "He is {1:too} young {3:to drive} a car.",
+    "zh": "他年紀{1:太}小，{3:不能開}車。"
+   },
+   {
+    "en": "She is old {2:enough} {3:to go} to school by herself.",
+    "zh": "她年紀{2:夠}大，可以自己{3:去}上學了。"
+   },
+   {
+    "en": "Is the water warm {2:enough} {3:to swim} in?",
+    "zh": "這水{2:夠}溫暖、可以{3:游泳}嗎？"
+   },
+   {
+    "en": "I was {1:so} tired {3:that} I went to bed at eight.",
+    "zh": "我{1:太}累了，{3:所以}八點就上床睡覺。"
+   },
+   {
+    "en": "The movie was {1:so} funny {3:that} we couldn't stop laughing.",
+    "zh": "那部電影{1:好}好笑，{3:讓}我們笑個不停。"
+   },
+   {
+    "en": "It's {1:too} cold {3:to go} swimming today.",
+    "zh": "今天{1:太}冷了，{3:不能去}游泳。"
+   },
+   {
+    "en": "My dad didn't get up early {2:enough} {3:to catch} the bus.",
+    "zh": "我爸爸起得{2:不夠}早，沒{3:趕上}公車。"
+   },
+   {
+    "en": "The soup is {1:so} hot {3:that} I can't eat it now.",
+    "zh": "湯{1:太}燙了，{3:所以}我現在沒辦法喝。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "This dictionary is {1:too} thick {3:to put} in my bag.",
+    "zh": "這本字典{1:太}厚了，{3:放}不進我的包包。"
+   },
+   {
+    "en": "The candy was {1:so} sweet {3:that} my teeth hurt.",
+    "zh": "那顆糖{1:甜}到{3:讓}我牙齒都痛了。"
+   },
+   {
+    "en": "He isn't brave {2:enough} {3:to touch} the spider.",
+    "zh": "他{2:不夠}勇敢，不敢{3:摸}那隻蜘蛛。"
+   },
+   {
+    "en": "The discount was {1:so} big {3:that} everyone ran into the store.",
+    "zh": "折扣{1:太}大了，{3:所以}大家都衝進店裡。"
+   },
+   {
+    "en": "She was honest {2:enough} {3:to tell} her mom about the broken cup.",
+    "zh": "她{2:夠}誠實，{3:主動告訴}媽媽杯子破掉的事。"
+   },
+   {
+    "en": "I was {1:too} excited {3:to sleep} on Christmas Eve.",
+    "zh": "平安夜我{1:太}興奮了，{3:睡不著}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "They are {1:so} large {3:that} no screen is capable of displaying them at full resolution.",
+    "zh": "這些影像{1:大}到{3:沒有}任何螢幕能以完整解析度顯示。",
+    "outlet": "The Guardian",
+    "title": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/science/ng-interactive/2026/dec/17/billions-of-pixels-zoom-in-and-explore-nasas-astounding-new-images-of-the-cosmos"
+   },
+   {
+    "en": "Indian Pueblo Kitchen's version of biscochitos is {1:so} popular {3:that} the restaurant also sells them at its café inside Albuquerque's airport.",
+    "zh": "Indian Pueblo Kitchen 的茴香餅乾{1:太}受歡迎了，{3:所以}餐廳也在阿布奎基機場內的咖啡館販售。",
+    "outlet": "NPR",
+    "title": "At Albuquerque's Indian Pueblo Kitchen, Native American dishes are the main course",
+    "date": "2026-11-26",
+    "url": "https://www.npr.org/2026/11/26/nx-s1-5983712/indian-pueblo-kitchen-native-american-food-albuquerque"
+   },
+   {
+    "en": "But by late October, the telescope was {1:too} low {3:to remain} steady for observations, and its systems were shut down.",
+    "zh": "但到了十月底，這座望遠鏡的軌道{1:太}低，{3:無法}保持穩定進行觀測，系統便被關閉了。",
+    "outlet": "CBS News",
+    "title": "NASA telescope is plunging back to Earth after 22 years in orbit",
+    "date": "2026-11-02",
+    "url": "https://www.cbsnews.com/news/nasa-telescope-swift-observatory-plunging-back-to-earth/"
+   }
+  ]
+ },
+ {
+  "id": "to-v",
+  "name": "不定詞 to V",
+  "aliases": [
+   "不定詞",
+   "to V",
+   "to-V",
+   "to + V",
+   "不定詞 to",
+   "want to",
+   "decide to",
+   "plan to",
+   "It is to",
+   "目的",
+   "infinitive",
+   "to 加原形動詞"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "動詞 want / decide / plan…"
+   },
+   {
+    "c": 2,
+    "label": "to V（不定詞）"
+   },
+   {
+    "c": 3,
+    "label": "It is …（虛主詞）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:want} {2:to be} a doctor in the future.",
+    "zh": "我將來{1:想}{2:當}醫生。"
+   },
+   {
+    "en": "We {1:decided} {2:to take} a bus to the park.",
+    "zh": "我們{1:決定}{2:搭}公車去公園。"
+   },
+   {
+    "en": "Do you {1:plan} {2:to visit} your grandma this weekend?",
+    "zh": "你這週末{1:打算}{2:去看}奶奶嗎？"
+   },
+   {
+    "en": "My mom went to the market {2:to buy} some fish.",
+    "zh": "我媽媽去市場{2:買}一些魚。"
+   },
+   {
+    "en": "{3:It is} important {2:to drink} enough water every day.",
+    "zh": "每天{2:喝}足夠的水{3:是}很重要的。"
+   },
+   {
+    "en": "He doesn't {1:need} {2:to get} up early on Sundays.",
+    "zh": "他星期天不{1:需要}早{2:起}。"
+   },
+   {
+    "en": "Ken studies hard {2:to pass} the test.",
+    "zh": "Ken 用功讀書，{2:為了通過}考試。"
+   },
+   {
+    "en": "{3:It's} not easy {2:to learn} English well.",
+    "zh": "{2:學}好英文{3:並}不容易。"
+   },
+   {
+    "en": "She {1:hopes} {2:to win} the game tomorrow.",
+    "zh": "她{1:希望}明天{2:贏得}比賽。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My cousin {1:wants} {2:to be} an engineer like his dad.",
+    "zh": "我表哥{1:想}跟他爸爸一樣{2:當}工程師。"
+   },
+   {
+    "en": "We {1:plan} {2:to celebrate} Mom's birthday with a big cake.",
+    "zh": "我們{1:打算}用一個大蛋糕{2:慶祝}媽媽的生日。"
+   },
+   {
+    "en": "{3:It is} fun {2:to learn} a foreign language.",
+    "zh": "{2:學}外語{3:是}很有趣的。"
+   },
+   {
+    "en": "He called the shop {2:to ask} about the delivery time.",
+    "zh": "他打電話給店家{2:詢問}送貨時間。"
+   },
+   {
+    "en": "The class {1:decided} {2:to have} a popcorn sale at the school fair.",
+    "zh": "全班{1:決定}在園遊會上{2:賣}爆米花。"
+   },
+   {
+    "en": "{3:It is} wrong {2:to cheat} on a test.",
+    "zh": "考試{2:作弊}{3:是}不對的。"
+   }
+  ],
+  "news": [
+   {
+    "en": "He {1:wanted} {2:to address} social isolation while encouraging seniors to stay active.",
+    "zh": "他{1:想要}{2:解決}社交孤立的問題，同時鼓勵長者保持活躍。",
+    "outlet": "NPR",
+    "title": "'Walking soccer' keeps athletes on the field into old age",
+    "date": "2026-12-17",
+    "url": "https://www.npr.org/2026/12/17/nx-s1-6078883/walking-soccer-senior-athletes-old-age-movement-aging"
+   },
+   {
+    "en": "Using all riders, and staggered retrievals, {3:it is} possible {2:to cut} that time by 100 minutes.",
+    "zh": "動用所有騎士並錯開接送時間，{3:就}可以把時間{2:縮短} 100 分鐘。",
+    "outlet": "The Guardian",
+    "title": "Did you solve it? This biker puzzle is a ride!",
+    "date": "2026-12-07",
+    "url": "https://www.theguardian.com/science/2026/dec/07/did-you-solve-it-this-biker-puzzle-is-a-ride"
+   },
+   {
+    "en": "At this point in the story I have already mentally sprinted to the nearest village but Maziarz {1:decided} {2:to stay}.",
+    "zh": "故事說到這裡，我在心裡早已衝向最近的村莊，但 Maziarz {1:決定}{2:留下來}。",
+    "outlet": "The Guardian",
+    "title": "Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest",
+    "date": "2026-12-14",
+    "url": "https://www.theguardian.com/environment/2026/dec/14/poland-biaowieza-europe-last-primeval-forest-wildwood-aoe"
+   }
+  ]
+ },
+ {
+  "id": "gerund",
+  "name": "動名詞 V-ing",
+  "aliases": [
+   "動名詞",
+   "V-ing",
+   "Ving",
+   "gerund",
+   "enjoy",
+   "finish",
+   "mind",
+   "practice",
+   "動名詞當主詞",
+   "介系詞加Ving",
+   "enjoy V-ing"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "V-ing（動名詞）"
+   },
+   {
+    "c": 2,
+    "label": "動詞 enjoy / finish / mind / practice"
+   },
+   {
+    "c": 3,
+    "label": "介系詞 for / at / without…"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:Swimming} is good for your health.",
+    "zh": "{1:游泳}對你的健康有益。"
+   },
+   {
+    "en": "I {2:enjoy} {1:playing} basketball with my friends.",
+    "zh": "我{2:喜歡}和朋友{1:打}籃球。"
+   },
+   {
+    "en": "Have you {2:finished} {1:cleaning} your room?",
+    "zh": "你{1:打掃}完房間了嗎？"
+   },
+   {
+    "en": "Would you {2:mind} {1:opening} the window?",
+    "zh": "你{2:介意}{1:打開}窗戶嗎？"
+   },
+   {
+    "en": "My sister {2:practices} {1:playing} the piano every day.",
+    "zh": "我妹妹每天{2:練習}{1:彈}鋼琴。"
+   },
+   {
+    "en": "Thank you {3:for} {1:helping} me with my homework.",
+    "zh": "謝謝你{1:幫}我寫功課。"
+   },
+   {
+    "en": "He left {3:without} {1:saying} goodbye.",
+    "zh": "他{3:沒}{1:說}再見就走了。"
+   },
+   {
+    "en": "{1:Reading} stories before bed is my favorite thing.",
+    "zh": "睡前{1:讀}故事是我最喜歡的事。"
+   },
+   {
+    "en": "Mary is good {3:at} {1:drawing} animals.",
+    "zh": "Mary 很{3:擅長}{1:畫}動物。"
+   },
+   {
+    "en": "Wash your hands {3:before} {1:eating}.",
+    "zh": "{1:吃飯}{3:前}要洗手。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:Baking} cookies with my grandma is a great pleasure.",
+    "zh": "和奶奶一起{1:烤}餅乾是一大樂事。"
+   },
+   {
+    "en": "Would you {2:mind} {1:repeating} the question?",
+    "zh": "你{2:介意}{1:再說}一次問題嗎？"
+   },
+   {
+    "en": "He got the job {3:by} {1:being} honest in the interview.",
+    "zh": "他在面試中{3:靠著}{1:誠實}得到了那份工作。"
+   },
+   {
+    "en": "My brother {2:enjoys} {1:reading} comics on the couch.",
+    "zh": "我哥哥{2:喜歡}在沙發上{1:看}漫畫。"
+   },
+   {
+    "en": "Thank you {3:for} {1:celebrating} my birthday with me.",
+    "zh": "謝謝你陪我{1:慶祝}生日。"
+   },
+   {
+    "en": "{1:Cheating} on a test is never a good idea.",
+    "zh": "考試{1:作弊}絕對不是好主意。"
+   },
+   {
+    "en": "She is interested {3:in} {1:learning} foreign languages.",
+    "zh": "她{3:對}{1:學}外語很有興趣。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:Reaching} that level has taken hours upon hours of practice.",
+    "zh": "{1:達到}那樣的水準，花了無數個小時的練習。",
+    "outlet": "BBC News",
+    "title": "England's esports team crowned champions of Europe",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/c65y110zw4xwo"
+   },
+   {
+    "en": "At 91, Attila Tornallyay's technique is the product of over eight decades {3:of} {1:playing} soccer.",
+    "zh": "91 歲的 Attila Tornallyay，球技來自八十多年{1:踢}足球的累積。",
+    "outlet": "NPR",
+    "title": "'Walking soccer' keeps athletes on the field into old age",
+    "date": "2026-12-17",
+    "url": "https://www.npr.org/2026/12/17/nx-s1-6078883/walking-soccer-senior-athletes-old-age-movement-aging"
+   },
+   {
+    "en": "{1:Finding} food is key to their survival.",
+    "zh": "{1:找到}食物是牠們存活的關鍵。",
+    "outlet": "The Guardian",
+    "title": "Spare a thought for Britain’s songbirds as they fight to survive this winter",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/news/2026/dec/17/britain-songbirds-at-risk-this-winter"
+   }
+  ]
+ }
+]

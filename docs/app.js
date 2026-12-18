@@ -31,7 +31,8 @@ const GAMES = {
   passage: { lv: 'lx', lvT: 'Review', ic: '📄', name: '課文排序', en: 'Paragraph order', time: 0, desc: '看整篇中文，把打散的課文句子排回正確順序，不限時。' },
   verb:    { lv: 'lc', lvT: '共通練習', ic: '🔁', name: '不規則動詞三態', en: 'Irregular verbs', time: 10, desc: '看三態選中文，或看原形選出過去式／過去分詞。' },
   book:    { lv: 'l3', lvT: '錯題本', ic: '📕', name: '錯題練習', en: 'Review mistakes', time: 0, desc: '' },
-  poly:    { lv: 'lc', lvT: '共通練習', ic: '🔀', name: '一字多義', en: 'Multiple meanings', time: 15, desc: '同一個字在不同句子裡意思不同，看例句選出它的意思。' }
+  poly:    { lv: 'lc', lvT: '共通練習', ic: '🔀', name: '一字多義', en: 'Multiple meanings', time: 15, desc: '同一個字在不同句子裡意思不同，看例句選出它的意思。' },
+  gen:     { lv: 'lg', lvT: '共通練習', ic: '🧪', name: '句子產生器', en: 'Example sentences', time: 0, desc: '輸入文法關鍵字（例如「完成式」），產生 10 個例句，重點字上色並附中文翻譯。' }
 };
 
 /* ---------- storage / rank ---------- */
@@ -175,17 +176,17 @@ function missionCard(uid, g) {
     if (g === 'news') count = u.ls.reduce((s, n) => s + (NEWS[n] || []).length, 0) + ' 句';
     if (g === 'order') count = REVIEW[u.rv].sents.length + ' 句・' + REVIEW[u.rv].page;
     if (g === 'passage') count = REVIEW[u.rv].sents.length + ' 句・' + REVIEW[u.rv].page;
-  } else count = g === 'verb' ? VERBS.length + ' 個動詞' : POLY.length + ' 題庫';
-  return `<a class="mission ${G.lv}" href="#/play/${uid}/${g}">
+  } else count = g === 'verb' ? VERBS.length + ' 個動詞' : g === 'gen' ? (typeof SENT !== 'undefined' ? SENT : []).length + ' 個文法主題' : POLY.length + ' 題庫';
+  return `<a class="mission ${G.lv}" href="${g === 'gen' ? '#/gen' : `#/play/${uid}/${g}`}">
     <div class="lv"><span class="ic">${G.ic}</span>${G.lvT}</div>
     <h3>${G.name}</h3><div class="en">${G.en}</div>
     <p>${G.desc}</p>
-    <div class="meta"><span class="chip">${G.time ? '⏱ ' + G.time + ' 秒/題' : '♾ 不限時'}</span><span class="chip">${count}</span>
+    <div class="meta"><span class="chip">${g === 'gen' ? '⌨️ 輸入關鍵字' : G.time ? '⏱ ' + G.time + ' 秒/題' : '♾ 不限時'}</span><span class="chip">${count}</span>
       ${b ? `<span class="best">${starStr(b.stars)}</span>` : ''}</div></a>`;
 }
 function crossSection() {
   return `<div class="sec"><h2>共通練習</h2><small>每個單元都適用</small></div>
-  <div class="missions" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${missionCard('ALL', 'verb')}${missionCard('ALL', 'poly')}</div>`;
+  <div class="missions" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${missionCard('ALL', 'verb')}${missionCard('ALL', 'poly')}${missionCard('ALL', 'gen')}</div>`;
 }
 function unitView(id) {
   stopTimer();
@@ -265,6 +266,7 @@ function route() {
   else if ((m = h.match(/^#\/solo\/(\w+)\/(\w+)/))) solo(m[1], m[2]);
   else if ((m = h.match(/^#\/join\/(\d{4})/))) joinScreen(m[1]);
   else if ((m = h.match(/^#\/book(?:\/(\w+))?/))) bookView(m[1]);
+  else if ((m = h.match(/^#\/gen(?:\/([\w-]+))?/))) { closeNet(); genView(m[1]); }
   else { closeNet(); home(); }
   topbar(); updateBookBadge(); window.scrollTo(0, 0);
 }

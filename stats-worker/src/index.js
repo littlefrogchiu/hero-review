@@ -5,7 +5,7 @@
 
 const ORIGINS = ['https://littlefrogchiu.github.io', 'http://localhost:8774', 'http://127.0.0.1:8774'];
 const UNITS = ['L1', 'L2', 'R1', 'L3', 'L4', 'R2', 'L5', 'L6', 'R3', 'ALL', 'BOOK'];
-const GAMES = ['vocab', 'grammar', 'fix', 'news', 'order', 'passage', 'verb', 'poly', 'book'];
+const GAMES = ['vocab', 'grammar', 'fix', 'news', 'order', 'passage', 'verb', 'poly', 'book', 'gen'];
 const MODES = ['solo', 'book', 'host', 'guest', 'local', 'stage'];
 
 const cors = origin => ({
@@ -38,9 +38,10 @@ export default {
       if (!t) return new Response('bad', { status: 400 });
       const did = typeof d.did === 'string' && /^[a-z0-9]{8,24}$/.test(d.did) ? d.did : null;
       const now = Date.now();
-      await env.DB.prepare('INSERT INTO ev (ts, day, t, did, dev, u, g, m, n, r, sc) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+      const k = typeof d.k === 'string' && /^[a-z][a-z-]{1,30}$/.test(d.k) ? d.k : null;
+      await env.DB.prepare('INSERT INTO ev (ts, day, t, did, dev, u, g, m, n, r, sc, k) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
         .bind(now, twDay(now), t, did, device(req.headers.get('User-Agent')),
-          pick(d.u, UNITS), pick(d.g, GAMES), pick(d.m, MODES), int(d.n, 500), int(d.r, 500), int(d.sc, 100000))
+          pick(d.u, UNITS), pick(d.g, GAMES), pick(d.m, MODES), int(d.n, 500), int(d.r, 500), int(d.sc, 100000), k)
         .run();
       return new Response(null, { status: 204, headers: cors(origin) });
     }
@@ -51,20 +52,21 @@ export default {
       const days = Math.min(int(url.searchParams.get('days') || 30, 365) || 30, 365);
       const since = twDay(Date.now() - (days - 1) * 86400e3);
       const q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results);
-      const [total, daily, byGame, byMode, byDev, hours] = await Promise.all([
+      const [total, daily, byGame, byMode, byDev, hours, gen] = await Promise.all([
         q(`SELECT
              SUM(t='visit') visits, COUNT(DISTINCT CASE WHEN t='visit' THEN did END) devices,
-             SUM(t='play') plays, SUM(CASE WHEN t='play' THEN n ELSE 0 END) answered, SUM(CASE WHEN t='play' THEN r ELSE 0 END) correct
+             SUM(t='play' AND COALESCE(g,'')<>'gen') plays, SUM(CASE WHEN t='play' THEN n ELSE 0 END) answered, SUM(CASE WHEN t='play' THEN r ELSE 0 END) correct
            FROM ev WHERE day >= ?`, since),
-        q(`SELECT day, SUM(t='visit') visits, COUNT(DISTINCT CASE WHEN t='visit' THEN did END) devices, SUM(t='play') plays, SUM(CASE WHEN t='play' THEN n ELSE 0 END) answered
+        q(`SELECT day, SUM(t='visit') visits, COUNT(DISTINCT CASE WHEN t='visit' THEN did END) devices, SUM(t='play' AND COALESCE(g,'')<>'gen') plays, SUM(CASE WHEN t='play' THEN n ELSE 0 END) answered
            FROM ev WHERE day >= ? GROUP BY day ORDER BY day`, since),
         q(`SELECT u, g, COUNT(*) plays, SUM(n) answered, SUM(r) correct, COUNT(DISTINCT did) devices
-           FROM ev WHERE t='play' AND day >= ? GROUP BY u, g`, since),
-        q(`SELECT m, COUNT(*) plays FROM ev WHERE t='play' AND day >= ? GROUP BY m`, since),
+           FROM ev WHERE t='play' AND COALESCE(g,'')<>'gen' AND day >= ? GROUP BY u, g`, since),
+        q(`SELECT m, COUNT(*) plays FROM ev WHERE t='play' AND COALESCE(g,'')<>'gen' AND day >= ? GROUP BY m`, since),
         q(`SELECT dev, COUNT(DISTINCT did) devices FROM ev WHERE t='visit' AND day >= ? GROUP BY dev`, since),
-        q(`SELECT CAST(((ts / 3600000) + 8) % 24 AS INTEGER) h, COUNT(*) c FROM ev WHERE t='play' AND day >= ? GROUP BY h`, since)
+        q(`SELECT CAST(((ts / 3600000) + 8) % 24 AS INTEGER) h, COUNT(*) c FROM ev WHERE t='play' AND g<>'gen' AND day >= ? GROUP BY h`, since),
+        q(`SELECT k, COUNT(*) c, COUNT(DISTINCT did) devices FROM ev WHERE g='gen' AND day >= ? GROUP BY k ORDER BY c DESC LIMIT 40`, since)
       ]);
-      return json({ days, since, total: total[0], daily, byGame, byMode, byDev, hours }, origin);
+      return json({ days, since, total: total[0], daily, byGame, byMode, byDev, hours, gen }, origin);
     }
 
     if (url.pathname === '/' || url.pathname === '/dash') {
@@ -99,6 +101,7 @@ input,select,button{font:inherit;color:var(--ink);background:var(--bg2);border:1
  <div class="kpis" id="kpis"></div>
  <h2>每日使用</h2><div class="card"><div class="muted" id="legend"></div><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div>
  <h2>各單元、各遊戲</h2><div class="card scroll"><table id="games"></table></div>
+ <h2>句子產生器：最常查的文法主題</h2><div class="card scroll"><table id="gen"></table></div>
  <h2>玩法</h2><div class="card scroll"><table id="modes"></table></div>
  <h2>裝置類型與練習時段</h2><div class="card scroll"><table id="devs"></table><div style="margin-top:12px" class="muted">每小時完成的練習場次</div><div class="chart" id="hours" style="height:90px"></div><div class="axis"><span>0 時</span><span>6</span><span>12</span><span>18</span><span>23 時</span></div></div>
 </div></div>
@@ -125,6 +128,8 @@ async function load(){
   $('#axis').innerHTML='<span>'+days[0].slice(5)+'</span><span>'+days[days.length-1].slice(5)+'</span>';
   const rows=(d.byGame||[]).sort((a,b)=>UO.indexOf(a.u)-UO.indexOf(b.u)||GO.indexOf(a.g)-GO.indexOf(b.g)); const mp=Math.max(1,...rows.map(x=>x.plays));
   $('#games').innerHTML='<tr><th>單元</th><th>遊戲</th><th>場次</th><th></th><th>裝置數</th><th>作答題數</th><th>正確率</th></tr>'+(rows.length?rows.map(x=>'<tr><td>'+(UN[x.u]||x.u||'—')+'</td><td>'+(GN[x.g]||x.g||'—')+'</td><td class="num">'+x.plays+'</td><td style="width:30%"><div class="bar" style="width:'+(x.plays/mp*100)+'%"></div></td><td class="num">'+x.devices+'</td><td class="num">'+fmt(x.answered)+'</td><td class="num">'+pct(x.correct,x.answered)+'</td></tr>').join(''):'<tr><td colspan="7" class="muted">這段期間還沒有資料</td></tr>');
+  const KN={'simple-present':'現在簡單式','present-cont':'現在進行式','simple-past':'過去簡單式','past-cont':'過去進行式',future:'未來式',pp:'現在完成式','used-to':'used to',modal:'助動詞',imperative:'祈使句','there-be':'There is / are',freq:'頻率副詞',exclaim:'感嘆句',tag:'附加問句',comparative:'比較級',superlative:'最高級','as-as':'as … as','too-enough-so':'too / enough / so…that','to-v':'不定詞 to V',gerund:'動名詞',linking:'連綴動詞','perception-causative':'感官與使役動詞',ditransitive:'授與動詞','spend-take-cost':'spend / take / cost',passive:'被動語態','participle-adj':'分詞形容詞',coord:'對等連接詞',subord:'從屬連接詞','if-time':'條件與時間子句','that-clause':'that 名詞子句','indirect-q':'間接問句','whether-if':'whether / if','wh-to-v':'wh- + to V','rel-subj':'關代主格','rel-obj':'關代受格',whose:'whose','pp-modifier':'介片後位修飾'};
+  const gn=d.gen||[]; $('#gen').innerHTML='<tr><th>文法主題</th><th>查詢次數</th><th>裝置數</th></tr>'+(gn.length?gn.map(x=>'<tr><td>'+(KN[x.k]||x.k||'—')+'</td><td class="num">'+x.c+'</td><td class="num">'+x.devices+'</td></tr>').join(''):'<tr><td colspan="3" class="muted">還沒有資料</td></tr>');
   const ms=d.byMode||[]; $('#modes').innerHTML='<tr><th>玩法</th><th>場次</th></tr>'+(ms.length?ms.sort((a,b)=>b.plays-a.plays).map(x=>'<tr><td>'+(MN[x.m]||x.m||'—')+'</td><td class="num">'+x.plays+'</td></tr>').join(''):'<tr><td colspan="2" class="muted">還沒有資料</td></tr>');
   $('#devs').innerHTML='<tr><th>裝置類型</th><th>裝置數</th></tr>'+(d.byDev||[]).map(x=>'<tr><td>'+(DN[x.dev]||x.dev)+'</td><td class="num">'+x.devices+'</td></tr>').join('');
   const hm={};(d.hours||[]).forEach(x=>hm[x.h]=x.c);const hx=Math.max(1,...Object.values(hm));

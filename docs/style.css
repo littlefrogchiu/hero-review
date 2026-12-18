@@ -295,3 +295,31 @@ footer{color:var(--faint);font-size:12px;text-align:center;padding:30px 0 40px}
 .pad .tile{font-size:clamp(15px,1.7vw,24px);padding:.35em .6em}
 .pad .pool{justify-content:flex-start}
 @media(max-width:640px){.sv-top{grid-template-columns:1fr 1fr;}.sv-mid{grid-column:1/-1;order:-1}.pops button{font-size:15px}}
+
+/* ---- 句子產生器 ---- */
+.mission.lg{border-top-color:#E5B567}
+.gen-form{display:flex;gap:8px}
+.gen-form .field{flex:1;min-width:0}
+.gen-all summary{cursor:pointer;font-weight:700}
+.gen-grp{margin-top:12px}
+.gen-gl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.gen-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{display:inline-block;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.gchip:hover{border-color:var(--faint)}
+.gchip.on{background:var(--acc-d);color:var(--acc-t);border-color:transparent}
+.gen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gen-legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.glg{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.k1{color:#7EE2C0} .k2{color:#9DBBFF} .k3{color:#F0C67C}
+.gen-en .k1,.gen-en .k2,.gen-en .k3,.gen-zh .k1,.gen-zh .k2,.gen-zh .k3{font-weight:700;border-bottom:2px solid currentColor;padding:0 1px}
+.gen-sec{margin-top:16px}
+.gen-sh{font-weight:700;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.gen-sh small{font-weight:400;color:var(--muted);margin-left:8px;font-size:13px}
+.gen-list{margin:8px 0 0;padding-left:28px}
+.gen-list li{margin:10px 0;padding-left:4px}
+.gen-list li::marker{color:var(--muted);font-weight:700}
+.gen-en{font-family:var(--en);font-size:19px;line-height:1.6}
+.gen-zh{color:var(--muted);font-size:15px;margin-top:2px}
+.gen-zh .k1,.gen-zh .k2,.gen-zh .k3{border-bottom-width:1px}
+.gen-src{font-size:12.5px;color:var(--faint);margin-top:2px;overflow-wrap:anywhere}
+.gen-src a{color:var(--muted)}

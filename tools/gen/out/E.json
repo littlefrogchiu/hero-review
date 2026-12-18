@@ -1,0 +1,735 @@
+[
+ {
+  "id": "coord",
+  "name": "對等連接詞",
+  "aliases": [
+   "對等連接詞",
+   "連接詞",
+   "對等連接",
+   "and",
+   "but",
+   "or",
+   "so",
+   "both and",
+   "either or",
+   "not only but also",
+   "coordinating conjunction",
+   "conjunction"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "and / or（並列、選擇）"
+   },
+   {
+    "c": 2,
+    "label": "but / so（轉折、結果）"
+   },
+   {
+    "c": 3,
+    "label": "成對連接詞 both…and / either…or / not only…but also"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I like dogs, {2:but} my sister likes cats.",
+    "zh": "我喜歡狗，{2:但是}我姊姊喜歡貓。"
+   },
+   {
+    "en": "It was raining, {2:so} we stayed at home.",
+    "zh": "當時在下雨，{2:所以}我們待在家裡。"
+   },
+   {
+    "en": "Do you want tea {1:or} milk?",
+    "zh": "你要茶{1:還是}牛奶？"
+   },
+   {
+    "en": "Tom {1:and} I play basketball after school.",
+    "zh": "Tom {1:和}我放學後打籃球。"
+   },
+   {
+    "en": "{3:Both} Amy {3:and} her brother are good at math.",
+    "zh": "Amy {3:和}她弟弟{3:都}很擅長數學。"
+   },
+   {
+    "en": "You can {3:either} walk {3:or} take the bus to school.",
+    "zh": "你可以走路{3:或}搭公車上學（{3:二選一}）。"
+   },
+   {
+    "en": "He is {3:not only} smart {3:but also} kind.",
+    "zh": "他{3:不但}聰明，{3:而且}善良。"
+   },
+   {
+    "en": "I was hungry, {2:but} there was no food in the kitchen.",
+    "zh": "我肚子餓了，{2:但是}廚房裡沒有食物。"
+   },
+   {
+    "en": "We can watch a movie {1:or} play games tonight.",
+    "zh": "我們今晚可以看電影{1:或}玩遊戲。"
+   },
+   {
+    "en": "She studied hard, {2:so} she passed the test.",
+    "zh": "她很用功讀書，{2:所以}考試及格了。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "The store is having a big discount, {2:so} many people are waiting outside.",
+    "zh": "這家店正在大打折，{2:所以}很多人在外面排隊等。"
+   },
+   {
+    "en": "My uncle is an engineer, {1:and} my aunt is a lawyer.",
+    "zh": "我叔叔是工程師，{1:而}我阿姨是律師。"
+   },
+   {
+    "en": "{3:Both} the shopkeeper {3:and} the salesman were very helpful.",
+    "zh": "店老闆{3:和}推銷員{3:都}很樂於幫忙。"
+   },
+   {
+    "en": "You can {3:either} buy it now {3:or} wait for the discount next week.",
+    "zh": "你可以現在買，{3:或是}等下週的折扣。"
+   },
+   {
+    "en": "Reading is {3:not only} fun {3:but also} a good way to get knowledge.",
+    "zh": "閱讀{3:不但}有趣，{3:而且}是獲得知識的好方法。"
+   },
+   {
+    "en": "He tried to cheat on the test, {2:but} the teacher saw him.",
+    "zh": "他想在考試時作弊，{2:但是}老師看到他了。"
+   }
+  ],
+  "news": [
+   {
+    "en": "Almost all bottled water sold in British supermarkets is classified as {3:either} spring water {3:or} natural mineral water.",
+    "zh": "英國超市販售的瓶裝水幾乎全部被歸類為泉水{3:或}天然礦泉水（{3:兩者之一}）。",
+    "outlet": "BBC News",
+    "title": "So why are some people worried about drinking British tap water?",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/cke89rm31487o"
+   },
+   {
+    "en": "They came {3:not only} to watch the Tampa Bay Lightning's minor league team play the Hamilton Hammers, {3:but also} for the team's hockey romance night.",
+    "zh": "他們來{3:不只}是為了看坦帕灣閃電隊的小聯盟球隊對戰漢米爾頓鐵鎚隊，{3:也}是為了球隊的冰球浪漫小說之夜。",
+    "outlet": "NPR",
+    "title": "Professional sports teams are hosting book-themed nights",
+    "date": "2026-12-11",
+    "url": "https://www.npr.org/2026/12/11/nx-s1-6060359/sports-romance-books"
+   },
+   {
+    "en": "There are plenty of choices for accommodation, {3:both} expensive {3:and} cheap.",
+    "zh": "住宿的選擇很多，貴的{3:和}便宜的{3:都}有。",
+    "outlet": "The Guardian",
+    "title": "'The run ends in the centre of this beautiful village': readers' favourite small ski resorts in Europe",
+    "date": "2026-10-23",
+    "url": "https://www.theguardian.com/travel/2026/oct/23/readers-favourite-small-ski-resorts-skiing-europe"
+   }
+  ]
+ },
+ {
+  "id": "subord",
+  "name": "從屬連接詞（副詞子句）",
+  "aliases": [
+   "從屬連接詞",
+   "從屬子句",
+   "副詞子句",
+   "連接詞",
+   "because",
+   "when",
+   "while",
+   "before",
+   "after",
+   "although",
+   "until",
+   "subordinating conjunction"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "原因 because"
+   },
+   {
+    "c": 2,
+    "label": "時間 when / while / before / after / until"
+   },
+   {
+    "c": 3,
+    "label": "讓步 although（雖然，不與 but 連用）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I stayed home {1:because} I was sick.",
+    "zh": "我待在家，{1:因為}我生病了。"
+   },
+   {
+    "en": "{2:When} I got home, my mom was cooking dinner.",
+    "zh": "{2:當}我到家時，媽媽正在煮晚餐。"
+   },
+   {
+    "en": "My dad was reading {2:while} I was doing my homework.",
+    "zh": "我在寫功課{2:的時候}，爸爸正在看書。"
+   },
+   {
+    "en": "Wash your hands {2:before} you eat.",
+    "zh": "吃東西{2:之前}要洗手。"
+   },
+   {
+    "en": "{2:After} we finished the test, we played basketball.",
+    "zh": "我們考完試{2:之後}去打籃球。"
+   },
+   {
+    "en": "{3:Although} it was cold, Ben went swimming.",
+    "zh": "{3:雖然}天氣很冷，Ben 還是去游泳了。"
+   },
+   {
+    "en": "Please wait here {2:until} I come back.",
+    "zh": "請在這裡等，{2:直到}我回來。"
+   },
+   {
+    "en": "We didn't go to the park {1:because} it rained.",
+    "zh": "我們沒去公園，{1:因為}下雨了。"
+   },
+   {
+    "en": "{3:Although} the bag was expensive, she still bought it.",
+    "zh": "{3:雖然}那個包包很貴，她還是買了。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "We celebrated {1:because} our team won the game.",
+    "zh": "我們慶祝，{1:因為}我們的隊伍贏了比賽。"
+   },
+   {
+    "en": "{3:Although} the product is cheap, it is not very good.",
+    "zh": "{3:雖然}這個產品很便宜，但品質不太好。"
+   },
+   {
+    "en": "{2:While} I was waiting for the delivery, I watched TV.",
+    "zh": "我在等外送{2:的時候}看了電視。"
+   },
+   {
+    "en": "Brush your teeth {2:before} you go to the dentist.",
+    "zh": "去看牙醫{2:之前}要先刷牙。"
+   },
+   {
+    "en": "The kids kept playing {2:until} their relatives arrived.",
+    "zh": "孩子們一直玩，{2:直到}親戚們到了。"
+   },
+   {
+    "en": "{2:After} he became an engineer, he moved to a foreign country.",
+    "zh": "他成為工程師{2:之後}搬到了國外。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{2:Before} he founded his own business, he was working for a medical technology start-up.",
+    "zh": "他在創立自己的公司{2:之前}，在一家醫療科技新創公司工作。",
+    "outlet": "BBC News",
+    "title": "'It used to be against my morals': The young defence entrepreneurs",
+    "date": "2026-12-03",
+    "url": "https://www.bbc.co.uk/news/articles/c6wy070x0j8do"
+   },
+   {
+    "en": "{2:While} the pastry is chilling, make the frangipane.",
+    "zh": "在派皮冷藏{2:的時候}，來做杏仁奶油餡。",
+    "outlet": "The Guardian",
+    "title": "Mince pie tart and chocolate roulade: Thomasina Miers' recipes for Christmas desserts",
+    "date": "2026-12-15",
+    "url": "https://www.theguardian.com/food/2026/dec/15/mince-pie-tart-and-chocolate-roulade-recipes-christmas-desserts-thomasina-miers"
+   },
+   {
+    "en": "{2:When} we started exploring, we found ancient stone sites and rorbu (fishers' cabins), which you can visit.",
+    "zh": "{2:當}我們開始探索時，發現了古老的石頭遺址和 rorbu（漁夫小屋），這些都可以參觀。",
+    "outlet": "The Guardian",
+    "title": "'Take any path and it's beautiful': readers' favourite national and regional parks in Europe",
+    "date": "2026-11-27",
+    "url": "https://www.theguardian.com/travel/2026/nov/27/readers-favourite-national-parks-europe"
+   },
+   {
+    "en": "{1:Because} cycling is taken so seriously as a mass transit option, there is generally a high compliance level with the rules.",
+    "zh": "{1:因為}騎自行車被當成一種重要的大眾交通方式，所以大家普遍很遵守規則。",
+    "outlet": "BBC News",
+    "title": "Why some cyclists run red lights - and what could stop them",
+    "date": "2026-12-18",
+    "url": "https://www.bbc.co.uk/news/articles/c6kgrr3kxl47o"
+   }
+  ]
+ },
+ {
+  "id": "if-time",
+  "name": "條件句與時間副詞子句（現在式代替未來式）",
+  "aliases": [
+   "條件句",
+   "if 子句",
+   "if子句",
+   "時間副詞子句",
+   "時間子句",
+   "副詞子句",
+   "現在式代替未來式",
+   "以現在代替未來",
+   "if",
+   "as soon as",
+   "when",
+   "conditional"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "if / when / before / after / as soon as / until"
+   },
+   {
+    "c": 2,
+    "label": "子句動詞用現在式"
+   },
+   {
+    "c": 3,
+    "label": "主要子句用未來式 will"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:If} it {2:rains} tomorrow, we {3:will stay} at home.",
+    "zh": "{1:如果}明天{2:下雨}，我們{3:會待}在家。"
+   },
+   {
+    "en": "I {3:will call} you {1:as soon as} I {2:get} home.",
+    "zh": "我{1:一}{2:到}家{1:就}{3:會打}電話給你。"
+   },
+   {
+    "en": "{1:When} my dad {2:comes} back, we {3:will have} dinner.",
+    "zh": "{1:等}爸爸{2:回來}，我們就{3:會吃}晚餐。"
+   },
+   {
+    "en": "{1:If} you {2:don't hurry}, you {3:will miss} the bus.",
+    "zh": "{1:如果}你{2:不快一點}，你{3:會錯過}公車。"
+   },
+   {
+    "en": "She {3:will clean} her room {1:before} her friends {2:arrive}.",
+    "zh": "她{3:會}在朋友{2:到}{1:之前}{3:打掃}房間。"
+   },
+   {
+    "en": "{1:After} I {2:finish} my homework, I {3:will play} games.",
+    "zh": "我{2:寫完}功課{1:之後}{3:會玩}遊戲。"
+   },
+   {
+    "en": "{3:Will} you {3:go} out {1:if} it {2:is} sunny this weekend?",
+    "zh": "{1:如果}這週末{2:是}晴天，你{3:會}出去嗎？"
+   },
+   {
+    "en": "We {3:won't start} the game {1:until} everyone {2:is} here.",
+    "zh": "{1:等到}大家都{2:到}了，我們才{3:會開始}比賽。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:If} you {2:cheat} on the test, the teacher {3:will be} mad.",
+    "zh": "{1:如果}你考試{2:作弊}，老師{3:會}很生氣。"
+   },
+   {
+    "en": "I {3:will send} you a sample {1:as soon as} it {2:arrives}.",
+    "zh": "樣品{1:一}{2:到}，我{1:就}{3:會寄}給你。"
+   },
+   {
+    "en": "{1:When} the delivery {2:comes}, my mom {3:will pay} for it.",
+    "zh": "外送{2:來}{1:的時候}，我媽媽{3:會付}錢。"
+   },
+   {
+    "en": "{1:If} you {2:work} hard, you {3:will have} a better chance of success.",
+    "zh": "{1:如果}你{2:努力}，你{3:會有}更大的成功機會。"
+   },
+   {
+    "en": "We {3:will celebrate} {1:after} the school fair {2:ends}.",
+    "zh": "園遊會{2:結束}{1:後}我們{3:會慶祝}。"
+   },
+   {
+    "en": "{1:Before} you {2:go} to a foreign country, you {3:will need} to learn some of its language.",
+    "zh": "{1:在}你{2:去}國外{1:之前}，你{3:會需要}學一些當地的語言。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:If} it {2:is} cloudy or storming, unfortunately you {3:will not be} able to see them.",
+    "zh": "{1:如果}天空{2:是}多雲或有暴風雨，很可惜你{3:將}看不到它們（流星）。",
+    "outlet": "NPR",
+    "title": "How to watch Geminids meteor shower at its peak this weekend",
+    "date": "2026-12-12",
+    "url": "https://www.npr.org/2026/12/12/nx-s1-6076837/geminids-meteor-shower-peaks"
+   },
+   {
+    "en": "They {3:will find} out which of the two they will face {1:when} the draw {2:takes} place on 15 January.",
+    "zh": "{1:等}1 月 15 日抽籤{2:舉行}時，他們{3:就會知道}要對上兩隊中的哪一隊。",
+    "outlet": "The Guardian",
+    "title": "Panathinaikos 1-1 Brighton, Ajax 1-2 Getafe: Conference League: league phase finale – as it happened",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/football/live/2026/dec/17/conference-league-phase-finale-clockwatch-live-updates"
+   },
+   {
+    "en": "{1:If} it {2:determines} a user is under 16, it {3:will block} them.",
+    "zh": "{1:如果}系統{2:判定}使用者未滿 16 歲，就{3:會封鎖}他們。",
+    "outlet": "BBC News",
+    "title": "Seven key questions about the UK's social media ban for under-16s",
+    "date": "2026-12-07",
+    "url": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo"
+   }
+  ]
+ },
+ {
+  "id": "participle-adj",
+  "name": "分詞形容詞（-ing / -ed）",
+  "aliases": [
+   "分詞形容詞",
+   "情緒形容詞",
+   "感受形容詞",
+   "-ing -ed",
+   "ing ed 形容詞",
+   "boring bored",
+   "exciting excited",
+   "interesting interested",
+   "participle adjective",
+   "令人 感到"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "-ing 令人…的（描述事物）"
+   },
+   {
+    "c": 2,
+    "label": "-ed 感到…的（描述人的感受）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "The movie was so {1:boring} that I went to sleep.",
+    "zh": "那部電影太{1:無聊}了，我都睡著了。"
+   },
+   {
+    "en": "I am {2:bored} because there is nothing to do.",
+    "zh": "我{2:覺得很無聊}，因為沒事可做。"
+   },
+   {
+    "en": "The game last night was really {1:exciting}.",
+    "zh": "昨晚的比賽真的很{1:刺激}。"
+   },
+   {
+    "en": "The kids were {2:excited} about the school trip.",
+    "zh": "孩子們對校外教學感到很{2:興奮}。"
+   },
+   {
+    "en": "This book is very {1:interesting}.",
+    "zh": "這本書很{1:有趣}。"
+   },
+   {
+    "en": "Are you {2:interested} in music?",
+    "zh": "你對音樂{2:有興趣}嗎？"
+   },
+   {
+    "en": "She was {2:surprised} to see her old friend.",
+    "zh": "她看到老朋友時很{2:驚訝}。"
+   },
+   {
+    "en": "We were {2:tired} after the long walk.",
+    "zh": "走了很長一段路之後，我們很{2:累}。"
+   },
+   {
+    "en": "My little brother was {2:scared} of the dark.",
+    "zh": "我弟弟{2:害怕}黑暗。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "The news was {1:surprising}, so everyone was {2:surprised}.",
+    "zh": "這個消息{1:令人驚訝}，所以大家都很{2:驚訝}。"
+   },
+   {
+    "en": "Cleaning all the rooms is very {1:tiring}.",
+    "zh": "打掃所有的房間{1:很累人}。"
+   },
+   {
+    "en": "My dad was {2:tired} after a {1:tiring} day at the company.",
+    "zh": "在公司度過{1:累人的}一天後，爸爸很{2:疲倦}。"
+   },
+   {
+    "en": "The kids were {2:excited} to celebrate Christmas Eve together.",
+    "zh": "孩子們對一起慶祝平安夜感到很{2:興奮}。"
+   },
+   {
+    "en": "I'm {2:interested} in becoming an engineer.",
+    "zh": "我{2:對}當工程師{2:有興趣}。"
+   },
+   {
+    "en": "The history class was {1:boring}, but today's topic is {1:interesting}.",
+    "zh": "歷史課很{1:無聊}，但今天的主題很{1:有趣}。"
+   }
+  ],
+  "news": [
+   {
+    "en": "\"This is dispelling the myth that museums are {1:boring} and just for old people,\" the 27-year-old says.",
+    "zh": "這位 27 歲的年輕人說：「這打破了博物館很{1:無聊}、只適合老人的迷思。」",
+    "outlet": "BBC News",
+    "title": "A £22 pigeon cap reveals how Britain's museums are changing",
+    "date": "2026-12-13",
+    "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko"
+   },
+   {
+    "en": "The latest numbers are {1:disappointing} and make the road to recovery longer for critically endangered North Atlantic right whales.",
+    "zh": "最新的數字{1:令人失望}，也讓極度瀕危的北大西洋露脊鯨的復育之路變得更長。",
+    "outlet": "CBS News",
+    "title": "Right whale population drops, reversing recent trend and alarming scientists",
+    "date": "2026-11-16",
+    "url": "https://www.cbsnews.com/news/right-whale-population-drops-reversing-recent-trend-alarming-scientists/"
+   }
+  ]
+ },
+ {
+  "id": "that-clause",
+  "name": "that 名詞子句",
+  "aliases": [
+   "that 子句",
+   "that子句",
+   "名詞子句",
+   "that 名詞子句",
+   "that",
+   "think that",
+   "believe that",
+   "know that",
+   "say that",
+   "hope that",
+   "noun clause"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "動詞 think / believe / know / say / hope"
+   },
+   {
+    "c": 2,
+    "label": "that（可省略）"
+   },
+   {
+    "c": 3,
+    "label": "形容詞 sure / afraid / glad + that"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {1:think} {2:that} English is easy.",
+    "zh": "我{1:覺得}英文很簡單。"
+   },
+   {
+    "en": "Do you {1:know} {2:that} Tom moved to Tainan?",
+    "zh": "你{1:知道} Tom 搬到台南了嗎？"
+   },
+   {
+    "en": "My mom {1:said} {2:that} dinner was ready.",
+    "zh": "媽媽{1:說}晚餐準備好了。"
+   },
+   {
+    "en": "We {1:hope} {2:that} you can come to the party.",
+    "zh": "我們{1:希望}你能來參加派對。"
+   },
+   {
+    "en": "I don't {1:believe} {2:that} he did it.",
+    "zh": "我不{1:相信}是他做的。"
+   },
+   {
+    "en": "I'm {3:sure} {2:that} we will win the game.",
+    "zh": "我{3:確定}我們會贏得比賽。"
+   },
+   {
+    "en": "She {1:thinks} her cat is the cutest in the world.",
+    "zh": "她{1:認為}她的貓是全世界最可愛的。"
+   },
+   {
+    "en": "I'm {3:afraid} {2:that} I can't go with you.",
+    "zh": "我{3:恐怕}不能跟你去。"
+   },
+   {
+    "en": "Ben {1:told} me {2:that} he lost his bike.",
+    "zh": "Ben {1:告訴}我他的腳踏車弄丟了。"
+   },
+   {
+    "en": "We are {3:glad} {2:that} you are here.",
+    "zh": "我們很{3:高興}你在這裡。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "I {1:hope} {2:that} the delivery will arrive today.",
+    "zh": "我{1:希望}包裹今天會送到。"
+   },
+   {
+    "en": "The teacher {1:knows} {2:that} nobody cheated on the test.",
+    "zh": "老師{1:知道}沒有人考試作弊。"
+   },
+   {
+    "en": "Many people {1:believe} {2:that} success comes from hard work.",
+    "zh": "很多人{1:相信}成功來自努力。"
+   },
+   {
+    "en": "The shopkeeper {1:said} {2:that} we could get a discount.",
+    "zh": "店老闆{1:說}我們可以打折。"
+   },
+   {
+    "en": "I {1:understand} {2:that} learning a foreign language takes time.",
+    "zh": "我{1:了解}學外語需要時間。"
+   },
+   {
+    "en": "Do you {1:think} {2:that} this product is too expensive?",
+    "zh": "你{1:覺得}這個產品太貴嗎？"
+   }
+  ],
+  "news": [
+   {
+    "en": "Others {1:think} {2:that} the line between history and consumerism is increasingly blurred.",
+    "zh": "也有人{1:認為}歷史與消費主義之間的界線越來越模糊。",
+    "outlet": "BBC News",
+    "title": "A £22 pigeon cap reveals how Britain's museums are changing",
+    "date": "2026-12-13",
+    "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko"
+   },
+   {
+    "en": "Stauffer, like Mason in Austin, {1:hopes} {2:that} the movement continues to grow.",
+    "zh": "Stauffer 和奧斯汀的 Mason 一樣，{1:希望}這個運動能持續擴大。",
+    "outlet": "NPR",
+    "title": "At this Little Free Bakery in Austin, neighbors come for the pastries and stay for community connection",
+    "date": "2026-11-25",
+    "url": "https://www.npr.org/2026/11/25/nx-s1-6005522/little-free-bakery-austin-community-connection"
+   },
+   {
+    "en": "An analysis of 500 North American bird species last year {1:found} {2:that} three-quarters are declining across their ranges, with two-thirds of the total shrinking significantly.",
+    "zh": "去年一項針對 500 種北美鳥類的分析{1:發現}，四分之三的鳥種在分布範圍內數量減少，其中三分之二大幅下降。",
+    "outlet": "The Guardian",
+    "title": "Eskimo curlew becomes first Canadian bird to be declared extinct in 100 years",
+    "date": "2026-12-15",
+    "url": "https://www.theguardian.com/world/2026/dec/15/eskimo-curlew-extinct-bird"
+   }
+  ]
+ },
+ {
+  "id": "indirect-q",
+  "name": "間接問句",
+  "aliases": [
+   "間接問句",
+   "間接問句語序",
+   "名詞子句",
+   "wh 名詞子句",
+   "疑問詞名詞子句",
+   "Do you know",
+   "where",
+   "what",
+   "if whether",
+   "whether",
+   "indirect question",
+   "embedded question"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "疑問詞 what / where / who / when / why / how"
+   },
+   {
+    "c": 2,
+    "label": "主詞＋動詞（直述句語序）"
+   },
+   {
+    "c": 3,
+    "label": "if / whether（是否）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "Do you know {1:where} {2:he lives}?",
+    "zh": "你知道他住{1:哪裡}嗎？"
+   },
+   {
+    "en": "I don't know {1:what} {2:her name is}.",
+    "zh": "我不知道她叫{1:什麼}名字。"
+   },
+   {
+    "en": "Can you tell me {1:how} {2:I can get} to the station?",
+    "zh": "你能告訴我{1:怎麼}去車站嗎？"
+   },
+   {
+    "en": "Please tell me {1:when} {2:the class starts}.",
+    "zh": "請告訴我課{1:什麼時候}開始。"
+   },
+   {
+    "en": "Do you know {1:why} {2:Amy is crying}?",
+    "zh": "你知道 Amy {1:為什麼}在哭嗎？"
+   },
+   {
+    "en": "I'm not sure {3:if} {2:he will come} to the party.",
+    "zh": "我不確定他{3:會不會}來派對。"
+   },
+   {
+    "en": "Can you tell me {1:who} {2:that boy is}?",
+    "zh": "你能告訴我那個男孩{1:是誰}嗎？"
+   },
+   {
+    "en": "My mom asked me {1:what} {2:I wanted} for dinner.",
+    "zh": "媽媽問我晚餐想吃{1:什麼}。"
+   },
+   {
+    "en": "I don't know {1:how much} {2:the shoes are}.",
+    "zh": "我不知道這雙鞋{1:多少錢}。"
+   },
+   {
+    "en": "Do you know {3:if} {2:the store is} open today?",
+    "zh": "你知道那家店今天{3:有沒有}開嗎？"
+   }
+  ],
+  "b5": [
+   {
+    "en": "Do you know {3:whether} {2:the store has} any discount today?",
+    "zh": "你知道那家店今天{3:是否}有打折嗎？"
+   },
+   {
+    "en": "I don't understand {1:why} {2:he cheated} on the test.",
+    "zh": "我不懂他{1:為什麼}考試作弊。"
+   },
+   {
+    "en": "Can you tell me {1:where} {2:the nearest dentist is}?",
+    "zh": "你能告訴我最近的牙醫在{1:哪裡}嗎？"
+   },
+   {
+    "en": "Nobody knows {1:when} {2:the delivery will arrive}.",
+    "zh": "沒有人知道貨{1:什麼時候}會送到。"
+   },
+   {
+    "en": "The lawyer asked me {1:what} {2:I saw} that night.",
+    "zh": "律師問我那晚看到了{1:什麼}。"
+   },
+   {
+    "en": "I can't remember {1:how} {2:we celebrated} my birthday last year.",
+    "zh": "我不記得我們去年{1:怎麼}慶祝我的生日。"
+   }
+  ],
+  "news": [
+   {
+    "en": "Here with neutrinos, we don't know {1:what} {2:the future is}.",
+    "zh": "在微中子研究上，我們不知道未來會{1:是什麼樣子}。",
+    "outlet": "NPR",
+    "title": "Scientists install sensors in Lake Superior to spot and study 'ghost particles'",
+    "date": "2026-12-08",
+    "url": "https://www.npr.org/2026/12/08/nx-s1-6052466/scientists-install-sensors-in-lake-superior-to-spot-and-study-ghost-particles"
+   },
+   {
+    "en": "But Teghaza 001 shows {1:how} {2:Mars' crust formed} from cooling magma and was then changed by water on the planet's surface.",
+    "zh": "但 Teghaza 001 顯示了火星地殼{1:如何}由冷卻的岩漿形成，之後又被行星表面的水改變。",
+    "outlet": "CBS News",
+    "title": "Rose-colored meteorite found in the Sahara Desert turns out to be 4.1 billion-year-old piece of Mars",
+    "date": "2026-10-30",
+    "url": "https://www.cbsnews.com/news/mars-meteorite-found-sahara-desert/"
+   },
+   {
+    "en": "It would be interesting to see {1:what} {2:[the whales] are feeding} on because tuna are not commonly seen here in the Irish Sea.",
+    "zh": "「如果能看看這些鯨魚在吃{1:什麼}會很有趣，因為鮪魚在愛爾蘭海這裡並不常見。」",
+    "outlet": "The Guardian",
+    "title": "Orcas spotted off Wales coast may have been lured by tuna",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/environment/2026/dec/17/rare-and-exciting-orcas-spotted-off-the-coast-of-wales"
+   }
+  ]
+ }
+]

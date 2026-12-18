@@ -149,8 +149,8 @@ function home() {
   stopTimer();
   app.innerHTML = `
   <section class="hero">
-    <div class="kicker">九上英語・康軒 Book 5・段考複習</div>
-    <h1><span class="cls">305</span> 英語段考複習</h1>
+    <div class="kicker">九上英語・康軒 Book 5・段考與會考複習</div>
+    <h1><span class="cls">305</span> 英語段考 / 會考複習</h1>
     <p>九個單元，每單元四個等級由易到難。可以自己練，也可以和同學 1 vs 1。</p>
   </section>
   <div class="card frame">${rankCard()}</div>

@@ -5,7 +5,8 @@ const GEN_GROUPS = [
   ['助動詞與句型', ['modal', 'imperative', 'there-be', 'freq', 'exclaim', 'tag']],
   ['比較、不定詞與動名詞', ['comparative', 'superlative', 'as-as', 'too-enough-so', 'to-v', 'gerund']],
   ['動詞用法與被動', ['linking', 'perception-causative', 'ditransitive', 'spend-take-cost', 'passive', 'participle-adj']],
-  ['連接詞與名詞子句', ['coord', 'subord', 'if-time', 'that-clause', 'indirect-q', 'whether-if', 'wh-to-v']],
+  ['連接詞（逐一）', ['until', 'because-so', 'although', 'when-while', 'before-after', 'as-soon-as', 'if-cond', 'paired']],
+  ['連接詞與名詞子句（總覽）', ['coord', 'subord', 'if-time', 'that-clause', 'indirect-q', 'whether-if', 'wh-to-v']],
   ['關係子句與後位修飾', ['rel-subj', 'rel-obj', 'whose', 'pp-modifier']]
 ];
 const genTopic = id => (typeof SENT !== 'undefined' ? SENT : []).find(t => t.id === id);

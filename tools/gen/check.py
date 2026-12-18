@@ -26,7 +26,7 @@ IRR.update({'is': 'be', 'am': 'be', 'are': 'be', 'was': 'be', 'were': 'be', 'bee
             'ours': 'we', 'ourselves': 'we', 'them': 'they', 'their': 'they', 'theirs': 'they', 'themselves': 'they', 'your': 'you', 'yours': 'you', 'yourself': 'you',
             'yourselves': 'you', 'its': 'it', 'itself': 'it', "won't": 'will', "can't": 'can', 'cannot': 'can', "shan't": 'shall', 'an': 'a', 'whom': 'who', 'whose': 'who',
             'lain': 'lie', 'fries': 'fries', 'ok': 'ok', 'okay': 'ok', 'tv': 'tv', 'mrt': 'mrt'})
-FUNC = {'a', 'the', 'to', 'of', 'not', 'yes', 'no', 'oh', 'o\'clock', 'p.m.', 'a.m.', 'mr.', 'mrs.', 'ms.', 'dr.', 'mr', 'mrs', 'ms', 'dr', 'st'}
+FUNC = {'a', 'the', 'to', 'of', 'not', 'neither', 'nor', 'shall', 'yes', 'no', 'oh', 'o\'clock', 'p.m.', 'a.m.', 'mr.', 'mrs.', 'ms.', 'dr.', 'mr', 'mrs', 'ms', 'dr', 'st'}
 
 def lemmas(w):
     c = {w}

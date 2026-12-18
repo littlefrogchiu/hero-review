@@ -1,0 +1,571 @@
+[
+ {
+  "id": "before-after",
+  "name": "before / after 連接詞",
+  "aliases": [
+   "before",
+   "after",
+   "before after",
+   "在…之前",
+   "在…之後",
+   "之前",
+   "之後",
+   "時間副詞子句",
+   "時間連接詞",
+   "before 子句",
+   "after 子句",
+   "現在式表未來"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "before（在…之前）"
+   },
+   {
+    "c": 2,
+    "label": "after（在…之後）"
+   },
+   {
+    "c": 3,
+    "label": "子句動詞（表未來用現在式）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I always wash my hands {1:before} I {3:eat}.",
+    "zh": "我{1:吃飯前}總是會洗手。"
+   },
+   {
+    "en": "{2:After} we {3:finish} dinner, we will watch TV together.",
+    "zh": "我們{3:吃完}晚餐{2:後}，會一起看電視。"
+   },
+   {
+    "en": "Please turn off the lights {1:before} you {3:leave} the room.",
+    "zh": "你{3:離開}房間{1:之前}請關燈。"
+   },
+   {
+    "en": "My dog was very happy {2:after} I {3:came} home.",
+    "zh": "我{3:回到}家{2:之後}，我的狗非常開心。"
+   },
+   {
+    "en": "Did you brush your teeth {1:before} you {3:went} to bed?",
+    "zh": "你{3:睡覺}{1:前}有刷牙嗎？"
+   },
+   {
+    "en": "{1:Before} the game {3:starts}, we will practice for an hour.",
+    "zh": "比賽{3:開始}{1:前}，我們會練習一個小時。"
+   },
+   {
+    "en": "Tom didn't feel well {2:after} he {3:ate} the fish.",
+    "zh": "Tom {3:吃了}那條魚{2:之後}覺得不舒服。"
+   },
+   {
+    "en": "{2:After} school {3:ends}, I will go to the park with Amy.",
+    "zh": "{2:放學後}，我會和 Amy 去公園。"
+   },
+   {
+    "en": "We should get to the station {1:before} the train {3:leaves}.",
+    "zh": "我們應該在火車{3:開走}{1:之前}到車站。"
+   },
+   {
+    "en": "{2:After} it {3:stopped} raining, the kids went out to play.",
+    "zh": "雨{3:停了}{2:之後}，孩子們出去玩了。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "Let's make a list of friends {1:before} we {3:celebrate} your birthday.",
+    "zh": "我們{3:慶祝}你的生日{1:之前}，先列一份朋友名單吧。"
+   },
+   {
+    "en": "{2:After} the delivery {3:arrives}, I will check every product in the box.",
+    "zh": "包裹{3:送到}{2:之後}，我會檢查盒子裡的每樣商品。"
+   },
+   {
+    "en": "My uncle became an engineer {2:after} he {3:finished} his studies.",
+    "zh": "我叔叔{3:完成}學業{2:之後}成為了工程師。"
+   },
+   {
+    "en": "Read the page again {1:before} you {3:answer} the questions.",
+    "zh": "{3:回答}問題{1:之前}，把這一頁再讀一次。"
+   },
+   {
+    "en": "{1:Before} the school fair {3:begins}, we need to paint the signs.",
+    "zh": "園遊會{3:開始}{1:前}，我們得把招牌漆好。"
+   },
+   {
+    "en": "Many people came to the store {2:after} it {3:offered} a big discount.",
+    "zh": "這家店{3:推出}大折扣{2:之後}，很多人都來了。"
+   }
+  ],
+  "news": [
+   {
+    "en": "They probe with their short bills, grabbing their prey {1:before} it {3:wriggles} out of reach.",
+    "zh": "牠們用短短的喙在沙裡探找，{1:趁}獵物還沒{3:扭動}逃走{1:之前}一口抓住。",
+    "outlet": "The Guardian",
+    "title": "Country diary: Back and forth go the sanderlings, like the Keystone Cops",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/environment/2026/dec/17/country-diary-back-and-forth-go-the-sanderlings-like-the-keystone-cops"
+   },
+   {
+    "en": "The cold air rushes in {1:before} the rain {3:is} completely done and briefly changes the rain over to a wet snow.",
+    "zh": "冷空氣在雨還沒完全{3:停}{1:之前}就湧入，短暫地把雨變成濕雪。",
+    "outlet": "CBS News",
+    "title": "Will southern New England get a white Christmas this year? Why it would take a holiday miracle.",
+    "date": "2026-12-17",
+    "url": "https://www.cbsnews.com/boston/news/white-christmas-boston-snow-weather-rain/"
+   },
+   {
+    "en": "With luck and clever management, engineers hope to keep the data flowing for several more years {1:before} the signals finally {3:stop}.",
+    "zh": "靠著運氣和巧妙的管理，工程師希望在訊號最終{3:停止}{1:之前}，讓資料再多傳幾年。",
+    "outlet": "CBS News",
+    "title": "Voyager 1 probe now a full \"light day\" from Earth, the most distant human artifact in space",
+    "date": "2026-11-18",
+    "url": "https://www.cbsnews.com/news/voyager-1-probe-light-day-earth-father-than-anything/"
+   },
+   {
+    "en": "Stauffer got the idea for a Little Free Bakery {2:after} she {3:experienced} a small act of kindness.",
+    "zh": "Stauffer 在{3:經歷}了一次小小的善意{2:之後}，想到了「小小免費烘焙坊」這個點子。",
+    "outlet": "NPR",
+    "title": "At this Little Free Bakery in Austin, neighbors come for the pastries and stay for community connection",
+    "date": "2026-11-25",
+    "url": "https://www.npr.org/2026/11/25/nx-s1-6005522/little-free-bakery-austin-community-connection"
+   },
+   {
+    "en": "Plans to expand a nature reserve have taken a \"significant\" step forward {2:after} the first area {3:was opened} to the public, council bosses said.",
+    "zh": "市議會主管表示，第一個區域{3:開放}給民眾{2:之後}，自然保護區的擴建計畫向前邁出了「重要」的一步。",
+    "outlet": "BBC",
+    "title": "Cambridgeshire's Paxton Pits expansion marks major milestone",
+    "date": "2026-12-15",
+    "url": "https://www.bbc.co.uk/news/articles/c8vg2yey0dvko"
+   }
+  ]
+ },
+ {
+  "id": "as-soon-as",
+  "name": "as soon as（一…就…）",
+  "aliases": [
+   "as soon as",
+   "一…就…",
+   "一就",
+   "一…就",
+   "as soon as 子句",
+   "時間副詞子句",
+   "時間連接詞",
+   "現在式表未來",
+   "soon"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "as soon as（一…就…）"
+   },
+   {
+    "c": 2,
+    "label": "子句動詞（表未來用現在式）"
+   },
+   {
+    "c": 3,
+    "label": "主要子句動詞（will / 祈使句）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "I {3:will call} you {1:as soon as} I {2:get} to the airport.",
+    "zh": "我{1:一}{2:到}機場{1:就}{3:會打}電話給你。"
+   },
+   {
+    "en": "{1:As soon as} the class {2:ended}, the students {3:ran} out of the classroom.",
+    "zh": "課{1:一}{2:結束}，學生們{1:就}{3:跑}出教室。"
+   },
+   {
+    "en": "Please {3:tell} me {1:as soon as} you {2:hear} the news.",
+    "zh": "你{1:一}{2:聽到}消息{1:就}請{3:告訴}我。"
+   },
+   {
+    "en": "My cat always {3:runs} to the door {1:as soon as} I {2:get} home.",
+    "zh": "我{1:一}{2:回到}家，我的貓{1:就}會{3:跑}到門口。"
+   },
+   {
+    "en": "{1:As soon as} it {2:stops} raining, we {3:will go} to the park.",
+    "zh": "雨{1:一}{2:停}，我們{1:就}{3:會去}公園。"
+   },
+   {
+    "en": "She {3:turned} off the light {1:as soon as} she {2:got} into bed.",
+    "zh": "她{1:一}{2:上}床{1:就}{3:關}燈了。"
+   },
+   {
+    "en": "{3:Will} you {3:help} me {1:as soon as} you {2:finish} your lunch?",
+    "zh": "你{1:一}{2:吃完}午餐{1:就}{3:來幫}我好嗎？"
+   },
+   {
+    "en": "{1:As soon as} Dad {2:saw} the cake, he {3:smiled}.",
+    "zh": "爸爸{1:一}{2:看到}蛋糕{1:就}{3:笑}了。"
+   },
+   {
+    "en": "I {3:will do} my homework {1:as soon as} I {2:come} back from the gym.",
+    "zh": "我{1:一}從體育館{2:回來}{1:就}{3:會寫}功課。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "I {3:will let} you know {1:as soon as} the delivery {2:arrives}.",
+    "zh": "包裹{1:一}{2:送到}，我{1:就}{3:會通知}你。"
+   },
+   {
+    "en": "{1:As soon as} the store {2:offered} a discount, many people {3:came} in.",
+    "zh": "這家店{1:一}{2:推出}折扣，很多人{1:就}{3:湧}進來。"
+   },
+   {
+    "en": "{1:As soon as} the bunny {2:appeared}, the children {3:shouted} with pleasure.",
+    "zh": "小兔子{1:一}{2:出現}，孩子們{1:就}開心地{3:大叫}。"
+   },
+   {
+    "en": "We {3:will celebrate} {1:as soon as} our team {2:wins} the game.",
+    "zh": "我們的隊伍{1:一}{2:贏}得比賽，我們{1:就}{3:會慶祝}。"
+   },
+   {
+    "en": "My dad {3:will tell} us the reason {1:as soon as} he {2:comes} home.",
+    "zh": "爸爸{1:一}{2:回}家{1:就}{3:會告訴}我們原因。"
+   },
+   {
+    "en": "{1:As soon as} you {2:feel} any pain, {3:tell} the dentist.",
+    "zh": "你{1:一}{2:感到}疼痛，{1:就}要{3:告訴}牙醫。"
+   }
+  ],
+  "news": [
+   {
+    "en": "Borsellino said it felt \"strange\" he and his wife no longer needed to head to the chip shop {1:as soon as} they {2:woke} up.",
+    "zh": "Borsellino 說，他和太太不再需要{1:一}{2:起床}{1:就}趕去炸魚薯條店，感覺很「奇怪」。",
+    "outlet": "BBC",
+    "title": "Owners of Bushbury fish and chip shop retire after 47 years",
+    "date": "2026-12-16",
+    "url": "https://www.bbc.com/news/articles/cmy49xl5pz5zo"
+   },
+   {
+    "en": "\"I {3:craved} a pair {1:as soon as} I {2:saw} them,\" writes Guardian senior reporter Lois Beckett in our global gift guide.",
+    "zh": "「我{1:一}{2:看到}它們{1:就}好{3:想要}一雙。」《衛報》資深記者 Lois Beckett 在我們的全球送禮指南中寫道。",
+    "outlet": "The Guardian",
+    "title": "The 25 best gift ideas for people whose favorite place is home",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/thefilter-us/2026/dec/17/best-gifts-for-homebodies"
+   },
+   {
+    "en": "And {1:as soon as} Spittal {2:proved} his fitness, he {3:was thrust} straight back in, underlining just how highly the Belgian rates his contribution.",
+    "zh": "Spittal {1:一}{2:證明}自己體能恢復，{1:就}立刻{3:被}重新派上場，可見這位比利時籍教練有多重視他的貢獻。",
+    "outlet": "BBC",
+    "title": "Influential Spittal gets just reward with new Hearts contract",
+    "date": "2026-12-16",
+    "url": "https://www.bbc.com/sport/articles/cr5y1n1ylx10o"
+   },
+   {
+    "en": "\"So, {1:as soon as} that {2:happens}, (the bird's) core temperature {3:drops} and everything plummets from there.\"",
+    "zh": "「所以那種情況{1:一}{2:發生}，（鳥的）核心體溫{1:就}會{3:下降}，接著一切都急轉直下。」",
+    "outlet": "CBS News",
+    "title": "Hundreds of oiled birds being rescued from Bay Area coastline",
+    "date": "2026-12-16",
+    "url": "https://www.cbsnews.com/sanfrancisco/news/oiled-birds-rescued-bay-area-coastline/"
+   }
+  ]
+ },
+ {
+  "id": "if-cond",
+  "name": "if 條件句",
+  "aliases": [
+   "if",
+   "if 條件句",
+   "條件句",
+   "如果",
+   "假如",
+   "條件副詞子句",
+   "if 子句",
+   "if clause",
+   "conditional",
+   "現在式表未來"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "if（如果）"
+   },
+   {
+    "c": 2,
+    "label": "if 子句動詞（用現在式）"
+   },
+   {
+    "c": 3,
+    "label": "主要子句 will / can / 祈使句"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:If} it {2:is} sunny tomorrow, we {3:will go} to the beach.",
+    "zh": "{1:如果}明天{2:是}晴天，我們{3:會去}海邊。"
+   },
+   {
+    "en": "{1:If} you {2:are} hungry, you {3:can eat} some bread.",
+    "zh": "{1:如果}你{2:餓}了，{3:可以吃}一些麵包。"
+   },
+   {
+    "en": "{1:If} you {2:don't sleep} early, you {3:will be} tired tomorrow.",
+    "zh": "{1:如果}你{2:不}早點{2:睡}，明天{3:會}很累。"
+   },
+   {
+    "en": "{1:If} you {2:need} help, {3:ask} your teacher.",
+    "zh": "{1:如果}你{2:需要}幫忙，就{3:問}你的老師。"
+   },
+   {
+    "en": "What {3:will} you {3:do} {1:if} it {2:snows} this weekend?",
+    "zh": "{1:如果}這個週末{2:下雪}，你{3:會做}什麼？"
+   },
+   {
+    "en": "My mom {3:will be} angry {1:if} I {2:come} home late.",
+    "zh": "{1:如果}我太晚{2:回}家，媽媽{3:會}生氣。"
+   },
+   {
+    "en": "{1:If} Tom {2:doesn't feel} well, he {3:can stay} at home.",
+    "zh": "{1:如果} Tom {2:不}舒服，他{3:可以待}在家裡。"
+   },
+   {
+    "en": "{1:If} you {2:want} a pet, {3:take} good care of it.",
+    "zh": "{1:如果}你{2:想要}養寵物，就要好好{3:照顧}牠。"
+   },
+   {
+    "en": "We {3:won't play} baseball {1:if} it {2:rains}.",
+    "zh": "{1:如果}{2:下雨}，我們就{3:不會打}棒球。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:If} you {2:want} to learn a foreign language, {3:watch} movies in that language.",
+    "zh": "{1:如果}你{2:想}學外語，就{3:看}用那種語言拍的電影。"
+   },
+   {
+    "en": "{1:If} you {2:buy} two, the shopkeeper {3:will give} you a discount.",
+    "zh": "{1:如果}你{2:買}兩個，老闆{3:會給}你折扣。"
+   },
+   {
+    "en": "{1:If} you {2:have} a sweet tooth, you {3:will love} this chocolate cake.",
+    "zh": "{1:如果}你{2:愛吃}甜食，你{3:一定會愛}上這個巧克力蛋糕。"
+   },
+   {
+    "en": "{1:If} the delivery {2:is} late again, I {3:will call} the company.",
+    "zh": "{1:如果}包裹又{2:晚到}，我{3:會打}電話給那家公司。"
+   },
+   {
+    "en": "{1:If} you {2:don't understand} this idiom, you {3:can check} the dictionary.",
+    "zh": "{1:如果}你{2:不懂}這個成語，{3:可以查}字典。"
+   },
+   {
+    "en": "{1:If} you {2:fail} the test, {3:don't give} up.",
+    "zh": "{1:如果}考試{2:沒過}，{3:不要}放棄。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:If} it {2:proves} safe, more children {3:will receive} infusions, in both ears, in a next phase.",
+    "zh": "{1:如果}{2:證實}安全，下一階段{3:會有}更多孩子接受雙耳的輸注治療。",
+    "outlet": "CBS News",
+    "title": "Toddler born deaf can hear after gene therapy trial breakthrough her parents call \"mind-blowing\"",
+    "date": "2024-05-10",
+    "url": "https://www.cbsnews.com/news/gene-therapy-trial-deafness-uk-girl-born-deaf-can-hear/"
+   },
+   {
+    "en": "{1:If} you {2:want} to see a white Christmas, you {3:will need} to head up north.",
+    "zh": "{1:如果}你{2:想}看到白色聖誕節，你{3:得}往北走。",
+    "outlet": "CBS News",
+    "title": "Sunny, cool and breezy weather expected across North Texas to end the week",
+    "date": "2026-12-17",
+    "url": "https://www.cbsnews.com/texas/news/dallas-weather-today-dec-17-forecast-fort-worth-texas-temperatures-christmas-outlook/"
+   },
+   {
+    "en": "Or, in other words: {1:if} you {2:make} a beautiful needle, players {3:will sift} through mounds of hay to find it.",
+    "zh": "換句話說：{1:如果}你{2:做出}一根漂亮的針，玩家{3:就會}翻遍成堆的乾草去找它。",
+    "outlet": "The Guardian",
+    "title": "‘It’s a little bit scary’: AI clones are flooding the gaming market – and developers can’t keep up",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/games/2026/dec/18/ai-coding-video-game-clones-flooding-gaming-market-roblox-steam"
+   },
+   {
+    "en": "{1:If} you {2:have} a relevant photo, {3:do send} it in – but it's your words we will be judging for the competition.",
+    "zh": "{1:如果}你{2:有}相關的照片，{3:請務必寄}來——不過我們評比的是你的文字。",
+    "outlet": "The Guardian",
+    "title": "Share a tip on a trip to north Africa",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/travel/2026/dec/17/share-travel-tip-north-africa-morocco-tunisia-algeria"
+   }
+  ]
+ },
+ {
+  "id": "paired",
+  "name": "成對連接詞",
+  "aliases": [
+   "成對連接詞",
+   "對等連接詞",
+   "both and",
+   "either or",
+   "neither nor",
+   "not only but also",
+   "both",
+   "either",
+   "neither",
+   "not only",
+   "nor",
+   "兩者都",
+   "不是…就是…",
+   "兩者都不"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "both / either / neither / not only"
+   },
+   {
+    "c": 2,
+    "label": "and / or / nor / but also"
+   },
+   {
+    "c": 3,
+    "label": "動詞（主詞一致：靠近的主詞）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:Both} my brother {2:and} I {3:like} basketball.",
+    "zh": "我哥哥{2:和}我{1:都}{3:喜歡}籃球。"
+   },
+   {
+    "en": "You can {1:either} eat here {2:or} take the food home.",
+    "zh": "你可以在這裡吃，{2:或}把食物帶回家。"
+   },
+   {
+    "en": "{1:Not only} Ben {2:but also} his parents {3:love} music.",
+    "zh": "{1:不只} Ben，{2:連}他爸媽{2:也}{3:熱愛}音樂。"
+   },
+   {
+    "en": "She is {1:not only} a good student {2:but also} a great singer.",
+    "zh": "她{1:不只}是好學生，{2:也是}很棒的歌手。"
+   },
+   {
+    "en": "{1:Either} you {2:or} your sister {3:has} to wash the dishes.",
+    "zh": "{1:不是}你{2:就是}你妹妹{3:要}洗碗。"
+   },
+   {
+    "en": "{1:Either} Amy {2:or} her brothers {3:are} going to cook dinner.",
+    "zh": "{1:不是} Amy {2:就是}她的哥哥們{3:會}煮晚餐。"
+   },
+   {
+    "en": "{1:Not only} my parents {2:but also} my teacher {3:was} happy about my test.",
+    "zh": "{1:不只}我爸媽，{2:連}老師{2:也}對我的考試成績{3:很}開心。"
+   },
+   {
+    "en": "We can play {1:both} soccer {2:and} tennis at the park.",
+    "zh": "我們在公園裡足球{2:和}網球{1:都}能玩。"
+   },
+   {
+    "en": "My grandma is {1:both} kind {2:and} funny.",
+    "zh": "我奶奶{1:既}親切{2:又}風趣。"
+   },
+   {
+    "en": "{3:Is} {1:either} Amy {2:or} Linda coming to the party?",
+    "zh": "Amy {2:或} Linda 會有人來派對嗎？"
+   },
+   {
+    "en": "{1:Neither} Tom {2:nor} his friends {3:were} at school today.",
+    "zh": "Tom 和他的朋友今天{1:都沒有}到學校。"
+   },
+   {
+    "en": "This bike is {1:neither} new {2:nor} cheap.",
+    "zh": "這台腳踏車{1:既不}新{2:也不}便宜。"
+   },
+   {
+    "en": "{1:Neither} my sister {2:nor} I {3:am} good at cooking.",
+    "zh": "我姊姊和我{1:都不}擅長做菜（動詞跟著最近的主詞 I → {3:am}）。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:Both} the dentist {2:and} the lawyer {3:live} on our street.",
+    "zh": "那位牙醫{2:和}那位律師{1:都}{3:住}在我們這條街上。"
+   },
+   {
+    "en": "The shopkeeper is {1:both} honest {2:and} helpful.",
+    "zh": "那位老闆{1:既}誠實{2:又}樂於助人。"
+   },
+   {
+    "en": "This product is {1:not only} cheap {2:but also} easy to use.",
+    "zh": "這個產品{1:不但}便宜，{2:而且}很好用。"
+   },
+   {
+    "en": "{1:Either} my relatives {2:or} my uncle {3:is} coming for Christmas Eve.",
+    "zh": "平安夜{1:不是}我的親戚們{2:就是}我叔叔{3:會}來。"
+   },
+   {
+    "en": "We can {1:either} paint the room pink {2:or} purple.",
+    "zh": "我們可以把房間漆成粉紅色{2:或}紫色。"
+   },
+   {
+    "en": "{1:Not only} the students {2:but also} the leader {3:was} surprised.",
+    "zh": "{1:不只}學生們，{2:連}隊長{2:也}{3:很}驚訝。"
+   },
+   {
+    "en": "The salesman was {1:neither} honest {2:nor} helpful.",
+    "zh": "那位銷售員{1:既不}誠實{2:也不}熱心。"
+   },
+   {
+    "en": "{1:Neither} the students {2:nor} the leader {3:knows} the answer.",
+    "zh": "學生們和領隊{1:都不}知道答案（動詞跟著最近的主詞 the leader → {3:knows}）。"
+   }
+  ],
+  "news": [
+   {
+    "en": "Higher temperatures mean {1:both} our atmosphere {2:and} oceans {3:contain} more energy so weather patterns can get more extreme.",
+    "zh": "氣溫升高代表大氣{2:和}海洋{1:都}{3:含有}更多能量，因此天氣型態可能變得更極端。",
+    "outlet": "BBC",
+    "title": "Why it matters that 2026 will become UK's warmest year on record",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.com/weather/articles/cmrlgy65j52zo"
+   },
+   {
+    "en": "He hopes to become {1:either} a soccer player {2:or} a breakdancer.",
+    "zh": "他希望將來{1:不是}當足球員，{2:就是}當霹靂舞者。",
+    "outlet": "CBS News",
+    "title": "Stockton elementary students learn breakdancing as part of innovative arts program",
+    "date": "2026-12-16",
+    "url": "https://www.cbsnews.com/sacramento/news/stockton-schools-innovate-breakdancing-classes/"
+   },
+   {
+    "en": "That front will {1:not only} drop temperatures {2:but also} bring some low chances of rain to North Texas.",
+    "zh": "那道鋒面{1:不只}會讓氣溫下降，{2:還}會為北德州帶來些微的降雨機率。",
+    "outlet": "CBS News",
+    "title": "Sunny, cool and breezy weather expected across North Texas to end the week",
+    "date": "2026-12-17",
+    "url": "https://www.cbsnews.com/texas/news/dallas-weather-today-dec-17-forecast-fort-worth-texas-temperatures-christmas-outlook/"
+   },
+   {
+    "en": "Smith was {1:neither} a former player {2:nor} an experienced tour coach when appointed, but he believes the criteria for the job has changed.",
+    "zh": "Smith 接任時{1:既不}是前職業球員，{2:也不}是經驗豐富的巡迴賽教練，但他認為這份工作的條件已經改變了。",
+    "outlet": "BBC",
+    "title": "Davis Cup Finals: Leon Smith on GB captaincy, highs and lows - and what qualities replacement needs",
+    "date": "2026-11-29",
+    "url": "https://www.bbc.co.uk/sport/tennis/articles/cqlym4j2g7evo"
+   },
+   {
+    "en": "As someone who understands {1:neither} much of the content {2:nor} the intention behind the prayers, just simply listening becomes a kind of meditation for me.",
+    "zh": "身為一個對經文內容{2:和}祈禱用意{1:都}不太懂的人，單純聆聽對我來說就成了一種冥想。",
+    "outlet": "The Guardian",
+    "title": "How a last minute-stay at a Buddhist monastery in Scotland saved our Christmas",
+    "date": "2026-12-07",
+    "url": "https://www.theguardian.com/travel/2026/dec/07/how-a-last-minute-stay-at-a-buddhist-monastery-in-scotland-saved-our-christmas"
+   },
+   {
+    "en": "That is {1:not only} the record of any English player, {2:but also} the world record.",
+    "zh": "這{1:不只}是英格蘭球員的紀錄，{2:也是}世界紀錄。",
+    "outlet": "BBC",
+    "title": "Which England player has played with the most Test team-mates?",
+    "date": "2026-09-09",
+    "url": "https://www.bbc.com/sport/cricket/articles/c980y7n38qro"
+   }
+  ]
+ }
+]

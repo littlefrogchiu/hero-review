@@ -1,0 +1,531 @@
+[
+ {
+  "id": "until",
+  "name": "until 直到…（not … until 直到…才）",
+  "aliases": [
+   "until",
+   "not until",
+   "not...until",
+   "直到",
+   "直到才",
+   "直到…才",
+   "until子句",
+   "till",
+   "連接詞 until",
+   "時間副詞子句"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "until（直到…）"
+   },
+   {
+    "c": 2,
+    "label": "until 子句的動詞（談未來用現在式）"
+   },
+   {
+    "c": 3,
+    "label": "主要子句的否定 not / didn't / won't（直到…才）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "Please wait here {1:until} the bus {2:comes}.",
+    "zh": "請在這裡等，{1:直到}公車{2:來}。"
+   },
+   {
+    "en": "I {3:didn't} go to bed {1:until} I {2:finished} my homework.",
+    "zh": "我{1:直到}{2:寫完}功課{3:才}去睡覺。"
+   },
+   {
+    "en": "We played basketball {1:until} it {2:got} dark.",
+    "zh": "我們一直打籃球，{1:直到}天{2:黑了}。"
+   },
+   {
+    "en": "Tom {3:won't} eat dinner {1:until} his dad {2:comes} home.",
+    "zh": "Tom 要{1:等到}他爸爸{2:回}家{3:才}會吃晚餐。"
+   },
+   {
+    "en": "The baby cried {1:until} her mother {2:picked} her up.",
+    "zh": "寶寶一直哭，{1:直到}媽媽把她{2:抱}起來。"
+   },
+   {
+    "en": "{3:Don't} open the box {1:until} your birthday {2:comes}.",
+    "zh": "{1:等到}你生日{2:到了}{3:才}可以打開這個盒子。"
+   },
+   {
+    "en": "She {3:didn't} know the answer {1:until} the teacher {2:told} her.",
+    "zh": "她{1:直到}老師{2:告訴}她，{3:才}知道答案。"
+   },
+   {
+    "en": "Can you stay with me {1:until} the rain {2:stops}?",
+    "zh": "你可以陪我{1:到}雨{2:停}嗎？"
+   },
+   {
+    "en": "I {3:didn't} like fish {1:until} I {2:tried} my grandma's fish soup.",
+    "zh": "我{1:直到}{2:嚐了}奶奶的魚湯，{3:才}喜歡上吃魚。"
+   },
+   {
+    "en": "Keep walking {1:until} you {2:see} the library.",
+    "zh": "繼續往前走，{1:直到}你{2:看到}圖書館。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "We {3:won't} celebrate {1:until} all the players {2:arrive}.",
+    "zh": "我們要{1:等到}所有球員都{2:到了}{3:才}會慶祝。"
+   },
+   {
+    "en": "The pain {3:didn't} stop {1:until} I {2:went} to the dentist.",
+    "zh": "我{1:直到}{2:去}看了牙醫，疼痛{3:才}停止。"
+   },
+   {
+    "en": "Bake the cookies {1:until} they {2:are} brown.",
+    "zh": "把餅乾烤{1:到}{2:變成}褐色為止。"
+   },
+   {
+    "en": "Please stay at home {1:until} the delivery man {2:arrives}.",
+    "zh": "請待在家，{1:直到}送貨員{2:到}。"
+   },
+   {
+    "en": "The spider {3:didn't} appear {1:until} the lights {2:went} off.",
+    "zh": "{1:直到}燈{2:關}了，那隻蜘蛛{3:才}出現。"
+   },
+   {
+    "en": "Many students {3:don't} understand this idiom {1:until} the teacher {2:explains} it.",
+    "zh": "很多學生{1:要等到}老師{2:解釋}{3:才}懂這個成語。"
+   }
+  ],
+  "news": [
+   {
+    "en": "I do think that it captures this idea of these slow changes that, you know, we {3:don't} recognize {1:until} it{2:'s} too late.",
+    "zh": "我真的認為它抓住了這種緩慢變化的概念——你知道的，我們{1:直到}{2:為時已晚}{3:才}察覺。",
+    "outlet": "CBS News",
+    "title": "A summer of extremes: Weathering a hotter world",
+    "date": "2026-08-16",
+    "url": "https://www.cbsnews.com/news/a-summer-of-extremes-weathering-a-hotter-world/"
+   },
+   {
+    "en": "Pipe the cookies on to lined baking trays, then freeze the trays {1:until} the cookies {2:are} firm.",
+    "zh": "把餅乾麵糊擠到鋪好烘焙紙的烤盤上，再把烤盤冷凍{1:到}餅乾{2:變}硬為止。",
+    "outlet": "The Guardian",
+    "title": "Matcha Christmas tree cookies and vanilla puppy-shaped biscuits – recipes by Michelle Lu",
+    "date": "2026-12-15",
+    "url": "https://www.theguardian.com/food/2026/dec/16/matcha-christmas-tree-cookies-and-vanilla-puppy-shaped-biscuits-recipes-by-michelle-lu"
+   },
+   {
+    "en": "Heads down, they chase the receding surf {1:until} it {2:turns} the tables and {2:attacks} them back.",
+    "zh": "牠們低著頭追逐退去的浪花，{1:直到}浪花{2:反過來}{2:撲}向牠們。",
+    "outlet": "The Guardian",
+    "title": "Country diary: Back and forth go the sanderlings, like the Keystone Cops",
+    "date": "2026-12-17",
+    "url": "https://www.theguardian.com/environment/2026/dec/17/country-diary-back-and-forth-go-the-sanderlings-like-the-keystone-cops"
+   }
+  ]
+ },
+ {
+  "id": "because-so",
+  "name": "because / so 因為／所以",
+  "aliases": [
+   "because",
+   "so",
+   "因為",
+   "所以",
+   "因為所以",
+   "因果",
+   "因果連接詞",
+   "because so",
+   "原因",
+   "結果",
+   "because of"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "because（因為，接原因）"
+   },
+   {
+    "c": 2,
+    "label": "so（所以，接結果）— 英文 because 與 so 不能同時用"
+   }
+  ],
+  "basic": [
+   {
+    "en": "Amy wore a coat {1:because} it was very cold.",
+    "zh": "{1:因為}天氣很冷，Amy 穿了外套。"
+   },
+   {
+    "en": "The store was closed, {2:so} we went home.",
+    "zh": "店關門了，{2:所以}我們就回家了。"
+   },
+   {
+    "en": "{1:Because} the test was hard, many students were worried.",
+    "zh": "{1:因為}考試很難，很多學生都很擔心。"
+   },
+   {
+    "en": "My little brother was hungry, {2:so} he ate two bowls of noodles.",
+    "zh": "我弟弟肚子餓，{2:所以}吃了兩碗麵。"
+   },
+   {
+    "en": "I was late for school {1:because} I missed the bus.",
+    "zh": "我上學遲到了，{1:因為}我沒趕上公車。"
+   },
+   {
+    "en": "She loves animals, {2:so} she wants to be an animal doctor.",
+    "zh": "她很愛動物，{2:所以}她想當獸醫。"
+   },
+   {
+    "en": "We can't play outside {1:because} it is raining hard.",
+    "zh": "我們不能在外面玩，{1:因為}雨下得很大。"
+   },
+   {
+    "en": "The music was too loud, {2:so} I couldn't hear you.",
+    "zh": "音樂太大聲了，{2:所以}我聽不到你說話。"
+   },
+   {
+    "en": "Is Lucy happy {1:because} she won the game?",
+    "zh": "Lucy 是{1:因為}贏了比賽才這麼開心嗎？"
+   },
+   {
+    "en": "Why do you like summer? {1:Because} I can swim every day.",
+    "zh": "你為什麼喜歡夏天？{1:因為}我每天都可以游泳。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "I was very tired, {2:so} I lay down on the couch.",
+    "zh": "我很累，{2:所以}就躺在沙發上。"
+   },
+   {
+    "en": "He failed the math test {1:because} he didn't study at all.",
+    "zh": "他數學考試不及格，{1:因為}他完全沒念書。"
+   },
+   {
+    "en": "The shoes had a big discount, {2:so} my mom bought two pairs.",
+    "zh": "這雙鞋打很大的折扣，{2:所以}我媽媽買了兩雙。"
+   },
+   {
+    "en": "The kids were excited {1:because} Christmas Eve was coming.",
+    "zh": "孩子們很興奮，{1:因為}平安夜快到了。"
+   },
+   {
+    "en": "The engineer was very helpful, {2:so} we finished the job early.",
+    "zh": "那位工程師幫了很大的忙，{2:所以}我們提早完成工作。"
+   },
+   {
+    "en": "{1:Because} she is honest, everyone in the club likes her.",
+    "zh": "{1:因為}她很誠實，社團裡每個人都喜歡她。"
+   }
+  ],
+  "news": [
+   {
+    "en": "The tiny packets of energy are sometimes called \"ghost particles\" {1:because} they're so difficult to spot and study.",
+    "zh": "這些微小的能量包有時被稱為「幽靈粒子」，{1:因為}它們非常難以發現和研究。",
+    "outlet": "NPR",
+    "title": "Scientists install sensors in Lake Superior to spot and study 'ghost particles'",
+    "date": "2026-12-08",
+    "url": "https://www.npr.org/2026/12/08/nx-s1-6052466/scientists-install-sensors-in-lake-superior-to-spot-and-study-ghost-particles"
+   },
+   {
+    "en": "Scientists cannot see dark matter directly {1:because} it does not give off or reflect light.",
+    "zh": "科學家無法直接看到暗物質，{1:因為}它不會發光也不會反射光。",
+    "outlet": "BBC News",
+    "title": "First photos of space from Nasa's Nancy Grace Roman telescope",
+    "date": "2026-12-07",
+    "url": "https://www.bbc.co.uk/news/articles/cq782zn2p104o"
+   },
+   {
+    "en": "And the economics looked great {1:because} an ostrich can lay 40 eggs per year.",
+    "zh": "而且經濟效益看起來很好，{1:因為}一隻鴕鳥一年可以下 40 顆蛋。",
+    "outlet": "NPR",
+    "title": "Some American farmers are betting big on ostrich meat",
+    "date": "2026-11-27",
+    "url": "https://www.npr.org/2026/11/27/nx-s1-6054177/some-american-farmers-are-betting-big-on-ostrich-meat"
+   },
+   {
+    "en": "But it turns incredibly slowly on its own axis, {2:so} a single day there lasts 59 Earth days.",
+    "zh": "但它自轉得非常慢，{2:所以}那裡的一天相當於地球的 59 天。",
+    "outlet": "BBC News",
+    "title": "BepiColombo spacecraft arrives at Mercury after eight years",
+    "date": "2026-11-20",
+    "url": "https://www.bbc.co.uk/news/articles/c39w9l4v1p9ro"
+   },
+   {
+    "en": "Additionally, the Joro spider looks like some native spiders, {2:so} it's easy to mix them up, she said.",
+    "zh": "她說，此外，絡新婦蛛（Joro spider）長得像一些本土蜘蛛，{2:所以}很容易搞混。",
+    "outlet": "CBS News",
+    "title": "Huge, invasive Joro spiders are spreading in several states again. Here's what to do if you spot one.",
+    "date": "2026-08-20",
+    "url": "https://www.cbsnews.com/news/joro-spiders-spreading-invasive-species-what-to-do/"
+   },
+   {
+    "en": "We usually do it inside a big fridge, {2:so} the butter stays solid.",
+    "zh": "我們通常在大冰箱裡做這件事，{2:所以}奶油能保持固體狀態。",
+    "outlet": "The Guardian",
+    "title": "My adventures in fat-washed booze: ‘It’s the best martini I’ve had – and I don’t like martinis’",
+    "date": "2026-12-12",
+    "url": "https://www.theguardian.com/food/2026/dec/12/my-adventures-in-fat-washed-booze-its-the-best-martini-ive-had-and-i-dont-like-martinis"
+   }
+  ]
+ },
+ {
+  "id": "although",
+  "name": "although / though 雖然…",
+  "aliases": [
+   "although",
+   "though",
+   "雖然",
+   "雖然但是",
+   "儘管",
+   "雖然…但是",
+   "讓步",
+   "讓步子句",
+   "although but",
+   "even though"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "although / though（雖然；不與 but 連用）"
+   },
+   {
+    "c": 2,
+    "label": "雖然子句的動詞"
+   },
+   {
+    "c": 3,
+    "label": "主要子句（相反結果）的動詞"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:Although} Mia {2:was} tired, she {3:finished} her homework.",
+    "zh": "{1:雖然} Mia 很累，她還是{3:寫完}了功課。"
+   },
+   {
+    "en": "{1:Although} the soup {2:looked} strange, it {3:tasted} good.",
+    "zh": "{1:雖然}這湯{2:看起來}怪怪的，{3:喝起來}卻很好喝。"
+   },
+   {
+    "en": "I {3:went} to school {1:though} I {2:had} a bad cold.",
+    "zh": "{1:雖然}我重感冒，我還是{3:去}上學了。"
+   },
+   {
+    "en": "{1:Though} my grandpa {2:is} eighty, he still {3:rides} a bike every day.",
+    "zh": "{1:雖然}我爺爺八十歲了，他還是每天{3:騎}腳踏車。"
+   },
+   {
+    "en": "We {3:lost} the game {1:although} we {2:played} very well.",
+    "zh": "{1:雖然}我們{2:打}得很好，還是{3:輸}了比賽。"
+   },
+   {
+    "en": "{1:Although} it {2:was} sunny, the wind {3:was} very cold.",
+    "zh": "{1:雖然}出太陽，風還是很冷。"
+   },
+   {
+    "en": "{1:Although} Sam {2:is} short, he {3:plays} basketball very well.",
+    "zh": "{1:雖然} Sam 個子矮，他籃球{3:打}得很好。"
+   },
+   {
+    "en": "{1:Though} the book {2:is} long, many kids {3:love} it.",
+    "zh": "{1:雖然}這本書很長，很多小孩都{3:很愛}它。"
+   },
+   {
+    "en": "Did you go out {1:although} it {2:was} raining?",
+    "zh": "{1:雖然}在{2:下雨}，你還是出門了嗎？"
+   }
+  ],
+  "b5": [
+   {
+    "en": "{1:Although} he {2:failed} many times, he finally {3:found} success.",
+    "zh": "{1:雖然}他{2:失敗}了很多次，最後還是{3:成功}了。"
+   },
+   {
+    "en": "{1:Although} the dictionary {2:is} thick, it {3:is} very useful.",
+    "zh": "{1:雖然}這本字典很厚，它非常有用。"
+   },
+   {
+    "en": "{1:Though} the class {2:was} boring, Ben {3:stayed} until the end.",
+    "zh": "{1:雖然}這堂課很無聊，Ben 還是{3:待}到最後。"
+   },
+   {
+    "en": "{1:Although} she {2:is} a lawyer, she {3:paints} beautiful pictures in her free time.",
+    "zh": "{1:雖然}她是律師，她空閒時會{3:畫}很美的畫。"
+   },
+   {
+    "en": "{1:Although} I {2:was} very surprised, I {3:said} nothing.",
+    "zh": "{1:雖然}我非常驚訝，我什麼都沒{3:說}。"
+   },
+   {
+    "en": "{1:Though} my uncle {2:lives} in a foreign country, he {3:calls} us every week.",
+    "zh": "{1:雖然}我叔叔{2:住}在國外，他每週都{3:打電話}給我們。"
+   }
+  ],
+  "news": [
+   {
+    "en": "{1:Although} there {2:is} no cure for lupus, Beth's symptoms {3:have been} in remission for 12 months.",
+    "zh": "{1:雖然}紅斑性狼瘡無法根治，Beth 的症狀已經緩解了 12 個月。",
+    "outlet": "BBC News",
+    "title": "I was in excruciating pain for years but doctors asked if it was all in my head",
+    "date": "2026-12-11",
+    "url": "https://www.bbc.co.uk/news/articles/cm3egn09pjgxo"
+   },
+   {
+    "en": "The flu season {3:started} around three weeks earlier than usual this year, {1:although} scientists {2:say} they are not yet sure why.",
+    "zh": "今年流感季比往常早了大約三週{3:開始}，{1:雖然}科學家{2:表示}他們還不確定原因。",
+    "outlet": "BBC News",
+    "title": "Flu warning ahead of Christmas parties",
+    "date": "2026-12-17",
+    "url": "https://www.bbc.co.uk/news/articles/cjn500kqv4l5o"
+   },
+   {
+    "en": "The topography of the Alps {3:produces} this huge wilderness area, {1:although} it {2:can be} easily reached by car or on public transport.",
+    "zh": "阿爾卑斯山的地形{3:造就}了這片廣大的荒野，{1:雖然}開車或搭大眾運輸都能輕鬆到達。",
+    "outlet": "The Guardian",
+    "title": "‘Take any path and it’s beautiful’: readers’ favourite national and regional parks in Europe",
+    "date": "2026-11-27",
+    "url": "https://www.theguardian.com/travel/2026/nov/27/readers-favourite-national-parks-europe"
+   },
+   {
+    "en": "And {1:though} working together {2:required} more childcare at home, it {3:came} with the benefit of bringing ready-made chemistry to set.",
+    "zh": "而且{1:雖然}一起工作{2:需要}在家多安排照顧孩子，但它{3:帶來}的好處是能把現成的默契帶到片場。",
+    "outlet": "NPR",
+    "title": "Carrie Coon: Acting is a 'great escape from my apocalypse rumination'",
+    "date": "2026-12-17",
+    "url": "https://www.npr.org/2026/12/17/nx-s1-6078299/carrie-coon-the-liberation-gilded-age"
+   }
+  ]
+ },
+ {
+  "id": "when-while",
+  "name": "when / while 當…的時候",
+  "aliases": [
+   "when",
+   "while",
+   "當",
+   "當…的時候",
+   "當時",
+   "的時候",
+   "時間子句",
+   "時間副詞子句",
+   "when while",
+   "過去進行式 while"
+  ],
+  "legend": [
+   {
+    "c": 1,
+    "label": "when / while（當…的時候）"
+   },
+   {
+    "c": 2,
+    "label": "子句的動詞（while 常配進行式 was / were + V-ing）"
+   }
+  ],
+  "basic": [
+   {
+    "en": "{1:When} I {2:was} a child, I lived in Tainan.",
+    "zh": "{1:當}我還是小孩{1:的時候}，我住在台南。"
+   },
+   {
+    "en": "My cat runs away {1:when} someone {2:rings} the bell.",
+    "zh": "{1:每當}有人{2:按}門鈴，我的貓就會跑走。"
+   },
+   {
+    "en": "{1:While} Mom {2:was cooking}, I set the table.",
+    "zh": "媽媽{1:在}{2:煮飯}{1:的時候}，我把餐桌擺好。"
+   },
+   {
+    "en": "My friend called me {1:while} I {2:was taking} a shower.",
+    "zh": "我{1:正在}{2:洗澡}{1:的時候}，朋友打電話給我。"
+   },
+   {
+    "en": "What do you do {1:when} you {2:feel} sad?",
+    "zh": "{1:當}你{2:覺得}難過{1:的時候}，你會做什麼？"
+   },
+   {
+    "en": "{1:While} we {2:were watching} TV, the lights went out.",
+    "zh": "我們{1:正在}{2:看}電視{1:的時候}，燈突然熄了。"
+   },
+   {
+    "en": "Call me {1:when} you {2:get} to the station.",
+    "zh": "你{2:到}車站{1:的時候}打電話給我。"
+   },
+   {
+    "en": "Kevin hurt his foot {1:while} he {2:was running} in the park.",
+    "zh": "Kevin {1:在}公園{2:跑步}{1:的時候}弄傷了腳。"
+   },
+   {
+    "en": "{1:When} it {2:snows}, we stay home and drink hot milk.",
+    "zh": "{1:當}{2:下雪}{1:的時候}，我們會待在家喝熱牛奶。"
+   }
+  ],
+  "b5": [
+   {
+    "en": "My grandma always smiles {1:when} she {2:talks} about her childhood.",
+    "zh": "我奶奶{1:每次}{2:談起}她的童年{1:時}總是面帶微笑。"
+   },
+   {
+    "en": "{1:While} I {2:was waiting} for the dentist, I read a comic book.",
+    "zh": "我{1:在}{2:等}牙醫{1:的時候}，看了一本漫畫。"
+   },
+   {
+    "en": "A big spider appeared {1:while} we {2:were eating} popcorn.",
+    "zh": "我們{1:正在}{2:吃}爆米花{1:的時候}，出現了一隻大蜘蛛。"
+   },
+   {
+    "en": "{1:When} the store {2:has} a discount, my mom buys many snacks.",
+    "zh": "{1:當}那家店{2:有}折扣{1:的時候}，我媽媽會買很多零食。"
+   },
+   {
+    "en": "{1:While} Dad {2:was frying} eggs, someone knocked on the door.",
+    "zh": "爸爸{1:正在}{2:煎}蛋{1:的時候}，有人敲門。"
+   },
+   {
+    "en": "We always celebrate {1:when} our team {2:wins} a big game.",
+    "zh": "{1:每當}我們的隊伍{2:贏}得重要比賽，我們都會慶祝。"
+   }
+  ],
+  "news": [
+   {
+    "en": "It was about -4C {1:while} Tim {2:was walking} the Cape Wrath trail.",
+    "zh": "Tim {1:在}{2:走}憤怒角步道{1:的時候}，氣溫大約是攝氏零下 4 度。",
+    "outlet": "The Guardian",
+    "title": "‘I found the best mountain view in Europe’: readers’ favourite wild escapes in Scotland",
+    "date": "2026-11-13",
+    "url": "https://www.theguardian.com/travel/2026/nov/13/readers-favourite-wild-escapes-scotland-skye-cairngorms"
+   },
+   {
+    "en": "{1:While} we {2:chatted}, Allio was finishing a bowl of bean chili with elk meat.",
+    "zh": "我們{1:在}{2:聊天}{1:的時候}，Allio 正在吃完一碗加了麋鹿肉的豆子辣肉醬。",
+    "outlet": "NPR",
+    "title": "At Albuquerque's Indian Pueblo Kitchen, Native American dishes are the main course",
+    "date": "2026-11-26",
+    "url": "https://www.npr.org/2026/11/26/nx-s1-5983712/indian-pueblo-kitchen-native-american-food-albuquerque"
+   },
+   {
+    "en": "{1:When} El Niño {2:subsides}, global temperatures are expected to fall back.",
+    "zh": "{1:當}聖嬰現象{2:減弱}{1:時}，全球氣溫預計會回落。",
+    "outlet": "BBC News",
+    "title": "Why Met office scientists 'truly shocked' by record 2027 heat forecast",
+    "date": "2026-12-10",
+    "url": "https://www.bbc.co.uk/news/articles/cmp3v6yr055no"
+   },
+   {
+    "en": "{1:When} we {2:pasteurise} milk, we heat it to around 70C (158F) for 15 seconds, then cool it down.",
+    "zh": "{1:當}我們{2:替}牛奶{2:做巴氏殺菌}{1:時}，會把它加熱到約攝氏 70 度 15 秒，然後再冷卻。",
+    "outlet": "The Guardian",
+    "title": "Raw milk myths busted: why unpasteurised milk won’t boost your immunity",
+    "date": "2026-12-08",
+    "url": "https://www.theguardian.com/commentisfree/2026/dec/09/raw-milk-myths-busted-why-unpasteurised-milk-wont-boost-immunity"
+   },
+   {
+    "en": "{1:When} the glaciers in the Himalayas {2:melt}, the ice sheets in Greenland, Arctic and Antarctic are also melting.",
+    "zh": "{1:當}喜馬拉雅山的冰川{2:融化}{1:時}，格陵蘭、北極和南極的冰層也正在融化。",
+    "outlet": "CBS News",
+    "title": "Himalayan glaciers are melting faster than ever, and scientists say it's \"going to affect us\" all",
+    "date": "2023-06-22",
+    "url": "https://www.cbsnews.com/news/himalaya-glaciers-melting-faster-study-warns-will-affect-us-all/"
+   }
+  ]
+ }
+]

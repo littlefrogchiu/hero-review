@@ -7,6 +7,12 @@ for f in files:
         keep = {k: t[k] for k in ('id', 'name', 'aliases', 'legend', 'basic', 'b5', 'news') if k in t}
         keep['news'] = [{k: x[k] for k in ('en', 'zh', 'outlet', 'title', 'date', 'url') if k in x} for x in keep.get('news', [])]
         topics.append(keep)
+# 有專屬連接詞主題時，從總覽主題拿掉那些單字別名，讓輸入 until 直接找到 until 主題
+SPECIFIC = {'until', 'because', 'so', 'although', 'though', 'when', 'while', 'before', 'after', 'as soon as', 'if', 'both', 'either', 'neither', 'not only'}
+if any(t['id'] == 'until' for t in topics):
+    for t in topics:
+        if t['id'] not in ('until', 'because-so', 'although', 'when-while', 'before-after', 'as-soon-as', 'if-cond', 'paired', 'whether-if'):
+            t['aliases'] = [a for a in t['aliases'] if a.lower().strip() not in SPECIFIC]
 ids = [t['id'] for t in topics]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 io.open('C:/MyProjects/hero-review/docs/sentences.js', 'w', encoding='utf-8').write(

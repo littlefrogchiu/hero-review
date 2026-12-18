@@ -77,7 +77,7 @@ export default {
 };
 
 const DASH_HTML = `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>305 使用統計</title>
+<meta name="robots" content="noindex"><title>305 英語複習・使用統計</title>
 <style>
 :root{--bg:#17191E;--card:#1F2228;--bg2:#1C1F25;--ink:#ECEDEE;--muted:#9097A1;--line:#2F333B;--acc:#5DCAA5;--accd:#1E3A33;--blue:#7FA6FF;--red:#F0848C}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
@@ -93,7 +93,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}.bar{height:8px;border
 input,select,button{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}button{cursor:pointer;background:var(--acc);color:#04342C;border:none;font-weight:700}
 .scroll{overflow-x:auto}.acc{color:var(--acc)}.bad{color:var(--red)}
 </style></head><body><div class="wrap">
-<h1>305 英語段考複習・使用統計</h1><div class="muted">匿名統計：不含姓名與 IP。「裝置」以瀏覽器為單位（一台平板＝一個裝置）。時間為台灣時間。</div>
+<h1>305 英語段考 / 會考複習・使用統計</h1><div class="muted">匿名統計：不含姓名與 IP。「裝置」以瀏覽器為單位（一台平板＝一個裝置）。時間為台灣時間。</div>
 <div id="login" class="card" style="display:none"><p>請輸入儀表板密碼</p><input id="key" type="password" style="width:260px"> <button id="go">查看</button> <span id="err" class="bad"></span></div>
 <div id="main" style="display:none">
  <div style="margin:12px 0">期間 <select id="days"><option value="7">最近 7 天</option><option value="30" selected>最近 30 天</option><option value="90">最近 90 天</option><option value="365">最近一年</option></select>
@@ -128,7 +128,7 @@ async function load(){
   $('#axis').innerHTML='<span>'+days[0].slice(5)+'</span><span>'+days[days.length-1].slice(5)+'</span>';
   const rows=(d.byGame||[]).sort((a,b)=>UO.indexOf(a.u)-UO.indexOf(b.u)||GO.indexOf(a.g)-GO.indexOf(b.g)); const mp=Math.max(1,...rows.map(x=>x.plays));
   $('#games').innerHTML='<tr><th>單元</th><th>遊戲</th><th>場次</th><th></th><th>裝置數</th><th>作答題數</th><th>正確率</th></tr>'+(rows.length?rows.map(x=>'<tr><td>'+(UN[x.u]||x.u||'—')+'</td><td>'+(GN[x.g]||x.g||'—')+'</td><td class="num">'+x.plays+'</td><td style="width:30%"><div class="bar" style="width:'+(x.plays/mp*100)+'%"></div></td><td class="num">'+x.devices+'</td><td class="num">'+fmt(x.answered)+'</td><td class="num">'+pct(x.correct,x.answered)+'</td></tr>').join(''):'<tr><td colspan="7" class="muted">這段期間還沒有資料</td></tr>');
-  const KN={'simple-present':'現在簡單式','present-cont':'現在進行式','simple-past':'過去簡單式','past-cont':'過去進行式',future:'未來式',pp:'現在完成式','used-to':'used to',modal:'助動詞',imperative:'祈使句','there-be':'There is / are',freq:'頻率副詞',exclaim:'感嘆句',tag:'附加問句',comparative:'比較級',superlative:'最高級','as-as':'as … as','too-enough-so':'too / enough / so…that','to-v':'不定詞 to V',gerund:'動名詞',linking:'連綴動詞','perception-causative':'感官與使役動詞',ditransitive:'授與動詞','spend-take-cost':'spend / take / cost',passive:'被動語態','participle-adj':'分詞形容詞',coord:'對等連接詞',subord:'從屬連接詞','if-time':'條件與時間子句','that-clause':'that 名詞子句','indirect-q':'間接問句','whether-if':'whether / if','wh-to-v':'wh- + to V','rel-subj':'關代主格','rel-obj':'關代受格',whose:'whose','pp-modifier':'介片後位修飾'};
+  const KN={'simple-present':'現在簡單式','present-cont':'現在進行式','simple-past':'過去簡單式','past-cont':'過去進行式',future:'未來式',pp:'現在完成式','used-to':'used to',modal:'助動詞',imperative:'祈使句','there-be':'There is / are',freq:'頻率副詞',exclaim:'感嘆句',tag:'附加問句',comparative:'比較級',superlative:'最高級','as-as':'as … as','too-enough-so':'too / enough / so…that','to-v':'不定詞 to V',gerund:'動名詞',linking:'連綴動詞','perception-causative':'感官與使役動詞',ditransitive:'授與動詞','spend-take-cost':'spend / take / cost',passive:'被動語態','participle-adj':'分詞形容詞',coord:'對等連接詞',subord:'從屬連接詞','if-time':'條件與時間子句','that-clause':'that 名詞子句','indirect-q':'間接問句','whether-if':'whether / if','wh-to-v':'wh- + to V','rel-subj':'關代主格','rel-obj':'關代受格',whose:'whose','pp-modifier':'介片後位修飾',until:'until','because-so':'because / so',although:'although / though','when-while':'when / while','before-after':'before / after','as-soon-as':'as soon as','if-cond':'if 條件句',paired:'成對連接詞'};
   const gn=d.gen||[]; $('#gen').innerHTML='<tr><th>文法主題</th><th>查詢次數</th><th>裝置數</th></tr>'+(gn.length?gn.map(x=>'<tr><td>'+(KN[x.k]||x.k||'—')+'</td><td class="num">'+x.c+'</td><td class="num">'+x.devices+'</td></tr>').join(''):'<tr><td colspan="3" class="muted">還沒有資料</td></tr>');
   const ms=d.byMode||[]; $('#modes').innerHTML='<tr><th>玩法</th><th>場次</th></tr>'+(ms.length?ms.sort((a,b)=>b.plays-a.plays).map(x=>'<tr><td>'+(MN[x.m]||x.m||'—')+'</td><td class="num">'+x.plays+'</td></tr>').join(''):'<tr><td colspan="2" class="muted">還沒有資料</td></tr>');
   $('#devs').innerHTML='<tr><th>裝置類型</th><th>裝置數</th></tr>'+(d.byDev||[]).map(x=>'<tr><td>'+(DN[x.dev]||x.dev)+'</td><td class="num">'+x.devices+'</td></tr>').join('');

@@ -161,7 +161,7 @@ function home() {
       <div class="no">${u.rv ? 'Review ' + u.no.slice(1) : 'Lesson ' + u.no.slice(1)}</div>
       <h3>${esc(u.rv ? u.zh : u.title)}</h3><p>${u.rv ? '' : esc(u.zh) + '｜'}${esc(u.gram)}</p></a>`;
   }).join('')}
-    <a class="unit final" href="#/exam/final"><div class="no">總複習</div><h3>段考總複習</h3><p>課次段考卷 18 回，共 644 題｜Lesson 1–6 每課兩回，每兩課再加兩回 Review</p></a></div>
+    <a class="unit final" href="#/exam/final"><div class="no">總複習</div><h3>段考總複習</h3><p>Lesson 1–6 選擇題共 525 題｜單字、文法、克漏字、閱讀測驗</p></a></div>
   <div class="sec big"><h2>會考複習</h2><small>單字、文法、閱讀、聽力</small></div>
   ${exHomeSection()}
   ${crossSection()}`;

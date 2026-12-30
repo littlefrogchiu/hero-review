@@ -45,7 +45,6 @@ function fixParts(t) {
 const fixX = q => q.x ? `<div class="exx"><b class="xl">詳解</b>${esc(q.x)}${q.xz ? `<br><b class="xl">中譯</b>${esc(q.xz)}` : ''}</div>` : '';
 function summary(q) {
   if (q.kind === 'mcq') return exSummary(q);
-  if (isTyped(q)) return pfSummary(q);
   if (q.kind === 'vocab') return `<b>${esc(q.w.en)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)} <button class="say" data-say="${esc(q.w.en)}">🔊</button>${q.w.ex ? `<div class="zz">${esc(q.w.ex)}</div>` : ''}`;
   if (q.kind === 'grammar') return `${esc(q.q).replace(/_{3,}/g, `<b class="ok">${esc(q.o[q.a])}</b>`).replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}</div>`;
   if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="ok">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}${fixX(q)}</div>`;
@@ -63,7 +62,7 @@ function scoreOf(q, res, frac) {
 
 /* ---------- 錯題本 ---------- */
 const Book = {
-  all() { const b = store.get('book', {}); Object.values(b).forEach(e => { if (e.q && /^[A-D]\s+2\. ?[A-D]/.test(e.q.x || '')) delete e.q.x; }); return b; },   // 舊版第 1 題的詳解誤存成答案表
+  all() { const b = store.get('book', {}); Object.keys(b).forEach(k => { if (/^xz_\d/.test(b[k].q && b[k].q.id || k)) delete b[k]; }); Object.values(b).forEach(e => { if (e.q && /^[A-D]\s+2\. ?[A-D]/.test(e.q.x || '')) delete e.q.x; }); return b; },   // 清掉舊版總複習（含打字題）的紀錄；舊版第 1 題的詳解誤存成答案表
   save(b) { store.set('book', b); updateBookBadge(); },
   add(q, uid) {
     if (!q || q.kind === 'passage') return;
@@ -89,8 +88,6 @@ function panel(el, q, opt) {
         ${q.p && !opt.compact ? `<span class="chip red" style="margin-left:auto">會考答對率 ${Math.round(q.p * 100)}%</span>` : ''}</div>
       <p class="muted ins" style="margin:8px 0 0">三個畫線處有一處錯誤，點出錯的地方。</p>
       <div class="fixs">${fixSentence(q)}</div><div class="s2"></div>`;
-  } else if (isTyped(q)) {
-    body = `${pfBody(q)}<div class="nextrow"><button class="btn gold" id="pfgo">對答案</button></div>`;
   } else if (q.kind === 'order') {
     body = `<div class="zh">🀄 ${esc(q.zh)}</div>
       <p class="muted" style="margin:6px 0 0;font-size:13px">依序點字卡排成句子；點上方的字卡可退回。</p>
@@ -141,10 +138,6 @@ function panel(el, q, opt) {
         finish({ s1: ctl.s1, k, ok: ctl.s1 && k === q.a, half: !ctl.s1 && k === q.a });
       });
     });
-  } else if (isTyped(q)) {
-    const go = el.querySelector('#pfgo');
-    pfBind(el, () => go.click());
-    go.onclick = () => { if (ctl.done) return; go.parentNode.remove(); const r = pfGrade(q, pfVals(el)); finish({ ok: r.ok, r }); };
   } else if (q.kind === 'order') {
     const C = chipsOf(q);
     let tiles = shuffle(C.chips.map((t, i) => ({ t, i })));
@@ -186,8 +179,6 @@ function panel(el, q, opt) {
       const fixed = fixParts(q.t).map(p => p.seg == null ? esc(p.t).replace(/\n/g, '<br>') : p.seg === q.e ? `<span class="seg fixd">${esc(q.o[q.a])}</span>` : `<span>${esc(p.t)}</span>`).join('');
       const src = q.p ? `${esc(q.src)}・全國答對率 <b>${Math.round(q.p * 100)}%</b>${q.trap ? `・當年 <b>${q.trap}%</b> 考生誤選本句錯誤選項` : ''}` : esc(q.src);
       info = `<div class="fixs" style="font-size:17px;margin:6px 0 2px">✅ ${fixed}</div>${esc(q.tip || '')}${fixX(q)}<span class="src">${src}</span>`;
-    } else if (isTyped(q)) {
-      pfMark(el, q, res.r || pfGrade(q, pfVals(el))); info = pfAnswer(q);
     } else if (q.kind === 'order') {
       slotMark(el, res.ok);
       info = `<div class="answer">${esc(q.en)} <button class="say" data-say="${esc(q.en)}">🔊</button></div>`;

@@ -12,7 +12,7 @@ const EX_GAMES = {
   xtheme:  { lv: 'l1', lvT: '會考單字', ic: '🗂️', name: '主題式單字', en: 'Words by topic', time: 25, desc: '依主題分類的單字選擇題，選出最適合句意的字。' },
   xpoly:   { lv: 'l1', lvT: '會考單字', ic: '🔀', name: '一字多義', en: 'Multiple meanings', time: 25, desc: '同一個字有不同意思，看句子選出正確的用法。' },
   xphrase: { lv: 'l1', lvT: '會考單字', ic: '🔗', name: '片語', en: 'Phrases', time: 25, desc: '常見片語與片語動詞。' },
-  xgram:   { lv: 'l2', lvT: '會考文法', ic: '✏️', name: '會考文法', en: 'Grammar', time: 30, desc: '文法選擇題，每題 30 秒。' },
+  xgram:   { lv: 'l2', lvT: '會考文法', ic: '✏️', name: '會考文法', en: 'Grammar', time: 30, desc: '每次隨機 20 題，每題 30 秒，會先出你還沒練過的題目。' },
   xread:   { lv: 'l3', lvT: '會考閱讀', ic: '📖', name: '會考閱讀', en: 'Reading', time: 0, desc: '不限時，答完可看詳解與中文翻譯。' },
   xlisten: { lv: 'l4', lvT: '會考聽力', ic: '🎧', name: '會考聽力', en: 'Listening', time: 0, desc: '一個大題一個音檔，整個大題作答完再對答案。' }
 };
@@ -38,7 +38,18 @@ function exLoad(uid, then) {
 const EX_PRE = { xv: 'xvoc', xt: 'xtheme', xp: 'xpoly', xf: 'xphrase', xg: 'xgram', xr: 'xread', xl: 'xlisten', xz: 'xfinal' };
 const exGameOf = uid => uid ? EX_PRE[String(uid).split('_')[0]] : null;
 const exVocN = lv => { const c = EX.idx.voc, sum = k => Object.values(c[k]).reduce((a, b) => a + b, 0); return lv === 'ab' ? sum('b') + sum('a') : sum(lv); };
-function exGramSet(id) { for (const c of EX.idx.gram) { const s = c.sets.find(x => x.id === id); if (s) return { c, s }; } return null; }
+/* 文法：每個主題一項，題目合在一起；id 也接受舊的分卷編號（錯題本用） */
+const exGramCats = src => src.flatMap(c => c.t === '其他文法' ? c.sets.map(x => ({ id: x.id, t: x.t, sets: [x] })) : [c]);
+const exGramCat = (src, id) => exGramCats(src).find(c => c.id === id || c.sets.some(x => x.id === id));
+/* 隨機抽 n 題，先出還沒練過的 */
+function exDraw(uid, list, key, n) {
+  let seen = store.get('seen_' + uid, []), fresh = list.filter(x => !seen.includes(key(x)));
+  if (!fresh.length) { store.set('seen_' + uid, []); fresh = list; }
+  const out = shuffle(fresh).slice(0, n);
+  return out.length < n ? out.concat(shuffle(list.filter(x => !out.includes(x))).slice(0, n - out.length)) : out;
+}
+const exSeenN = uid => store.get('seen_' + uid, []).length;
+const exListenNo = id => (id[0] === 'k' ? 0 : 8) + +id.slice(1);
 function exUnit(uid) {
   const g = exGameOf(uid); if (!g || !EX.idx) return null;
   const p = uid.split('_'), u = { id: uid, ex: g, ls: [] };
@@ -46,10 +57,10 @@ function exUnit(uid) {
   if (g === 'xtheme') { u.back = '#/exam/voc/theme'; const s = EX.idx.theme.find(x => x.id === p[1]); if (!s) return null; u.title = s.t; u.sub = '主題式單字・第 ' + p[1].slice(1) + ' 回'; }
   if (g === 'xpoly') { u.back = '#/exam/voc/poly'; u.title = '一字多義・第 ' + p[1].slice(1) + ' 回'; u.sub = '會考單字'; }
   if (g === 'xphrase') { u.back = '#/exam/voc/phrase'; u.title = '片語・第 ' + p[1].slice(1) + ' 回'; u.sub = '會考單字'; }
-  if (g === 'xgram') { const r = exGramSet(p[1]); if (!r) return null; u.back = '#/exam/gram/' + r.c.id; u.title = r.s.t === '會考實戰卷' ? r.c.t : r.s.t; u.sub = r.s.src; }
+  if (g === 'xgram') { const c = exGramCat(EX.idx.gram, p[1]); if (!c) return null; u.back = '#/exam/gram'; u.title = c.t; u.sub = '會考文法'; }
   if (g === 'xfinal') { const r = EX.idx.final.find(x => x.id === +p[1]); if (!r) return null; u.back = '#/exam/final'; u.title = `第 ${r.id} 回・${r.t}`; u.sub = '段考總複習'; }
   if (g === 'xread') { const r = EX.idx.read.find(x => x.id === +p[1]); if (!r) return null; u.back = '#/exam/read'; u.title = `第 ${r.id} 回・${p[2] === 's' ? '單題' : '題組'}`; u.sub = '會考閱讀 ' + r.lv; }
-  if (g === 'xlisten') { u.back = '#/exam/listen'; u.title = (p[1][0] === 'k' ? '會考實戰卷・第 ' : '仿會考試卷・第 ') + p[1].slice(1) + ' 回'; u.sub = '會考聽力'; }
+  if (g === 'xlisten') { u.back = '#/exam/listen'; u.title = '聽力・第 ' + exListenNo(p[1]) + ' 回'; u.sub = '會考聽力'; }
   return u;
 }
 
@@ -68,11 +79,7 @@ function exBuild(u) {
   const g = u.ex, p = u.id.split('_'), D = EX.data;
   if (g === 'xvoc') {
     const all = p[1] === 'ab' ? D.voc.b.concat(D.voc.a) : D.voc[p[1]], list = all;
-    let seen = store.get('seen_' + u.id, []); let fresh = list.filter(x => !seen.includes(x[0]));
-    if (!fresh.length) { store.set('seen_' + u.id, []); seen = []; fresh = list; }
-    let pick20 = shuffle(fresh).slice(0, 20);
-    if (pick20.length < 20) pick20 = pick20.concat(shuffle(list.filter(x => !pick20.includes(x))).slice(0, 20 - pick20.length));
-    return pick20.map(x => exVocQ(x, all));
+    return exDraw(u.id, list, x => x[0], 20).map(x => exVocQ(x, all));
   }
   if (g === 'xread') {
     const R = D['read' + p[1]];
@@ -85,10 +92,10 @@ function exBuild(u) {
     return Object.assign(base, { id, sec: si + 1, st: s.t });
   }));
   if (g === 'xlisten') return D.listen.find(s => s.id === p[1]).qs.map(q => exMcq(g, u.id, q, { au: p[1] + '_' + q.sec, sec: q.sec, t: q.t, s: q.s }));
-  if (g === 'xgram') return shuffle(D.gram.flatMap(c => c.sets).find(s => s.id === p[1]).qs.map(q => exMcq(g, u.id, q)));
+  if (g === 'xgram') return exDraw(u.id, exGramCat(D.gram, p[1]).sets.flatMap(x => x.qs.map(q => exMcq(g, 'xg_' + x.id, q))), q => q.id, 20);
   return shuffle(D[EX_FILE[g]].find(s => s.id === p[1]).qs.map(q => exMcq(g, u.id, q)));
 }
-function exMarkSeen(q, uid) { if (q.ex === 'xvoc' && /^xv_/.test(uid)) { const k = 'seen_' + uid, s = store.get(k, []); if (!s.includes(q.w.en)) { s.push(q.w.en); store.set(k, s); } } }
+function exMarkSeen(q, uid) { if (/^x[vg]_/.test(uid)) { const k = 'seen_' + uid, id = q.w ? q.w.en : q.id, s = store.get(k, []); if (!s.includes(id)) { s.push(id); store.set(k, s); } } }
 
 /* ---------- 題目畫面 ---------- */
 const exImg = (name, wh, cls, alt) => `<button class="eximg ${cls || ''}" data-zoom="${EX_BASE}img/${name}.webp" aria-label="放大圖片"><img src="${EX_BASE}img/${name}.webp?v=${EX_V}" width="${wh[0]}" height="${wh[1]}" alt="${alt || '題目圖片'}"></button>`;
@@ -116,7 +123,7 @@ function exInfo(q) {
 function exSummary(q) {
   const ans = q.o[q.a] ? `<b class="ok">${esc(q.o[q.a])}</b>` : `<b class="ok">(${L[q.a]})</b>`;
   const src = exUnit(q.id.split('-')[0] + (q.ex === 'xread' ? (q.p ? '_g' : '_s') : ''));
-  const where = `${GAMES[q.ex].name}${src ? '・' + src.title : ''}・${q.st ? q.st + ' ' : ''}第 ${q.n} 題`;
+  const where = `${GAMES[q.ex].name}${src ? '・' + src.title : ''}${q.ex === 'xgram' ? '' : `・${q.st ? q.st + ' ' : ''}第 ${q.n} 題`}`;
   const part = (q.o[q.a] || '').split(/\s*;\s*/), nb = (q.q.match(/_{3,}/g) || []).length; let bi = 0;
   const body = nb && (part.length === 1 || part.length === nb) && q.o[q.a] ? esc(q.q).replace(/_{3,}/g, () => part.length === 1 ? ans : `<b class="ok">${esc(part[bi++])}</b>`).replace(/\n/g, ' ') : `${q.q ? esc(q.q).replace(/\n/g, ' ') : q.s ? '（聽力）' + esc(q.s.split('\n').pop()) : '（看圖或文章作答）'}　→ ${ans}`;
   return `${exU(body)}<div class="zz">${esc(where)}${q.x ? '<br>' + esc(q.x) : ''}</div>`;
@@ -311,7 +318,7 @@ const exCard = (href, lv, ic, t, en, d, m) => `<a class="mission ${lv}" href="${
 function exHomeSection() {
   return `<div class="missions four">
     ${exCard('#/exam/voc', 'l1', '🔤', '單字', 'Vocabulary', '英翻中、主題式、一字多義、片語', ['2,056 字', '650 題'])}
-    ${exCard('#/exam/gram', 'l2', '✏️', '文法', 'Grammar', '時態、代名詞、關係代名詞等 11 類，附解析', ['1,045 題'])}
+    ${exCard('#/exam/gram', 'l2', '✏️', '文法', 'Grammar', '時態、代名詞、關係代名詞等 15 個主題', ['1,045 題'])}
     ${exCard('#/exam/read', 'l3', '📖', '閱讀', 'Reading', '依冊別 B1–B2 到 B1–B6，附詳解與中文翻譯', ['12 回', '480 題'])}
     ${exCard('#/exam/listen', 'l4', '🎧', '聽力', 'Listening', '一回三個大題，一個大題一個音檔，答完看錄音稿', ['14 回', '286 題'])}</div>`;
 }
@@ -330,18 +337,15 @@ function exView(cat, sub) {
       else if (sub === 'theme') h += exSec('主題式單字', '20 回，每回 25 題', `<div class="extiles wide">${I.theme.map((s, i) => exTile('xt_' + s.id, s.t, '第 ' + (i + 1) + ' 回', '25 題')).join('')}</div>`);
       else if (sub === 'poly') h += exSec('一字多義', '每回 25 題', `<div class="extiles">${[1, 2, 3, 4].map(i => exTile('xp_p' + i, '第 ' + i + ' 回', '', '25 題')).join('')}</div>`);
       else h += exSec('片語', '每回 25 題', `<div class="extiles">${[1, 2].map(i => exTile('xf_f' + i, '第 ' + i + ' 回', '', '25 題')).join('')}</div>`);
-    } else if (cat === 'gram' && !sub) h = exCrumb('#/', '回首頁') + exSec('會考複習・文法', '選一個文法主題', `<div class="extiles wide">${I.gram.map(c => `<a class="extile" href="#/exam/gram/${c.id}"><b>${esc(c.t)}</b><small>${esc(c.sets.map(s => s.t === '會考實戰卷' ? s.t : s.t).join('、'))}</small><span class="exmeta"><span>${c.sets.reduce((a, s) => a + s.n, 0)} 題</span></span></a>`).join('')}</div>`);
-    else if (cat === 'gram') {
-      const c = I.gram.find(x => x.id === sub); if (!c) { location.hash = '#/exam/gram'; return; }
-      h = exCrumb('#/exam/gram', '會考文法') + exSec(c.t, '⏱ 30 秒/題', `<div class="extiles wide">${c.sets.map(s => exTile('xg_' + s.id, s.t, s.t === '會考實戰卷' ? '附解析' : (s.src + (s.sub ? '・' + s.sub : '')), s.n + ' 題')).join('')}</div>`);
+    } else if (cat === 'gram') {
+      h = exCrumb('#/', '回首頁') + exSec('會考複習・文法', '⏱ 30 秒/題　每次隨機 20 題，先出還沒練過的', `<div class="extiles wide">${exGramCats(I.gram).map(c => exTile('xg_' + c.id, c.t, '', `已練 ${exSeenN('xg_' + c.id)} / ${c.sets.reduce((a, x) => a + x.n, 0)} 題`)).join('')}</div>`);
     } else if (cat === 'read') {
       const lvs = [...new Set(I.read.map(r => r.lv))];
-      h = exCrumb('#/', '回首頁') + lvs.map(lv => exSec('閱讀 ' + lv.replace('-', '–'), `第 ${lv[1]} 冊到第 ${lv.slice(-1)} 冊範圍`, `<div class="extiles wide">${I.read.filter(r => r.lv === lv).map(r => exTile(`xr_${r.id}_s`, `第 ${r.id} 回・單題`, '單句與短對話', r.s + ' 題') + exTile(`xr_${r.id}_g`, `第 ${r.id} 回・題組`, r.g + ' 篇文章', r.gq + ' 題')).join('')}</div>`)).join('');
+      h = exCrumb('#/', '回首頁') + lvs.map(lv => exSec('閱讀 ' + lv.replace('-', '–'), `第 ${lv[1]} 冊到第 ${lv.slice(-1)} 冊範圍`, `<div class="extiles four">${I.read.filter(r => r.lv === lv).map(r => exTile(`xr_${r.id}_s`, `第 ${r.id} 回・單題`, '單句與短對話', r.s + ' 題') + exTile(`xr_${r.id}_g`, `第 ${r.id} 回・題組`, r.g + ' 篇文章', r.gq + ' 題')).join('')}</div>`)).join('');
     } else if (cat === 'final') {
       h = exCrumb('#/', '回首頁') + [...new Set(I.final.map(r => r.t))].map(t => { const m = t.match(/^Review (\d)/), rs = I.final.filter(r => r.t === t); return exSec(t, m ? `涵蓋 Lesson ${m[1] * 2 - 1}–${m[1] * 2}` : '', `<div class="extiles two">${rs.map(r => exTile('xz_' + r.id, '第 ' + r.id + ' 回', r.s.join('、'), r.n + ' 題')).join('')}</div>`); }).join('');
     } else if (cat === 'listen') {
-      const f = k => I.listen.filter(s => s.id[0] === k).map(s => exTile('xl_' + s.id, '第 ' + s.id.slice(1) + ' 回', '三個大題', s.n + ' 題')).join('');
-      h = exCrumb('#/', '回首頁') + exSec('會考實戰卷・聽力', '辨識句意、基本問答、言談理解', `<div class="extiles">${f('k')}</div>`) + exSec('仿會考聽力試卷', '附中文解析', `<div class="extiles">${f('h')}</div>`);
+      h = exCrumb('#/', '回首頁') + exSec('會考複習・聽力', '共 14 回，每回三個大題：辨識句意、基本問答、言談理解', `<div class="extiles">${I.listen.slice().sort((a, b) => exListenNo(a.id) - exListenNo(b.id)).map(x => exTile('xl_' + x.id, '第 ' + exListenNo(x.id) + ' 回', '', x.n + ' 題')).join('')}</div>`);
     } else { location.hash = '#/'; return; }
     app.innerHTML = h;
   });

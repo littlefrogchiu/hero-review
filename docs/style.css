@@ -397,3 +397,25 @@ footer{color:var(--faint);font-size:12px;text-align:center;padding:30px 0 40px}
 .lend p{margin:0}
 .lq .eximg.tall{width:min(100%,230px)}
 @media(max-width:560px){.lbar .exau{flex-wrap:wrap}.lbar .aubar{order:5;flex:1 0 100%;margin:4px 0}.lbar .autime{margin-left:auto}}
+
+/* ---- 段考總複習 ---- */
+.unit.final{grid-column:1/-1;border-color:var(--acc-d)}
+.extiles.two{grid-template-columns:1fr}
+@media(min-width:560px){.extiles.two{grid-template-columns:repeat(2,1fr)}}
+.lsteps.scroll{overflow-x:auto}.lsteps.scroll span{white-space:nowrap;min-width:64px}
+.lbar.plain{position:static}
+.pfbank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pfbank .chip{font-family:var(--en);font-size:16px}
+.stem.pf{line-height:2.3}
+.stem u,.review u{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.pfi{width:7.2em;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:none;border-bottom:2px solid var(--acc);border-radius:6px 6px 0 0;padding:4px 8px;margin:0 4px;text-align:center}
+.pfw{white-space:nowrap}.pfw .pfi{width:6em;margin:0 3px}
+.pfs{width:100%;font-family:var(--en);font-size:17px;line-height:1.5;resize:vertical;margin-top:8px}
+.pfi:focus,.pfs:focus{outline:2px solid var(--acc);outline-offset:1px}
+.pfi.right,.pfs.right{color:var(--acc-t);background:var(--acc-d);border-color:var(--acc);opacity:1}
+.pfi.wrong,.pfs.wrong{color:var(--red);background:var(--red-d);border-color:var(--red);opacity:1}
+.pfh{color:var(--acc);font-size:15px;margin-top:4px}
+.pfa{font-family:var(--en);font-size:17px;line-height:1.7}
+.pgrp{display:grid;gap:10px;margin-bottom:18px}
+@media(min-width:900px){.pgrp{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+.lsteps.scroll{scrollbar-width:none}.lsteps.scroll::-webkit-scrollbar{display:none}
+.lsteps.scroll span{flex:1 0 auto;padding:6px 8px}.pfi{line-height:1.4}

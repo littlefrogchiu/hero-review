@@ -148,12 +148,11 @@ function home() {
   stopTimer();
   app.innerHTML = `
   <section class="hero">
-    <div class="kicker">九上英語・康軒 Book 5・段考與會考複習</div>
     <h1><span class="cls">305</span> 英語段考 / 會考複習</h1>
     <p>段考練課本六課，會考練單字、文法、閱讀、聽力。可以自己練，也可以和同學 1 vs 1。</p>
   </section>
   <div class="card frame">${rankCard()}</div>
-  <div class="sec big"><h2>三上段考</h2><small>Lesson 1–6，每課四個等級由易到難</small></div>
+  <div class="sec big"><h2>三上段考</h2><small>Lesson 1–6 與總複習</small></div>
   <div class="units">${UNITS.map(u => {
     const gs = u.rv ? ['vocab', 'grammar', 'fix', 'news', 'order', 'passage'] : ['vocab', 'grammar', 'fix', 'news'];
     const st = gs.reduce((s, g) => s + (store.get(bestKey(u.id, g), null)?.stars || 0), 0), mx = gs.length * 3;
@@ -161,7 +160,8 @@ function home() {
       <span class="stars">${st} / ${mx} ★</span>
       <div class="no">${u.rv ? 'Review ' + u.no.slice(1) : 'Lesson ' + u.no.slice(1)}</div>
       <h3>${esc(u.rv ? u.zh : u.title)}</h3><p>${u.rv ? '' : esc(u.zh) + '｜'}${esc(u.gram)}</p></a>`;
-  }).join('')}</div>
+  }).join('')}
+    <a class="unit final" href="#/exam/final"><div class="no">總複習</div><h3>段考總複習</h3><p>課次段考卷 18 回，共 644 題｜Lesson 1–6 每課兩回，每兩課再加兩回 Review</p></a></div>
   <div class="sec big"><h2>會考複習</h2><small>單字、文法、閱讀、聽力</small></div>
   ${exHomeSection()}
   ${crossSection()}`;

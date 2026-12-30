@@ -409,4 +409,3 @@ footer{color:var(--faint);font-size:12px;text-align:center;padding:30px 0 40px}
 .extiles.four{grid-template-columns:repeat(2,1fr)}
 @media(min-width:700px){.extiles.four{grid-template-columns:repeat(4,1fr)}}
 .xl{display:inline-block;color:var(--acc);font-size:14px;margin-right:8px}.exx{line-height:1.7}
-.hud+.lbar.plain{margin-top:12px}

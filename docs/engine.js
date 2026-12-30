@@ -18,7 +18,7 @@ function track(ev) {
 const GAME_OF_KIND = { vocab: 'vocab', grammar: 'grammar', fix: 'fix', news: 'news', order: 'order', verb3: 'verb', verbF: 'verb', poly: 'poly' };
 
 const gameOf = q => q.ex || GAME_OF_KIND[q.kind];
-const timeOf = q => q.ex ? (EX_TIME[q.ex] && q.img ? Math.max(45, EX_TIME[q.ex]) : EX_TIME[q.ex]) : KT[q.kind];   // 0＝不限時
+const timeOf = q => q.ex === 'xfinal' ? (q.p ? 0 : 30) : q.ex ? (EX_TIME[q.ex] && q.img ? Math.max(45, EX_TIME[q.ex]) : EX_TIME[q.ex]) : KT[q.kind];   // 0＝不限時
 function backOf(uid, g) { const u = unitOf(uid); return g === 'book' ? '#/book' : u && u.ex ? u.back : uid === 'ALL' ? '#/' : '#/u/' + uid; }
 
 /* ---------- 題目 id / 摘要 ---------- */
@@ -272,7 +272,7 @@ function solo(uid, g, qsOverride) {
   G = { mode: 'solo', uid, g, u, qs, i: 0, score: 0, right: 0, done: 0, streak: 0, best: 0, wrong: [], first: true };
   if (!qs.length) { app.innerHTML = `<div class="card center"><p>沒有題目可以練習。</p><a class="btn gold" href="#/">回首頁</a></div>`; return; }
   if (g === 'xlisten' && !qsOverride) return exListenRun();
-  if (g === 'xfinal' && !qsOverride) return exPaperRun();
+  if (g === 'xfinal' && !qsOverride && qs[0].p) return exPaperRun();   // 克漏字、閱讀一篇一頁；單字、文法一次一題
   soloNext();
 }
 function soloHud() {
@@ -435,8 +435,10 @@ function countdown(then) {
   draw(); beep(true);
   const id = setInterval(() => { n--; if (n <= 0) { clearInterval(id); then && then(); } else draw(); }, 800);
 }
+/* 只在同一局內有效的延遲：馬上再開一局時，上一局的計時不會干擾 */
+function later(f, ms) { const run = G.run; setTimeout(() => { if (G && G.run === run) f(); }, ms); }
 function hostStart() {
-  G.qs = battleQs(G.uid, G.g); G.scores = { h: 0, g: 0 }; G.log = []; G.i = -1; G.ended = false;
+  G.qs = battleQs(G.uid, G.g); G.scores = { h: 0, g: 0 }; G.log = []; G.i = -1; G.ended = false; G.run = {};
   send({ t: 'start', uid: G.uid, g: G.g, qs: G.qs, names: G.names });
   countdown(hostNext);
 }
@@ -453,7 +455,7 @@ function recordAnswer(who, res) {
   G.res[who] = res;
   if (G.mode === 'host') { if (who === 'g') markOpp(); else send({ t: 'st' }); }
   if (G.mode === 'local') { const s = document.querySelector(`.half[data-who="${who}"] .lst`); if (s) s.textContent = '✓ 已作答'; }
-  if (G.res.h && G.res.g) setTimeout(hostReveal, 350);
+  if (G.res.h && G.res.g) later(hostReveal, 350);
 }
 function hostReveal() {
   if (G.revealed || G.ended) return;
@@ -463,7 +465,7 @@ function hostReveal() {
   G.log.push({ i: G.i, ok: { h: !!(G.res.h && G.res.h.ok), g: !!(G.res.g && G.res.g.ok) }, pts });
   send({ t: 'rv', i: G.i, res: G.res, scores: G.scores, log: G.log, pts });
   showReveal(pts);
-  setTimeout(hostNext, q.x ? 7000 : PAUSE[q.kind] || 3000);
+  later(hostNext, q.x ? 7000 : PAUSE[q.kind] || 3000);
 }
 function hostEnd() { if (G.ended) return; stopTimer(); send({ t: 'end', scores: G.scores, log: G.log }); battleResult(); }
 function scoreBar() {
@@ -504,7 +506,7 @@ function battleResult() {
   const who = s.h === s.g ? '平手' : local ? (s.h > s.g ? '🔵 ' + esc(G.names.h) : '🟠 ' + esc(G.names.g)) + ' 獲勝' : win ? '你贏了' : esc(G.names[op]) + ' 獲勝';
   let gain = 0;
   if (!local) { gain = s[me] + (win ? 100 : 0); store.set('coins', coins() + gain); topbar(); }
-  if (G.log.length) track({ t: 'play', u: exGameOf(G.uid) ? 'EXAM' : G.uid, k: exGameOf(G.uid) ? G.uid : undefined, g: G.g, m: local ? (G.layout === 'stage' ? 'stage' : 'local') : G.mode,
+  if (G.log.length) track({ t: 'play', u: G.g === 'xfinal' ? 'FINAL' : exGameOf(G.uid) ? 'EXAM' : G.uid, k: exGameOf(G.uid) ? G.uid : undefined, g: G.g, m: local ? (G.layout === 'stage' ? 'stage' : 'local') : G.mode,
     n: G.log.length * (local ? 2 : 1), r: G.log.reduce((t, lg) => t + (local ? (lg.ok.h ? 1 : 0) + (lg.ok.g ? 1 : 0) : (lg.ok[me] ? 1 : 0)), 0), sc: local ? s.h + s.g : s[me] });
   const mk = ok => ok ? '<span class="ok">✔</span>' : '<span class="bad">✘</span>';
   const rows = G.log.map(lg => `<li>${summary(G.qs[lg.i])}<div class="zz">${local ? esc(G.names.h) : '你'} ${mk(lg.ok[me])}　${local ? esc(G.names.g) : esc(G.names[op])} ${mk(lg.ok[op])}</div></li>`).join('');

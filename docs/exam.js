@@ -7,7 +7,7 @@ const EX_FILE = { xvoc: 'voc', xtheme: 'theme', xpoly: 'poly', xphrase: 'phrase'
 const EX_WHERE = { xfinal: 'XZ', xvoc: 'XV', xtheme: 'XV', xpoly: 'XV', xphrase: 'XV', xgram: 'XG', xread: 'XR', xlisten: 'XL' };
 const EX_LEVEL = { b: '基本 1200 字', a: '進階 800 字', ab: '全部混合' };
 const EX_GAMES = {
-  xfinal:  { lv: 'l2', lvT: '段考總複習', ic: '📝', name: '段考總複習', en: 'Term review', time: 0, desc: '段考範圍的選擇題，分單字、文法、克漏字、閱讀測驗。' },
+  xfinal:  { lv: 'l2', lvT: '段考總複習', ic: '📝', name: '段考總複習', en: 'Term review', time: 0, desc: '一次一題，每題 30 秒，10 題一回，會先出你還沒練過的題目。' },
   xvoc:    { lv: 'l1', lvT: '會考單字', ic: '🔤', name: '英翻中', en: 'Word list', time: 10, desc: '看英文選中文，三選一。每次隨機 20 字，會先出你還沒練過的字。' },
   xtheme:  { lv: 'l1', lvT: '會考單字', ic: '🗂️', name: '主題式單字', en: 'Words by topic', time: 25, desc: '依主題分類的單字選擇題，選出最適合句意的字。' },
   xpoly:   { lv: 'l1', lvT: '會考單字', ic: '🔀', name: '一字多義', en: 'Multiple meanings', time: 25, desc: '同一個字有不同意思，看句子選出正確的用法。' },
@@ -223,20 +223,21 @@ function exListenSec() {
     scrollTo(0, 0);
   };
 }
-/* ---------- 段考總複習：單字、文法一次一頁；克漏字、閱讀一篇文章一頁 ---------- */
-const EX_FIN = { v: ['單字', 15, '🔤', 'Vocabulary'], g: ['文法', 20, '✏️', 'Grammar'], c: ['克漏字', 4, '🧩', 'Cloze'], r: ['閱讀測驗', 4, '📖', 'Reading'] };   // 名稱、每次題數（或篇數）
+/* ---------- 段考總複習：單字、文法一次一題（可對戰）；克漏字、閱讀一篇文章一頁 ---------- */
+const EX_FIN = { v: ['單字', 10, '🔤', 'Vocabulary'], g: ['文法', 10, '✏️', 'Grammar'], c: ['克漏字', 4, '🧩', 'Cloze'], r: ['閱讀測驗', 4, '📖', 'Reading'] };   // 名稱、每次題數（或篇數）
 function exPaperRun() { G.sec = 1; exPaperSec(); }
 function exPaperSec() {
-  const game = G, sec = G.sec, last = Math.max(...G.qs.map(q => q.sec)), qs = G.qs.filter(q => q.sec === sec), F = EX_FIN[G.uid.split('_')[1]], pick = {}, p = qs[0] && qs[0].p;
+  const game = G, sec = G.sec, last = Math.max(...G.qs.map(q => q.sec)), qs = G.qs.filter(q => q.sec === sec), F = EX_FIN[G.uid.split('_')[1]], pick = {};
   if (!qs.length) return soloResult();
+  const p = qs[0].p;
   exStop(); document.body.classList.toggle('wide', true);
-  const title = p ? `${F[0]}・第 ${sec} 篇` : F[0], no = q => p ? q.n : qs.indexOf(q) + 1;
-  const cards = `<div class="lqs${p ? '' : ' sec2'}">${qs.map((q, i) => `<section class="lq" data-i="${i}"><div class="lq-h"><b>${no(q)}.</b><span class="mk"></span></div>
+  const title = `${F[0]}・第 ${sec} 篇`, no = q => q.n;
+  const cards = `<div class="lqs">${qs.map((q, i) => `<section class="lq" data-i="${i}"><div class="lq-h"><b>${no(q)}.</b><span class="mk"></span></div>
     ${q.q ? `<div class="stem">${exStem(q.q)}</div>` : ''}${q.g ? `<div class="exgl">📘 ${esc(q.g)}</div>` : ''}<div class="opts">${q.o.map((o, k) => `<button data-k="${k}"><b>${L[k]}</b><span class="en">${esc(o)}</span></button>`).join('')}</div></section>`).join('')}</div>`;
   app.innerHTML = `${soloHud()}
-  ${last > 1 ? `<div class="lsteps">${Array.from({ length: last }, (_, i) => `<span class="${i + 1 === sec ? 'on' : i + 1 < sec ? 'done' : ''}">${i + 1 < sec ? '✓ ' : ''}第 ${i + 1} 篇</span>`).join('')}</div>` : ''}
-  <div class="lbar plain"><div class="lbar-t"><b>${title}</b><small>共 ${qs.length} 題${p ? '　點文章可以放大。' : ''}</small></div></div>
-  ${p ? `<div class="pgrp"><div class="exp">${exImg(p.img, p.wh, 'pass', F[0] + '文章')}</div>${cards}</div>` : cards}
+  <div class="lsteps">${Array.from({ length: last }, (_, i) => `<span class="${i + 1 === sec ? 'on' : i + 1 < sec ? 'done' : ''}">${i + 1 < sec ? '✓ ' : ''}第 ${i + 1} 篇</span>`).join('')}</div>
+  <div class="lbar plain"><div class="lbar-t"><b>${title}</b><small>共 ${qs.length} 題　點文章可以放大。</small></div></div>
+  <div class="pgrp"><div class="exp">${exImg(p.img, p.wh, 'pass', F[0] + '文章')}</div>${cards}</div>
   <div class="lend"><p class="muted" id="lmsg" role="status"></p><button class="btn gold" id="lsub">對答案</button></div>`;
   scrollTo(0, 0);
   const card = i => app.querySelector(`.lq[data-i="${i}"]`), msg = $('#lmsg'), sub = $('#lsub');
@@ -278,7 +279,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { const z = 
 /* ---------- 分類頁 ---------- */
 const exBest = (uid, g) => { const b = store.get(bestKey(uid, g), null); return b ? `<span class="best">${starStr(b.stars)}</span>` : ''; };
 function exTile(uid, t, sub, n) {
-  const g = exGameOf(uid), direct = g === 'xread' || g === 'xlisten' || g === 'xfinal';
+  const g = exGameOf(uid), direct = g === 'xread' || g === 'xlisten' || /^xz_[cr]$/.test(uid);
   return `<a class="extile" href="#/${direct ? 'solo' : 'play'}/${uid}/${g}"><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<span class="exmeta"><span>${n}</span>${exBest(uid, g)}</span></a>`;
 }
 const exSec = (h, small, body) => `<div class="sec"><h2>${h}</h2><small>${small || ''}</small></div>${body}`;

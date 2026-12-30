@@ -17,8 +17,14 @@ function track(ev) {
 }
 const GAME_OF_KIND = { vocab: 'vocab', grammar: 'grammar', fix: 'fix', news: 'news', order: 'order', verb3: 'verb', verbF: 'verb', poly: 'poly' };
 
+const gameOf = q => q.ex || GAME_OF_KIND[q.kind];
+const timeOf = q => q.ex ? (EX_TIME[q.ex] && q.img ? Math.max(45, EX_TIME[q.ex]) : EX_TIME[q.ex]) : KT[q.kind];   // 0＝不限時
+function backOf(uid, g) { const u = unitOf(uid); return g === 'book' ? '#/book' : u && u.ex ? u.back : uid === 'ALL' ? '#/' : '#/u/' + uid; }
+
 /* ---------- 題目 id / 摘要 ---------- */
 function qid(q) {
+  if (q.kind === 'mcq') return 'mcq|' + q.id;
+  if (q.ex) return q.ex + '|' + q.w.en;
   switch (q.kind) {
     case 'vocab': return 'vocab|' + q.w.en;
     case 'grammar': return 'grammar|' + q.q;
@@ -37,7 +43,8 @@ function fixParts(t) {
   return parts;
 }
 function summary(q) {
-  if (q.kind === 'vocab') return `<b>${esc(q.w.en)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)} <button class="say" data-say="${esc(q.w.en)}">🔊</button><div class="zz">${esc(q.w.ex)}</div>`;
+  if (q.kind === 'mcq') return exSummary(q);
+  if (q.kind === 'vocab') return `<b>${esc(q.w.en)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)} <button class="say" data-say="${esc(q.w.en)}">🔊</button>${q.w.ex ? `<div class="zz">${esc(q.w.ex)}</div>` : ''}`;
   if (q.kind === 'grammar') return `${esc(q.q).replace(/_{3,}/g, `<b class="ok">${esc(q.o[q.a])}</b>`).replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}</div>`;
   if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="ok">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}</div>`;
   if (q.kind === 'news') return `${esc(q.en)}<div class="zz">${esc(q.o[q.a])}（${esc(q.outlet)}）</div>`;
@@ -59,8 +66,9 @@ const Book = {
   add(q, uid) {
     if (!q || q.kind === 'passage') return;
     const b = this.all(), id = qid(q), e = b[id];
-    const where = e ? e.where : q.l ? 'L' + q.l : q.r ? q.r : (q.kind === 'verb3' || q.kind === 'verbF') ? 'VERB' : q.kind === 'poly' ? 'POLY' : uid;
-    b[id] = { id, q, where, g: GAME_OF_KIND[q.kind], n: (e ? e.n : 0) + 1, t: Date.now() };
+    const where = e ? e.where : q.ex ? EX_WHERE[q.ex] : q.l ? 'L' + q.l : q.r ? q.r : (q.kind === 'verb3' || q.kind === 'verbF') ? 'VERB' : q.kind === 'poly' ? 'POLY' : uid;
+    if (q.p && q.p.z) q = Object.assign({}, q, { p: { k: q.p.k, img: q.p.img, wh: q.p.wh } });   // 翻譯太長，不存進錯題本
+    b[id] = { id, q, where, g: gameOf(q), n: (e ? e.n : 0) + 1, t: Date.now() };
     this.save(b);
   },
   remove(id) { const b = this.all(); delete b[id]; this.save(b); },
@@ -85,7 +93,8 @@ function panel(el, q, opt) {
       <div class="slot"><span class="empty">（點字卡放這裡）</span></div><div class="pool"></div>`;
   } else {
     let head = '', cls = '';
-    if (q.kind === 'vocab') head = `<div class="word">${esc(q.w.en)}</div><div class="pos">${esc(q.w.pos || 'phr.')}</div>
+    if (q.kind === 'mcq') { head = exHead(q); cls = 'en'; }
+    else if (q.kind === 'vocab') head = `<div class="word">${esc(q.w.en)}</div><div class="pos">${esc(q.w.pos || (q.ex ? '' : 'phr.'))}</div>
       <div class="center" style="margin-top:6px"><button class="say" data-say="${esc(q.w.en)}">🔊 再聽一次</button></div>`;
     else if (q.kind === 'grammar') { head = `<div class="stem">${esc(q.q).replace(/_{3,}/g, '<span class="blank"></span>')}</div>`; cls = 'en'; }
     else if (q.kind === 'verb3') head = `<p class="muted center" style="margin:10px 0 0">這組三態是哪個字？選出中文意思</p>
@@ -104,9 +113,11 @@ function panel(el, q, opt) {
         <div class="stem">${esc(q.s).replace(re, '<b class="gold" style="border-bottom:2px solid var(--gold)">$1</b>')}</div>
         <button class="say" data-say="${esc(q.s)}">🔊 聽例句</button>`;
     }
-    body = head + optsHtml(cls, q.kind === 'verbF' ? 'two' : '');
+    body = head + ((q.kind === 'mcq' && exOpts(q)) || optsHtml(cls, q.kind === 'verbF' ? 'two' : ''));
+    if (q.p) body = `<div class="exread"><div class="exp">${exImg(q.p.img, q.p.wh, 'pass', '閱讀文章 ' + q.p.k)}</div><div class="exq">${body}<div class="pfb"></div></div></div>`;
   }
-  el.innerHTML = body + '<div class="pfb"></div>';
+  el.innerHTML = q.p ? body : body + '<div class="pfb"></div>';
+  if (q.au) exAudio(el, q);
   const $$ = s => el.querySelectorAll(s);
 
   if (q.kind === 'fix') {
@@ -172,7 +183,8 @@ function panel(el, q, opt) {
       info = `<div class="answer">${esc(q.en)} <button class="say" data-say="${esc(q.en)}">🔊</button></div>`;
     } else {
       $$('.opts button').forEach((b, i) => { b.disabled = true; if (i === q.a) b.classList.add('right'); else if (i === res.k) b.classList.add('wrong'); });
-      if (q.kind === 'vocab') info = `<b>${esc(q.w.en)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)}<span class="src">📖 ${esc(q.w.ex)} <button class="say" data-say="${esc(q.w.ex)}">🔊</button></span>`;
+      if (q.kind === 'vocab') info = `<b>${esc(q.w.en)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)}${q.w.ex ? `<span class="src">📖 ${esc(q.w.ex)} <button class="say" data-say="${esc(q.w.ex)}">🔊</button></span>` : ''}`;
+      if (q.kind === 'mcq') info = exInfo(q);
       if (q.kind === 'grammar') info = esc(q.tip || '');
       if (q.kind === 'verb3' || q.kind === 'verbF') info = `<b>${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</b>　${esc(q.v[3])}`;
       if (q.kind === 'poly') info = `<b>${esc(q.w)}</b> 在這句是「${esc(q.o[q.a])}」`;
@@ -180,6 +192,7 @@ function panel(el, q, opt) {
     }
     const head = res.ok ? '✔ 答對' : res.half ? '△ 第二步答對' : res.to && res.k === -1 && !res.s1 ? '⏰ 時間到' : '✘ 答錯';
     el.querySelector('.pfb').innerHTML = `<div class="feedback ${res.ok ? 'ok' : 'bad'}"><b class="${res.ok ? 'ok' : 'bad'}">${head}</b>${note ? '<span class="muted">　' + note + '</span>' : ''}　${info}</div>`;
+    const ag = el.querySelector('#auAgain'); if (ag) ag.onclick = () => exReplay(q, ag);
   };
   if (q.kind === 'vocab' && !opt.mute) speak(q.w.en);
   return ctl;
@@ -201,19 +214,19 @@ let G = null, peer = null, conn = null;
 function prep(uid, g) {
   stopTimer(); closeNet();
   const u = unitOf(uid), M = GAMES[g];
-  const back = uid === 'ALL' ? '#/' : '#/u/' + uid;
+  const back = backOf(uid, g);
   const canBattle = g !== 'passage';
   app.innerHTML = `<div class="crumb"><a href="${back}">← 返回</a></div>
   <div class="card frame center">
-    <div class="chip">${u ? (u.rv ? 'Review ' : 'Lesson ') + u.no.slice(1) : '共通練習'}</div>
+    <div class="chip">${u ? u.ex ? esc(u.sub) : 'Lesson ' + u.no.slice(1) : '共通練習'}</div>
     <div style="font-size:34px;margin-top:6px">${M.ic}</div>
-    <h2 style="font-size:28px;margin:2px 0 0;line-height:1.2">${M.name}</h2>
+    <h2 style="font-size:28px;margin:2px 0 0;line-height:1.2">${u && u.ex ? esc(u.title) : M.name}</h2>
     <div class="muted" style="font-size:13px">${M.lvT}・${M.en}</div>
     <p class="muted" style="margin:8px 0 0">${M.desc}</p>
   </div>
   <div class="modepick">
     <a class="modebtn solo" href="#/solo/${uid}/${g}"><b>單人練習</b><small>自己練，答對累積經驗值</small></a>
-    ${canBattle ? `<button class="modebtn duel" id="duel"><b>1 vs 1 對戰</b><small>和同學比賽，${BATTLE_N[g]} 題一局</small></button>` : `<div class="modebtn off"><b>1 vs 1 對戰</b><small>課文排序不限時，僅提供單人模式</small></div>`}
+    ${canBattle ? `<button class="modebtn duel" id="duel"><b>1 vs 1 對戰</b><small>和同學比賽，${BATTLE_N[g] || 10} 題一局</small></button>` : `<div class="modebtn off"><b>1 vs 1 對戰</b><small>課文排序不限時，僅提供單人模式</small></div>`}
   </div>
   <div id="duelbox"></div>`;
   const d = $('#duel');
@@ -251,31 +264,34 @@ function prep(uid, g) {
 
 /* ---------- 單人 ---------- */
 function solo(uid, g, qsOverride) {
-  stopTimer(); closeNet();
+  stopTimer(); closeNet(); exStop();
   const u = unitOf(uid) || { id: uid, ls: [] };
   if (g === 'passage') return passage(u);
   const qs = qsOverride || buildQuestions(u, g);
   G = { mode: 'solo', uid, g, u, qs, i: 0, score: 0, right: 0, done: 0, streak: 0, best: 0, wrong: [], first: true };
   if (!qs.length) { app.innerHTML = `<div class="card center"><p>沒有題目可以練習。</p><a class="btn gold" href="#/">回首頁</a></div>`; return; }
+  if (g === 'xlisten' && !qsOverride) return exListenRun();
   soloNext();
 }
 function soloHud() {
   const M = GAMES[G.g];
-  const back = G.g === 'book' ? '#/book' : G.uid === 'ALL' ? '#/' : '#/u/' + G.uid;
+  const back = backOf(G.uid, G.g);
   return `<div class="hud"><a class="btn sm" href="${back}">←</a>
-    <span class="pill">${M.ic} ${M.name}</span><span class="pill coin">${G.score} XP</span>
+    <span class="pill">${M.ic} ${G.u.ex ? esc(G.u.title) : M.name}</span><span class="pill coin">${G.score} XP</span>
     <span class="pill">✔ ${G.right} / ${G.done}${G.streak >= 3 ? '　連對 ' + G.streak : ''}</span>
     <span class="sp"></span><button class="btn sm" id="quit">結束</button></div>`;
 }
 function soloNext() {
   if (G.i >= G.qs.length) return soloResult();
-  const q = G.qs[G.i], T = KT[q.kind];
-  app.innerHTML = `${soloHud()}<div class="qcard"><div class="qhead"><span>第 ${G.i + 1} / ${G.qs.length} 題${G.g === 'book' ? `　<span class="chip">${GAMES[GAME_OF_KIND[q.kind]].name}</span>` : ''}</span><span>⏱ <span class="tleft">${T}</span> 秒</span></div>
-    <div class="timer"><i></i></div><div id="pnl"></div><div id="nxr"></div></div>`;
+  const game = G, q = G.qs[G.i], T = timeOf(q);
+  exStop(); document.body.classList.toggle('wide', !!q.p);
+  app.innerHTML = `${soloHud()}<div class="qcard"><div class="qhead"><span>第 ${G.i + 1} / ${G.qs.length} 題${G.g === 'book' ? `　<span class="chip">${GAMES[gameOf(q)].name}</span>` : ''}</span><span>${T ? `⏱ <span class="tleft">${T}</span> 秒` : '不限時'}</span></div>
+    ${T ? '<div class="timer"><i></i></div>' : ''}<div id="pnl"></div><div id="nxr"></div></div>`;
   $('#quit').onclick = () => { stopTimer(); soloResult(); };
   const ctl = panel($('#pnl'), q, { onDone: res => {
-    stopTimer();
-    const p = scoreOf(q, res, left ? left() / T : 0);
+    stopTimer(); if (q.au) exStop();
+    exMarkSeen(q, G.uid);
+    const p = scoreOf(q, res, left ? left() / T : T ? 0 : 1);
     G.done++;
     if (res.ok) {
       G.right++; G.streak++; G.best = Math.max(G.best, G.streak);
@@ -292,26 +308,26 @@ function soloNext() {
     else if (!res.ok) note += '　已加入錯題本';
     ctl.reveal(res, note);
     $('#nxr').innerHTML = `<div class="nextrow"><button class="btn gold" id="nx">${G.i + 1 >= G.qs.length ? '看結果 →' : '下一題 →'}</button></div>`;
-    const go = () => { clearTimeout(auto); G.i++; soloNext(); };
-    const autoMs = res.ok && ['vocab', 'verb3', 'verbF', 'poly', 'grammar'].includes(q.kind) ? (q.kind === 'grammar' ? 1600 : 1000) : 0;
+    const go = () => { clearTimeout(auto); if (G !== game || G.ended || !document.getElementById('nxr')) return; G.i++; soloNext(); };   // 已離開這場練習就不再跳題
+    const autoMs = res.ok && (['vocab', 'verb3', 'verbF', 'poly', 'grammar'].includes(q.kind) || (q.kind === 'mcq' && !q.x && timeOf(q))) ? (q.kind === 'grammar' || q.kind === 'mcq' ? 1600 : 1000) : 0;
     const auto = autoMs ? setTimeout(go, autoMs) : null;
     $('#nx').onclick = go;
   } });
   const left = startTimer(T, () => ctl.timeout());
 }
 function soloResult() {
-  stopTimer();
+  stopTimer(); exStop(); document.body.classList.remove('wide');
   if (G.ended) return; G.ended = true;
   const acc = G.done ? Math.round(G.right / G.done * 100) : 0, st = stars(acc), win = acc >= 60 && G.done > 0;
   store.set('coins', coins() + G.score); topbar();
-  if (G.done) track({ t: 'play', u: G.g === 'book' ? 'BOOK' : G.uid, g: G.g, m: G.g === 'book' ? 'book' : 'solo', n: G.done, r: G.right, sc: G.score });
+  if (G.done) track({ t: 'play', u: G.g === 'book' ? 'BOOK' : G.u.ex ? 'EXAM' : G.uid, k: G.u.ex ? G.uid : undefined, g: G.g, m: G.g === 'book' ? 'book' : 'solo', n: G.done, r: G.right, sc: G.score });
   let newBest = false;
   const full = G.done >= Math.min(G.qs.length, 10);
   if (G.g !== 'book' && full) {
     const k = bestKey(G.uid, G.g), b = store.get(k, null);
     if (!b || st > b.stars || (st === b.stars && G.score > b.score)) { store.set(k, { stars: st, score: G.score, acc }); newBest = true; }
   }
-  const back = G.g === 'book' ? '#/book' : G.uid === 'ALL' ? '#/' : '#/u/' + G.uid;
+  const back = backOf(G.uid, G.g);
   const rv = G.wrong.map(q => `<li>${summary(q)}</li>`).join('');
   app.innerHTML = `<div class="card frame result">
     <div class="vt">練習完成</div>
@@ -341,7 +357,7 @@ function hostScreen(uid, g, myName, tries) {
   peer.on('open', () => {
     const url = location.href.split('#')[0] + '#/join/' + code;
     app.innerHTML = `<div class="card frame center stack">
-      <div class="muted">${GAMES[g].ic} ${GAMES[g].name}｜${uid === 'ALL' ? '全單元' : uid}</div>
+      <div class="muted">${GAMES[g].ic} ${GAMES[g].name}｜${uid === 'ALL' ? '全單元' : (u => u && u.ex ? esc(u.title) : uid)(unitOf(uid))}</div>
       <div class="qrbox">${qrSvg(url)}</div>
       <div>房號 <span class="code">${code}</span></div>
       <p class="muted" style="margin:0">對手用平板相機掃 QR code，或在對戰畫面輸入房號。</p>
@@ -440,12 +456,12 @@ function recordAnswer(who, res) {
 function hostReveal() {
   if (G.revealed || G.ended) return;
   G.revealed = true; stopTimer();
-  const q = G.qs[G.i], T = KT[q.kind], pts = {};
+  const q = G.qs[G.i], T = timeOf(q), pts = {};
   ['h', 'g'].forEach(w => { const r = G.res[w]; pts[w] = r ? scoreOf(q, r, 1 - r.ms / (T * 1000)) : 0; G.scores[w] += pts[w]; });
   G.log.push({ i: G.i, ok: { h: !!(G.res.h && G.res.h.ok), g: !!(G.res.g && G.res.g.ok) }, pts });
   send({ t: 'rv', i: G.i, res: G.res, scores: G.scores, log: G.log, pts });
   showReveal(pts);
-  setTimeout(hostNext, PAUSE[q.kind] || 3000);
+  setTimeout(hostNext, q.x && q.kind === 'mcq' ? 6000 : PAUSE[q.kind] || 3000);
 }
 function hostEnd() { if (G.ended) return; stopTimer(); send({ t: 'end', scores: G.scores, log: G.log }); battleResult(); }
 function scoreBar() {
@@ -455,7 +471,7 @@ function scoreBar() {
 let CTL = null, CTL2 = null;
 function showBattleQ() {
   if (G.mode === 'local') return G.layout === 'stage' ? showStage() : showSplit();
-  const q = G.qs[G.i], T = KT[q.kind];
+  const q = G.qs[G.i], T = timeOf(q);
   app.innerHTML = `${scoreBar()}<div class="qcard"><div class="qhead"><span>第 ${G.i + 1} / ${G.qs.length} 題</span><span>⏱ <span class="tleft">${T}</span> 秒</span></div>
     <div class="timer"><i></i></div><div id="pnl"></div></div>
     <div class="center"><button class="btn sm" id="quit">${G.mode === 'host' ? '結束本局' : '離開'}</button></div>`;
@@ -486,7 +502,7 @@ function battleResult() {
   const who = s.h === s.g ? '平手' : local ? (s.h > s.g ? '🔵 ' + esc(G.names.h) : '🟠 ' + esc(G.names.g)) + ' 獲勝' : win ? '你贏了' : esc(G.names[op]) + ' 獲勝';
   let gain = 0;
   if (!local) { gain = s[me] + (win ? 100 : 0); store.set('coins', coins() + gain); topbar(); }
-  if (G.log.length) track({ t: 'play', u: G.uid, g: G.g, m: local ? (G.layout === 'stage' ? 'stage' : 'local') : G.mode,
+  if (G.log.length) track({ t: 'play', u: exGameOf(G.uid) ? 'EXAM' : G.uid, k: exGameOf(G.uid) ? G.uid : undefined, g: G.g, m: local ? (G.layout === 'stage' ? 'stage' : 'local') : G.mode,
     n: G.log.length * (local ? 2 : 1), r: G.log.reduce((t, lg) => t + (local ? (lg.ok.h ? 1 : 0) + (lg.ok.g ? 1 : 0) : (lg.ok[me] ? 1 : 0)), 0), sc: local ? s.h + s.g : s[me] });
   const mk = ok => ok ? '<span class="ok">✔</span>' : '<span class="bad">✘</span>';
   const rows = G.log.map(lg => `<li>${summary(G.qs[lg.i])}<div class="zz">${local ? esc(G.names.h) : '你'} ${mk(lg.ok[me])}　${local ? esc(G.names.g) : esc(G.names[op])} ${mk(lg.ok[op])}</div></li>`).join('');
@@ -513,7 +529,7 @@ function startLocal(uid, g, layout, names) {
 }
 function closeSplit() { const sp = $('.split'); if (sp) sp.remove(); document.body.classList.remove('splitmode'); }
 function showSplit() {
-  const q = G.qs[G.i], T = KT[q.kind];
+  const q = G.qs[G.i], T = timeOf(q);
   closeSplit(); document.body.classList.add('splitmode');
   const sp = document.createElement('div'); sp.className = 'split';
   const half = who => `<div class="half ${who === 'g' ? 'flip' : ''}" data-who="${who}"><div class="lbl">${who === 'h' ? '🔵' : '🟠'} ${esc(G.names[who])}　<b>${G.scores[who]}</b> 分　<span class="lst"></span></div><div class="hp"></div></div>`;
@@ -536,7 +552,8 @@ function revealSplit(pts) {
 /* ---------- 同一台螢幕：並排舞台（題目置中放大、兩側各自作答） ---------- */
 let PADS = {};
 function stageStem(q) {
-  if (q.kind === 'vocab') return `<div class="sv-word">${esc(q.w.en)}</div><div class="sv-sub">${esc(q.w.pos || 'phr.')}　選出中文意思</div>`;
+  if (q.kind === 'mcq') return `${q.img ? `<img class="sv-img" src="${EX_BASE}img/${q.img}.webp?v=${EX_V}" alt="題目圖片">` : ''}<div class="sv-sent">${exStem(q.q)}</div>`;
+  if (q.kind === 'vocab') return `<div class="sv-word">${esc(q.w.en)}</div><div class="sv-sub">${esc(q.w.pos || (q.ex ? '' : 'phr.'))}　選出中文意思</div>`;
   if (q.kind === 'grammar') return `<div class="sv-sent">${esc(q.q).replace(/_{3,}/g, '<span class="blank"></span>')}</div>`;
   if (q.kind === 'verb3') return `<div class="sv-sub">這組三態是哪個字？</div><div class="sv-word">${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</div>`;
   if (q.kind === 'verbF') return `<div class="sv-word">${esc(q.v[0])}</div><div class="sv-sub">${esc(q.v[3])}　選出 <b class="acc">${q.ask === 1 ? '過去式' : '過去分詞'}</b></div>`;
@@ -550,6 +567,7 @@ function stageStem(q) {
   return '';
 }
 function stageAnswer(q) {
+  if (q.kind === 'mcq') return `${/_{3,}/.test(q.q) && !/;/.test(q.o[q.a]) ? esc(q.q).replace(/_{3,}/g, `<b class="acc">${esc(q.o[q.a])}</b>`).replace(/\n/g, ' ') : `<b class="acc">(${L[q.a]}) ${esc(q.o[q.a])}</b>`}${q.x ? `<div class="sv-tip">${esc(q.x)}</div>` : ''}`;
   if (q.kind === 'vocab') return `<b>${esc(q.w.en)}</b> = ${esc(q.w.zh)}<div class="sv-tip">${esc(q.w.ex)}</div>`;
   if (q.kind === 'grammar') return `${esc(q.q).replace(/_{3,}/g, `<b class="acc">${esc(q.o[q.a])}</b>`).replace(/\n/g, ' ')}<div class="sv-tip">${esc(q.tip || '')}</div>`;
   if (q.kind === 'verb3' || q.kind === 'verbF') return `<b>${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</b>　${esc(q.v[3])}`;
@@ -569,7 +587,7 @@ function stagePad(el, q, who) {
     recordAnswer(who, res);
   };
   const opts = (list, cls) => `<div class="pops">${list.map((o, k) => `<button data-k="${k}"><b>${L[k]}</b><span class="${cls || ''}">${esc(o)}</span></button>`).join('')}</div>`;
-  const enCls = ['grammar', 'verbF', 'fix'].includes(q.kind) ? 'en' : '';
+  const enCls = ['grammar', 'verbF', 'fix', 'mcq'].includes(q.kind) ? 'en' : '';
   if (q.kind === 'fix') {
     const segs = fixParts(q.t).filter(p => p.seg != null);
     st.textContent = '第 1 步：哪裡錯？';
@@ -618,7 +636,7 @@ function stagePad(el, q, who) {
   return c;
 }
 function showStage() {
-  const q = G.qs[G.i], T = KT[q.kind];
+  const q = G.qs[G.i], T = timeOf(q);
   closeSplit(); document.body.classList.add('splitmode');
   const sv = document.createElement('div'); sv.className = 'split stagev';
   const pl = w => `<div class="sv-p ${w}"><div class="sv-n">● ${esc(G.names[w])}</div><div class="sv-s" id="sc-${w}">${G.scores[w]}</div></div>`;
@@ -650,7 +668,8 @@ function revealStage(pts) {
 }
 
 /* ---------- 錯題本畫面 ---------- */
-const BOOK_TABS = [['all', '全部'], ['L1', 'L1'], ['L2', 'L2'], ['L3', 'L3'], ['L4', 'L4'], ['L5', 'L5'], ['L6', 'L6'], ['R', 'Review 句子重組'], ['VERB', '三態'], ['POLY', '一字多義']];
+const BOOK_TABS = [['all', '全部'], ['L1', 'L1'], ['L2', 'L2'], ['L3', 'L3'], ['L4', 'L4'], ['L5', 'L5'], ['L6', 'L6'], ['XV', '會考單字'], ['XG', '會考文法'], ['XR', '會考閱讀'], ['XL', '會考聽力'], ['VERB', '三態'], ['POLY', '一字多義'], ['R', '句子重組']];
+const bookName = w => (BOOK_TABS.find(t => t[0] === w) || [0, w])[1];
 function bookFilter(f) {
   const items = Object.values(Book.all()).sort((a, b) => b.t - a.t);
   if (!f || f === 'all') return items;
@@ -668,12 +687,12 @@ function bookView(f) {
       <div><h2 style="margin:0;font-size:28px;line-height:1.2">錯題本</h2>
       <div class="muted" style="font-size:14px">答錯的題目會自動加進來（共 ${allN} 題）。在「錯題練習」中答對，就會從錯題本移除。</div></div></div>
   </div>
-  <div class="seg2">${BOOK_TABS.map(([k, n]) => { const c = bookFilter(k).length; return `<button class="${k === f ? 'on' : ''}" data-f="${k}">${n}${c ? ` (${c})` : ''}</button>`; }).join('')}</div>
+  <div class="seg2">${BOOK_TABS.filter(([k]) => k === 'all' || k === f || bookFilter(k).length).map(([k, n]) => { const c = bookFilter(k).length; return `<button class="${k === f ? 'on' : ''}" data-f="${k}">${n}${c ? ` (${c})` : ''}</button>`; }).join('')}</div>
   ${items.length ? `<div class="card center stack">
       <div class="muted" style="font-size:14px">${Object.entries(byGame).map(([g, n]) => `${GAMES[g].ic} ${GAMES[g].name} ${n}`).join('　')}</div>
       <button class="btn gold" id="bp" style="font-size:18px">開始錯題練習（${Math.min(items.length, 20)} 題）</button>
       <span class="muted" style="font-size:12px">每次最多 20 題，最常錯、最近錯的優先</span></div>
-    <ol class="review booklist">${items.map(e => `<li data-id="${esc(e.id)}"><div class="bk-h"><span class="chip">${e.where === 'VERB' ? '三態' : e.where === 'POLY' ? '一字多義' : esc(e.where)}・${GAMES[e.g].name}</span><span class="chip red">錯 ${e.n} 次</span><button class="btn sm del">✔ 已掌握</button></div>${summary(e.q)}</li>`).join('')}</ol>
+    <ol class="review booklist">${items.map(e => `<li data-id="${esc(e.id)}"><div class="bk-h"><span class="chip">${esc(bookName(e.where))}・${GAMES[e.g].name}</span><span class="chip red">錯 ${e.n} 次</span><button class="btn sm del">✔ 已掌握</button></div>${summary(e.q)}</li>`).join('')}</ol>
     <div class="center"><button class="btn sm" id="clr">清空${f === 'all' ? '全部' : '此分類'}錯題</button></div>`
   : `<div class="card center"><p style="font-size:18px">目前沒有錯題</p><p class="muted">練習時答錯的題目會自動出現在這裡。</p><a class="btn gold" href="#/">回首頁</a></div>`}`;
   app.querySelectorAll('.seg2 button').forEach(b => b.onclick = () => { location.hash = '#/book/' + b.dataset.f; });

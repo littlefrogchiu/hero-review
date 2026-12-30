@@ -4,8 +4,8 @@
 // GET  /api/stats 儀表板資料（Authorization: Bearer <DASH_KEY>）
 
 const ORIGINS = ['https://littlefrogchiu.github.io', 'http://localhost:8774', 'http://127.0.0.1:8774'];
-const UNITS = ['L1', 'L2', 'R1', 'L3', 'L4', 'R2', 'L5', 'L6', 'R3', 'ALL', 'BOOK'];
-const GAMES = ['vocab', 'grammar', 'fix', 'news', 'order', 'passage', 'verb', 'poly', 'book', 'gen'];
+const UNITS = ['L1', 'L2', 'R1', 'L3', 'L4', 'R2', 'L5', 'L6', 'R3', 'ALL', 'EXAM', 'BOOK'];
+const GAMES = ['vocab', 'grammar', 'fix', 'news', 'order', 'passage', 'verb', 'poly', 'book', 'gen', 'xvoc', 'xtheme', 'xpoly', 'xphrase', 'xgram', 'xread', 'xlisten'];
 const MODES = ['solo', 'book', 'host', 'guest', 'local', 'stage'];
 
 const cors = origin => ({
@@ -38,7 +38,7 @@ export default {
       if (!t) return new Response('bad', { status: 400 });
       const did = typeof d.did === 'string' && /^[a-z0-9]{8,24}$/.test(d.did) ? d.did : null;
       const now = Date.now();
-      const k = typeof d.k === 'string' && /^[a-z][a-z-]{1,30}$/.test(d.k) ? d.k : null;
+      const k = typeof d.k === 'string' && /^[a-z][a-z0-9_-]{1,30}$/.test(d.k) ? d.k : null;
       await env.DB.prepare('INSERT INTO ev (ts, day, t, did, dev, u, g, m, n, r, sc, k) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
         .bind(now, twDay(now), t, did, device(req.headers.get('User-Agent')),
           pick(d.u, UNITS), pick(d.g, GAMES), pick(d.m, MODES), int(d.n, 500), int(d.r, 500), int(d.sc, 100000), k)
@@ -106,9 +106,9 @@ input,select,button{font:inherit;color:var(--ink);background:var(--bg2);border:1
  <h2>裝置類型與練習時段</h2><div class="card scroll"><table id="devs"></table><div style="margin-top:12px" class="muted">每小時完成的練習場次</div><div class="chart" id="hours" style="height:90px"></div><div class="axis"><span>0 時</span><span>6</span><span>12</span><span>18</span><span>23 時</span></div></div>
 </div></div>
 <script>
-const UN={L1:'Lesson 1',L2:'Lesson 2',R1:'Review 1',L3:'Lesson 3',L4:'Lesson 4',R2:'Review 2',L5:'Lesson 5',L6:'Lesson 6',R3:'Review 3',ALL:'共通練習',BOOK:'錯題本'};
+const UN={L1:'Lesson 1',L2:'Lesson 2',R1:'Review 1',L3:'Lesson 3',L4:'Lesson 4',R2:'Review 2',L5:'Lesson 5',L6:'Lesson 6',R3:'Review 3',ALL:'共通練習',EXAM:'會考複習',BOOK:'錯題本'};
 const UO=Object.keys(UN);
-const GN={vocab:'單字速選',grammar:'文法選擇',fix:'文法糾錯',news:'新聞句解讀',order:'句子重組',passage:'課文排序',verb:'不規則動詞三態',poly:'一字多義',book:'錯題練習'};
+const GN={vocab:'單字速選',grammar:'文法選擇',fix:'文法糾錯',news:'新聞句解讀',order:'句子重組',passage:'課文排序',verb:'不規則動詞三態',poly:'一字多義',book:'錯題練習',xvoc:'單字・英翻中',xtheme:'單字・主題式',xpoly:'單字・一字多義',xphrase:'單字・片語',xgram:'文法',xread:'閱讀',xlisten:'聽力'};
 const GO=Object.keys(GN);
 const MN={solo:'單人練習',book:'錯題練習',host:'連線對戰（房主）',guest:'連線對戰（加入者）',local:'同機對戰・上下分割',stage:'同機對戰・並排'};
 const DN={tablet:'平板',phone:'手機',desktop:'電腦'};

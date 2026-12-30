@@ -11,15 +11,12 @@ const L = ['A', 'B', 'C', 'D'];
 const UNITS = [
   { id: 'L1', no: 'L1', ls: [1], title: 'Have You Ever Tried These Dishes?', zh: '聽食物說故事', gram: '現在完成式（ever / already / yet、for / since、have been to / gone to）' },
   { id: 'L2', no: 'L2', ls: [2], title: 'Are You Interested in Trying Food Delivery Apps?', zh: '外送美味超輕鬆', gram: '分詞當形容詞（-ing / -ed）、that 名詞子句' },
-  { id: 'R1', no: 'R1', ls: [1, 2], rv: 'R1', title: 'Review 1', zh: '第一、二課總複習', gram: 'L1 現在完成式 ＋ L2 分詞形容詞、that 名詞子句' },
   { id: 'L3', no: 'L3', ls: [3], title: "Men and Women Can Do the Same Jobs, Can't They?", zh: '性別不設限', gram: '被動語態、附加問句' },
   { id: 'L4', no: 'L4', ls: [4], title: 'Do You Know What These Words Mean?', zh: '字字有來頭', gram: 'wh- 名詞子句、wh- 不定詞、whether / if 名詞子句' },
-  { id: 'R2', no: 'R2', ls: [3, 4], rv: 'R2', title: 'Review 2', zh: '第三、四課總複習', gram: 'L3 被動語態、附加問句 ＋ L4 名詞子句' },
   { id: 'L5', no: 'L5', ls: [5], title: 'The Amazing Candy That Cleans Your Teeth', zh: '吃糖不會蛀牙', gram: '介系詞片語後位修飾、關係子句（關代當主詞）' },
-  { id: 'L6', no: 'L6', ls: [6], title: 'Are You One of the Customers Who Companies Trick?', zh: '數字迷思', gram: '關係子句（關代當受詞）、關代所有格 whose' },
-  { id: 'R3', no: 'R3', ls: [5, 6], rv: 'R3', title: 'Review 3', zh: '第五、六課總複習', gram: 'L5 關係子句（主格）＋ L6 關係子句（受格）、whose' }
+  { id: 'L6', no: 'L6', ls: [6], title: 'Are You One of the Customers Who Companies Trick?', zh: '數字迷思', gram: '關係子句（關代當受詞）、關代所有格 whose' }
 ];
-const unitOf = id => UNITS.find(u => u.id === id);
+const unitOf = id => UNITS.find(u => u.id === id) || exUnit(id);
 
 /* ---------- games ---------- */
 const GAMES = {
@@ -34,6 +31,7 @@ const GAMES = {
   poly:    { lv: 'lc', lvT: '共通練習', ic: '🔀', name: '一字多義', en: 'Multiple meanings', time: 15, desc: '同一個字在不同句子裡意思不同，看例句選出它的意思。' },
   gen:     { lv: 'lg', lvT: '共通練習', ic: '🧪', name: '句子產生器', en: 'Example sentences', time: 0, desc: '輸入文法關鍵字（例如「完成式」），產生 10 個例句，重點字上色並附中文翻譯。' }
 };
+Object.assign(GAMES, EX_GAMES);
 
 /* ---------- storage / rank ---------- */
 const store = {
@@ -46,7 +44,7 @@ const rankOf = c => { let r = 0; RANKS.forEach((x, i) => { if (c >= x.at) r = i;
 function rankCard() {
   const c = coins(), r = rankOf(c), R = RANKS[r], N = RANKS[r + 1];
   const pct = N ? Math.round((c - R.at) / (N.at - R.at) * 100) : 100;
-  const done = UNITS.reduce((s, u) => s + (u.rv ? ['vocab', 'grammar', 'fix', 'news', 'order', 'passage'] : ['vocab', 'grammar', 'fix', 'news']).reduce((t, g) => t + (store.get(bestKey(u.id, g), null) ? 1 : 0), 0), 0);
+  let done = 0; try { done = Object.keys(localStorage).filter(k => k.startsWith('hr_best_')).length; } catch (e) {}
   return `<div class="rank"><div class="lvbadge">${R.n}</div>
     <div style="flex:1;min-width:0"><div class="nm">經驗值 ${c} <span class="muted" style="font-size:14px;font-weight:400">XP</span></div>
     <div class="sub">${N ? `再 ${N.at - c} XP 升到 ${N.n}` : '已達最高等級'}・已完成 ${done} 項練習・錯題本 ${Book.count()} 題</div>
@@ -108,6 +106,7 @@ function stopTimer() { if (TM) cancelAnimationFrame(TM); TM = null; }
 /* ---------- question builders ---------- */
 function vocabFor(u) { return u.ls.flatMap(n => WORDS[n].map(w => ({ ...w, l: n }))); }
 function buildQuestions(u, g) {
+  if (u.ex) return exBuild(u);
   if (g === 'vocab') {
     const ws = vocabFor(u);
     return shuffle(ws).map(w => {
@@ -151,10 +150,10 @@ function home() {
   <section class="hero">
     <div class="kicker">九上英語・康軒 Book 5・段考與會考複習</div>
     <h1><span class="cls">305</span> 英語段考 / 會考複習</h1>
-    <p>九個單元，每單元四個等級由易到難。可以自己練，也可以和同學 1 vs 1。</p>
+    <p>段考練課本六課，會考練單字、文法、閱讀、聽力。可以自己練，也可以和同學 1 vs 1。</p>
   </section>
   <div class="card frame">${rankCard()}</div>
-  <div class="sec"><h2>單元</h2><small>每課一個單元・每兩課一個 Review</small></div>
+  <div class="sec big"><h2>三上段考</h2><small>Lesson 1–6，每課四個等級由易到難</small></div>
   <div class="units">${UNITS.map(u => {
     const gs = u.rv ? ['vocab', 'grammar', 'fix', 'news', 'order', 'passage'] : ['vocab', 'grammar', 'fix', 'news'];
     const st = gs.reduce((s, g) => s + (store.get(bestKey(u.id, g), null)?.stars || 0), 0), mx = gs.length * 3;
@@ -163,6 +162,8 @@ function home() {
       <div class="no">${u.rv ? 'Review ' + u.no.slice(1) : 'Lesson ' + u.no.slice(1)}</div>
       <h3>${esc(u.rv ? u.zh : u.title)}</h3><p>${u.rv ? '' : esc(u.zh) + '｜'}${esc(u.gram)}</p></a>`;
   }).join('')}</div>
+  <div class="sec big"><h2>會考複習</h2><small>單字、文法、閱讀、聽力</small></div>
+  ${exHomeSection()}
   ${crossSection()}`;
 }
 function missionCard(uid, g) {
@@ -185,8 +186,8 @@ function missionCard(uid, g) {
       ${b ? `<span class="best">${starStr(b.stars)}</span>` : ''}</div></a>`;
 }
 function crossSection() {
-  return `<div class="sec"><h2>共通練習</h2><small>每個單元都適用</small></div>
-  <div class="missions" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${missionCard('ALL', 'verb')}${missionCard('ALL', 'poly')}${missionCard('ALL', 'gen')}</div>`;
+  return `<div class="sec big"><h2>共通練習</h2><small>段考、會考都適用</small></div>
+  <div class="missions" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${missionCard('ALL', 'verb')}${missionCard('ALL', 'gen')}</div>`;
 }
 function unitView(id) {
   stopTimer();
@@ -257,15 +258,16 @@ function passage(u) {
 
 /* ---------- router ---------- */
 function route() {
-  stopTimer();
+  stopTimer(); exStop(); document.body.classList.remove('wide'); { const z = $('.zoom'); if (z) z.remove(); }
   const h = location.hash.replace(/\?.*$/, '');
   let m;
   if (G && G.mode === 'host' && !/^#\/play/.test(h)) closeNet();
   if ((m = h.match(/^#\/u\/(\w+)/))) { closeNet(); unitView(m[1]); }
-  else if ((m = h.match(/^#\/play\/(\w+)\/(\w+)/))) prep(m[1], m[2]);
-  else if ((m = h.match(/^#\/solo\/(\w+)\/(\w+)/))) solo(m[1], m[2]);
-  else if ((m = h.match(/^#\/join\/(\d{4})/))) joinScreen(m[1]);
-  else if ((m = h.match(/^#\/book(?:\/(\w+))?/))) bookView(m[1]);
+  else if ((m = h.match(/^#\/play\/(\w+)\/(\w+)/))) exGameOf(m[1]) ? exLoad(m[1], () => unitOf(m[1]) ? prep(m[1], m[2]) : home()) : prep(m[1], m[2]);
+  else if ((m = h.match(/^#\/solo\/(\w+)\/(\w+)/))) exGameOf(m[1]) ? exLoad(m[1], () => unitOf(m[1]) ? solo(m[1], m[2]) : home()) : solo(m[1], m[2]);
+  else if ((m = h.match(/^#\/join\/(\d{4})/))) { exReady(null).catch(() => {}); joinScreen(m[1]); }
+  else if ((m = h.match(/^#\/book(?:\/(\w+))?/))) { const go = () => bookView(m[1]); go(); if (!EX.idx) { const hh = location.hash; exReady(null).then(() => { if (location.hash === hh) go(); }).catch(() => {}); } }
+  else if ((m = h.match(/^#\/exam(?:\/(\w+))?(?:\/(\w+))?/))) { closeNet(); exView(m[1], m[2]); }
   else if ((m = h.match(/^#\/gen(?:\/([\w-]+))?/))) { closeNet(); genView(m[1]); }
   else { closeNet(); home(); }
   topbar(); updateBookBadge(); window.scrollTo(0, 0);

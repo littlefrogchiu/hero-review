@@ -42,12 +42,13 @@ function fixParts(t) {
   t.split(/(\[\[.*?\]\])/).forEach(p => { if (p.startsWith('[[')) parts.push({ seg: segs++, t: p.slice(2, -2) }); else if (p) parts.push({ t: p }); });
   return parts;
 }
+const fixX = q => q.x ? `<div class="exx"><b class="xl">詳解</b>${esc(q.x)}${q.xz ? `<br><b class="xl">中譯</b>${esc(q.xz)}` : ''}</div>` : '';
 function summary(q) {
   if (q.kind === 'mcq') return exSummary(q);
   if (isTyped(q)) return pfSummary(q);
   if (q.kind === 'vocab') return `<b>${esc(q.w.en)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)} <button class="say" data-say="${esc(q.w.en)}">🔊</button>${q.w.ex ? `<div class="zz">${esc(q.w.ex)}</div>` : ''}`;
   if (q.kind === 'grammar') return `${esc(q.q).replace(/_{3,}/g, `<b class="ok">${esc(q.o[q.a])}</b>`).replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}</div>`;
-  if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="ok">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}</div>`;
+  if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="ok">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="zz">${esc(q.tip || '')}${fixX(q)}</div>`;
   if (q.kind === 'news') return `${esc(q.en)}<div class="zz">${esc(q.o[q.a])}（${esc(q.outlet)}）</div>`;
   if (q.kind === 'order') return `${esc(q.en)}<div class="zz">${esc(q.zh)}</div>`;
   if (q.kind === 'verb3' || q.kind === 'verbF') return `<b>${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</b>　${esc(q.v[3])}`;
@@ -62,7 +63,7 @@ function scoreOf(q, res, frac) {
 
 /* ---------- 錯題本 ---------- */
 const Book = {
-  all() { return store.get('book', {}); },
+  all() { const b = store.get('book', {}); Object.values(b).forEach(e => { if (e.q && /^[A-D]\s+2\. ?[A-D]/.test(e.q.x || '')) delete e.q.x; }); return b; },   // 舊版第 1 題的詳解誤存成答案表
   save(b) { store.set('book', b); updateBookBadge(); },
   add(q, uid) {
     if (!q || q.kind === 'passage') return;
@@ -119,7 +120,7 @@ function panel(el, q, opt) {
     body = head + ((q.kind === 'mcq' && exOpts(q)) || optsHtml(cls, q.kind === 'verbF' ? 'two' : ''));
     if (q.p) body = `<div class="exread"><div class="exp">${exImg(q.p.img, q.p.wh, 'pass', '閱讀文章 ' + q.p.k)}</div><div class="exq">${body}<div class="pfb"></div></div></div>`;
   }
-  el.innerHTML = q.p ? body : body + '<div class="pfb"></div>';
+  el.innerHTML = q.p && q.p.img ? body : body + '<div class="pfb"></div>';
   if (q.au) exAudio(el, q);
   const $$ = s => el.querySelectorAll(s);
 
@@ -184,7 +185,7 @@ function panel(el, q, opt) {
       el.querySelectorAll('.s2 .opts button').forEach((b, i) => { b.disabled = true; if (i === q.a) b.classList.add('right'); else if (i === res.k) b.classList.add('wrong'); });
       const fixed = fixParts(q.t).map(p => p.seg == null ? esc(p.t).replace(/\n/g, '<br>') : p.seg === q.e ? `<span class="seg fixd">${esc(q.o[q.a])}</span>` : `<span>${esc(p.t)}</span>`).join('');
       const src = q.p ? `${esc(q.src)}・全國答對率 <b>${Math.round(q.p * 100)}%</b>${q.trap ? `・當年 <b>${q.trap}%</b> 考生誤選本句錯誤選項` : ''}` : esc(q.src);
-      info = `<div class="fixs" style="font-size:17px;margin:6px 0 2px">✅ ${fixed}</div>${esc(q.tip || '')}<span class="src">${src}</span>`;
+      info = `<div class="fixs" style="font-size:17px;margin:6px 0 2px">✅ ${fixed}</div>${esc(q.tip || '')}${fixX(q)}<span class="src">${src}</span>`;
     } else if (isTyped(q)) {
       pfMark(el, q, res.r || pfGrade(q, pfVals(el))); info = pfAnswer(q);
     } else if (q.kind === 'order') {
@@ -294,7 +295,7 @@ function soloHud() {
 function soloNext() {
   if (G.i >= G.qs.length) return soloResult();
   const game = G, q = G.qs[G.i], T = timeOf(q);
-  exStop(); document.body.classList.toggle('wide', !!q.p);
+  exStop(); document.body.classList.toggle('wide', !!(q.p && q.p.img));
   app.innerHTML = `${soloHud()}<div class="qcard"><div class="qhead"><span>第 ${G.i + 1} / ${G.qs.length} 題${G.g === 'book' ? `　<span class="chip">${GAMES[gameOf(q)].name}</span>` : ''}</span><span>${T ? `⏱ <span class="tleft">${T}</span> 秒` : '不限時'}</span></div>
     ${T ? '<div class="timer"><i></i></div>' : ''}<div id="pnl"></div><div id="nxr"></div></div>`;
   $('#quit').onclick = () => { stopTimer(); soloResult(); };
@@ -319,7 +320,7 @@ function soloNext() {
     ctl.reveal(res, note);
     $('#nxr').innerHTML = `<div class="nextrow"><button class="btn gold" id="nx">${G.i + 1 >= G.qs.length ? '看結果 →' : '下一題 →'}</button></div>`;
     const go = () => { clearTimeout(auto); if (G !== game || G.ended || !document.getElementById('nxr')) return; G.i++; soloNext(); };   // 已離開這場練習就不再跳題
-    const autoMs = res.ok && (['vocab', 'verb3', 'verbF', 'poly', 'grammar'].includes(q.kind) || (q.kind === 'mcq' && !q.x && timeOf(q))) ? (q.kind === 'grammar' || q.kind === 'mcq' ? 1600 : 1000) : 0;
+    const autoMs = res.ok && (['vocab', 'verb3', 'verbF', 'poly'].includes(q.kind) || (q.kind === 'mcq' && !q.x && timeOf(q))) ? (q.kind === 'mcq' ? 1600 : 1000) : 0;   // 有說明或詳解的題目不自動跳題
     const auto = autoMs ? setTimeout(go, autoMs) : null;
     $('#nx').onclick = go;
   } });
@@ -471,7 +472,7 @@ function hostReveal() {
   G.log.push({ i: G.i, ok: { h: !!(G.res.h && G.res.h.ok), g: !!(G.res.g && G.res.g.ok) }, pts });
   send({ t: 'rv', i: G.i, res: G.res, scores: G.scores, log: G.log, pts });
   showReveal(pts);
-  setTimeout(hostNext, q.x && q.kind === 'mcq' ? 6000 : PAUSE[q.kind] || 3000);
+  setTimeout(hostNext, q.x ? 7000 : PAUSE[q.kind] || 3000);
 }
 function hostEnd() { if (G.ended) return; stopTimer(); send({ t: 'end', scores: G.scores, log: G.log }); battleResult(); }
 function scoreBar() {
@@ -583,7 +584,7 @@ function stageAnswer(q) {
   if (q.kind === 'verb3' || q.kind === 'verbF') return `<b>${esc(q.v[0])} – ${esc(q.v[1])} – ${esc(q.v[2])}</b>　${esc(q.v[3])}`;
   if (q.kind === 'poly') return `<b>${esc(q.w)}</b> 在這句是「<b class="acc">${esc(q.o[q.a])}</b>」`;
   if (q.kind === 'news') return `${esc(q.hl).replace(/\[\[(.*?)\]\]/g, '<b class="acc">$1</b>')}<div class="sv-tip">${esc(q.o[q.a])}　｜　${esc(q.tip || '')}</div>`;
-  if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="acc">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="sv-tip">${esc(q.tip || '')}</div>`;
+  if (q.kind === 'fix') return `${fixParts(q.t).map(p => p.seg == null ? esc(p.t) : p.seg === q.e ? `<s class="bad">${esc(p.t)}</s> <b class="acc">${esc(q.o[q.a])}</b>` : esc(p.t)).join('').replace(/\n/g, ' ')}<div class="sv-tip">${esc(q.x || q.tip || '')}</div>`;
   if (q.kind === 'order') return `<b class="acc">${esc(q.en)}</b>`;
   return '';
 }

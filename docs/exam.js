@@ -1,6 +1,6 @@
 /* 305 英語複習 — 會考複習：單字、文法、閱讀、聽力（題庫在 exam/*.json，用到才載入） */
 'use strict';
-const EX_BASE = 'exam/', EX_V = '4';
+const EX_BASE = 'exam/', EX_V = '5';
 const EX = { idx: null, data: {} };
 const EX_TIME = { xvoc: 10, xtheme: 25, xpoly: 25, xphrase: 25, xgram: 30, xread: 0, xlisten: 0, xfinal: 0 };   // 每題秒數，0＝不限時
 const EX_FILE = { xvoc: 'voc', xtheme: 'theme', xpoly: 'poly', xphrase: 'phrase', xgram: 'gram', xlisten: 'listen', xfinal: 'final' };
@@ -116,7 +116,7 @@ function exInfo(q) {
   let h = '';
   if (exLetters(q)) h += `正解 <b class="acc">(${L[q.a]})</b>　`;
   if (q.s) h += `<div class="script">${esc(q.s)}<div style="margin-top:4px"><button class="btn sm" id="auAgain" data-again>▶ 再聽一次</button></div></div>`;
-  if (q.x) h += `<div class="exx">${esc(q.x)}</div>`;
+  if (q.x) h += `<div class="exx"><b class="xl">詳解</b>${esc(q.x)}</div>`;
   if (q.p && q.p.z) h += `<details class="exz"><summary>看文章中文翻譯</summary><div>${esc(q.p.z)}</div></details>`;
   return h;
 }
@@ -205,7 +205,7 @@ function exListenSec() {
       c.classList.remove('cur'); c.classList.add(right ? 'right' : 'wrong');
       c.querySelector('.mk').innerHTML = right ? '<b class="ok">✔ 答對</b>' : `<b class="bad">✘ ${k == null ? '未作答' : '答錯'}</b>　正解 <b class="acc">(${L[q.a]})</b>`;
       c.querySelectorAll('.opts button').forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); if (i === q.a) b.classList.add('right'); else if (i === k) b.classList.add('wrong'); });
-      c.querySelector('.lfb').innerHTML = `<div class="script">${esc(q.s)}<div style="margin-top:4px"><button class="btn sm" data-again>▶ 再聽一次</button></div></div>${q.x ? `<div class="exx">${esc(q.x)}</div>` : ''}`;
+      c.querySelector('.lfb').innerHTML = `<div class="script">${esc(q.s)}<div style="margin-top:4px"><button class="btn sm" data-again>▶ 再聽一次</button></div></div>${q.x ? `<div class="exx"><b class="xl">詳解</b>${esc(q.x)}</div>` : ''}`;
       const ag = c.querySelector('[data-again]'); ag.onclick = () => exReplay(q, ag);
     });
     beep(ok === qs.length || ok / qs.length >= .6);

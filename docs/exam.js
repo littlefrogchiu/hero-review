@@ -40,6 +40,7 @@ const exGameOf = uid => uid ? EX_PRE[String(uid).split('_')[0]] : null;
 const exVocN = lv => { const c = EX.idx.voc, sum = k => Object.values(c[k]).reduce((a, b) => a + b, 0); return lv === 'ab' ? sum('b') + sum('a') : sum(lv); };
 /* 文法：每個主題一項，題目合在一起；id 也接受舊的分卷編號（錯題本用） */
 const exGramCats = src => src.flatMap(c => c.t === '其他文法' ? c.sets.map(x => ({ id: x.id, t: x.t, sets: [x] })) : [c]);
+const EX_GRAM_NOTE = { t21: '天氣、祈使句、There is / are、used to、附加問句' };   // 名稱看不出內容的主題才加說明
 const exGramCat = (src, id) => exGramCats(src).find(c => c.id === id || c.sets.some(x => x.id === id));
 /* 隨機抽 n 題，先出還沒練過的 */
 function exDraw(uid, list, key, n) {
@@ -305,7 +306,7 @@ function exView(cat, sub) {
       if (sub === 'poly') h += exSec('一字多義', '每回 25 題', `<div class="extiles">${[1, 2, 3, 4].map(i => exTile('xp_p' + i, '第 ' + i + ' 回', '', '25 題')).join('')}</div>`);
       else h += exSec('片語', '每回 25 題', `<div class="extiles">${[1, 2].map(i => exTile('xf_f' + i, '第 ' + i + ' 回', '', '25 題')).join('')}</div>`);
     } else if (cat === 'gram') {
-      h = exCrumb('#/', '回首頁') + exSec('會考複習・文法', '⏱ 30 秒/題　每次隨機 20 題，先出還沒練過的', `<div class="extiles wide">${exGramCats(I.gram).map(c => exTile('xg_' + c.id, c.t, '', `已練 ${exSeenN('xg_' + c.id)} / ${c.sets.reduce((a, x) => a + x.n, 0)} 題`)).join('')}</div>`);
+      h = exCrumb('#/', '回首頁') + exSec('會考複習・文法', '⏱ 30 秒/題　每次隨機 20 題，先出還沒練過的', `<div class="extiles wide">${exGramCats(I.gram).map(c => exTile('xg_' + c.id, c.t, EX_GRAM_NOTE[c.id] || '', `已練 ${exSeenN('xg_' + c.id)} / ${c.sets.reduce((a, x) => a + x.n, 0)} 題`)).join('')}</div>`);
     } else if (cat === 'read') {
       const lvs = [...new Set(I.read.map(r => r.lv))];
       h = exCrumb('#/', '回首頁') + lvs.map(lv => exSec('閱讀 ' + lv.replace('-', '–'), `第 ${lv[1]} 冊到第 ${lv.slice(-1)} 冊範圍`, `<div class="extiles four">${I.read.filter(r => r.lv === lv).map(r => exTile(`xr_${r.id}_s`, `第 ${r.id} 回・單題`, '單句與短對話', r.s + ' 題') + exTile(`xr_${r.id}_g`, `第 ${r.id} 回・題組`, r.g + ' 篇文章', r.gq + ' 題')).join('')}</div>`)).join('');
